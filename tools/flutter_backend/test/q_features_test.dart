@@ -253,6 +253,215 @@ void main() {
       expect(transcriptChunks.first.start, 0);
       expect(transcriptChunks.last.end, closeTo(60, 0.001));
     });
+
+    Map<String, dynamic> firstSnippet(Map<String, dynamic> r) {
+      final items = (r['body'] as Map)['items'] as List;
+      expect(items, isNotEmpty);
+      return (((items.first as Map)['match_snippets'] as List).first as Map).cast<String, dynamic>();
+    }
+
+    Future<void> seedTwoSentence({String id = 'two-sentences', String title = '两句合成验证'}) async {
+      final r = await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': id,
+          'title': title,
+          'transcript_segments': [
+            {'text': '青石桥边看柳树', 'is_user': false, 'start': 0.0, 'end': 7.84},
+            {'text': '白塔顶上数星星', 'is_user': false, 'start': 7.84, 'end': 15.36},
+          ],
+        },
+      );
+      expect(r['status'], 200);
+    }
+
+    test('keyword snippet seeks to the matching sentence inside a fused 15s chunk', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await seedTwoSentence();
+
+      final second = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(second['text'], '白塔顶上数星星');
+      expect(second['start'], 7.84);
+      expect(second['end'], 15.36);
+
+      final first = firstSnippet(await post('/v1/conversations/search', body: {'query': '青石'}));
+      expect(first['text'], '青石桥边看柳树');
+      expect(first['start'], 0.0);
+      expect(first['end'], 7.84);
+    });
+
+    test('semantic snippet seeks to the matching sentence inside a fused 15s chunk', () async {
+      embed.vectorsByText = {
+        '两句合成验证': [0.0, 1.0],
+        '青石桥边看柳树 白塔顶上数星星': [1.0, 0.0],
+        '白塔': [1.0, 0.0],
+        '青石': [1.0, 0.0],
+      };
+      await seedTwoSentence();
+
+      final second = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(second['text'], '白塔顶上数星星');
+      expect(second['start'], 7.84);
+      expect(second['end'], 15.36);
+
+      final first = firstSnippet(await post('/v1/conversations/search', body: {'query': '青石'}));
+      expect(first['text'], '青石桥边看柳树');
+      expect(first['start'], 0.0);
+      expect(first['end'], 7.84);
+    });
+
+    test('query trim and English case fold still return the original sentence and times', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'english-case',
+          'title': 'English notes',
+          'transcript_segments': [
+            {'text': 'Walk to the park', 'is_user': false, 'start': 0.0, 'end': 2.0},
+            {'text': 'Read the BOOK tonight', 'is_user': false, 'start': 2.0, 'end': 5.5},
+          ],
+        },
+      );
+      final slice = firstSnippet(await post('/v1/conversations/search', body: {'query': '  read the book  '}));
+      expect(slice['text'], 'Read the BOOK tonight');
+      expect(slice['start'], 2.0);
+      expect(slice['end'], 5.5);
+    });
+
+    test('repeated word in one chunk picks the earliest real sentence', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'repeated',
+          'title': '重复词',
+          'transcript_segments': [
+            {'text': '晨光里散步', 'is_user': false, 'start': 0.0, 'end': 3.0},
+            {'text': '晨光里读书', 'is_user': false, 'start': 3.0, 'end': 6.0},
+          ],
+        },
+      );
+      final slice = firstSnippet(await post('/v1/conversations/search', body: {'query': '晨光'}));
+      expect(slice['text'], '晨光里散步');
+      expect(slice['start'], 0.0);
+      expect(slice['end'], 3.0);
+    });
+
+    test('a single-sentence chunk keeps its existing snippet data', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'single',
+          'transcript_segments': [
+            {'text': '一起去看看新开的书店', 'is_user': false, 'start': 1.25, 'end': 4.75},
+          ],
+        },
+      );
+      final slice = firstSnippet(await post('/v1/conversations/search', body: {'query': '书店'}));
+      expect(slice['text'], '一起去看看新开的书店');
+      expect(slice['start'], 1.25);
+      expect(slice['end'], 4.75);
+    });
+
+    test('cross-sentence query keeps the original fused chunk text and timing', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await seedTwoSentence(id: 'cross-sentence');
+      final cross = firstSnippet(await post('/v1/conversations/search', body: {'query': '柳树 白塔'}));
+      expect(cross['text'], '青石桥边看柳树 白塔顶上数星星');
+      expect(cross['start'], 0.0);
+      expect(cross['end'], 15.36);
+    });
+
+    test('semantic hit without a literal match keeps the original chunk snippet', () async {
+      embed.vectorsByText = {
+        '两句合成验证': [0.0, 1.0],
+        '青石桥边看柳树 白塔顶上数星星': [1.0, 0.0],
+        '晚风': [1.0, 0.0],
+      };
+      await seedTwoSentence(id: 'semantic-no-literal');
+      final semantic = firstSnippet(await post('/v1/conversations/search', body: {'query': '晚风'}));
+      expect(semantic['text'], '青石桥边看柳树 白塔顶上数星星');
+      expect(semantic['start'], 0.0);
+      expect(semantic['end'], 15.36);
+    });
+
+    test('title-only semantic hit has no timestamp and never invents one', () async {
+      embed.vectorsByText = {
+        '两句合成验证': [1.0, 0.0],
+        '青石桥边看柳树 白塔顶上数星星': [0.0, 1.0],
+        '合成': [1.0, 0.0],
+      };
+      await seedTwoSentence(id: 'title-only');
+      final title = firstSnippet(await post('/v1/conversations/search', body: {'query': '合成'}));
+      expect(title['text'], '两句合成验证');
+      expect(title['start'], isNull);
+      expect(title['end'], isNull);
+    });
+
+    test('split long sentence keeps its piece text and proportional timing', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      final fused = '${'青石' * 300}白塔';
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'fused-sentence',
+          'title': '长句',
+          'transcript_segments': [
+            {'text': fused, 'is_user': false, 'start': 0.0, 'end': 60.0},
+          ],
+        },
+      );
+      final tail = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(tail['text'], isNot(fused));
+      expect(tail['text'] as String, contains('白塔'));
+      expect((tail['start'] as num).toDouble(), greaterThan(0.0));
+      expect((tail['end'] as num).toDouble(), closeTo(60.0, 0.001));
+    });
+
+    test('stale sentence moved outside the indexed block keeps chunk timing', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await seedTwoSentence(id: 'stale-outside');
+      db.db.execute(
+        'UPDATE transcript_segments SET start = ?, end = ? '
+        "WHERE conversation_id = 'stale-outside' AND text = '白塔顶上数星星'",
+        [30.0, 40.0],
+      );
+      final stale = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(stale['text'], '青石桥边看柳树 白塔顶上数星星');
+      expect(stale['start'], 0.0);
+      expect(stale['end'], 15.36);
+    });
+
+    test('same word in two blocks only matches the winning block sentence', () async {
+      embed.vectorsByText = {
+        '晨光里散步': [0.0, 1.0],
+        '晨光里读书': [1.0, 0.0],
+        '晨光': [1.0, 0.0],
+      };
+      await post(
+        '/v1/conversations/from-segments',
+        body: {
+          'client_session_id': 'two-blocks',
+          'transcript_segments': [
+            {'text': '晨光里散步', 'is_user': false, 'start': 0.0, 'end': 2.0},
+            {'text': '晨光里读书', 'is_user': false, 'start': 100.0, 'end': 102.0},
+          ],
+        },
+      );
+      final block = firstSnippet(await post('/v1/conversations/search', body: {'query': '晨光'}));
+      expect(block['text'], '晨光里读书');
+      expect(block['start'], 100.0);
+      expect(block['end'], 102.0);
+    });
   });
 
   group('agent-tool search', () {
