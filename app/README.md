@@ -2,7 +2,7 @@
 
 > 本项目基于 [omi](https://github.com/BasedHardware/omi)(BasedHardware,MIT)二次开发。
 
-The 小蜗 App is a Flutter-based mobile application for real-time speech transcription and conversation memory. It enables users to manage apps and customize their experience.
+The Flutter app transcribes speech and organizes conversations. It connects to a configured remote service or runs the Dart backend on the device. This fork ships no separate server.
 
 ## Home processing placement
 
@@ -18,9 +18,9 @@ without an app release. No processing jobs or stored conversations are changed.
 Contract coverage: `test/unit/processing_today_test.dart` and
 `test/widgets/processing_today_render_test.dart`.
 
-## 📚 **[View Full App setup instructions in the documentation](https://docs.omi.me/doc/developer/AppSetup)**
+## Quick Setup
 
-### Quick Setup
+Build 小蜗 from this repository. Project setup lives in the root [README](../README.md) and the [app guide](AGENTS.md).
 
 Before getting started, make sure your device is connected and unlocked. If you're using an iPhone, ensure that Developer Mode is enabled — you can toggle this in the iPhone settings. For Android devices, make sure the device is connected and USB debugging is enabled in Developer Options
 
@@ -31,7 +31,7 @@ Before getting started, make sure your device is connected and unlocked. If you'
 
 2. Run the setup script for your platform:
    ```bash
-   # macOS/Linux: iOS
+   # macOS with Xcode: iOS
    bash setup.sh ios
 
    # macOS/Linux: Android
@@ -43,46 +43,21 @@ Before getting started, make sure your device is connected and unlocked. If you'
    .\setup\scripts\setup.ps1 android
    ```
 
-   `bash setup.sh ios` is the safe local-development path: it uses the local
-   API/emulator harness and the `demo-omi-local` Firebase project. For a real
-   iPhone, set `OMI_DEV_HOST` to the Mac's LAN or Tailscale address before
-   running both `setup.sh ios` and `make dev-up` (export it so both commands
-   see it) — the harness now binds there too, not just the app build.
-
    iOS setup requires macOS/Xcode, so Windows developers should use the Android setup path.
 
-### Mobile beta / dogfood
+3. The PowerShell iOS path (`.\setup\scripts\setup.ps1 ios`) pulls development certificates with `fastlane match`. It uses the upstream `BasedHardware/omi-community-certs` repository over GitHub SSH. Only that path needs GitHub SSH access. If you use that path, load your SSH key. For example, run `ssh-add` and enter your passphrase when prompted. The Android local setup paths and `bash setup.sh ios` do not run this certificate pull.
 
-The mobile beta is an explicit production-data profile. It uses the production
-Firebase project and user IDs, but routes serving traffic to
-`https://api.omiapi.com/`, matching the macOS beta serving plane:
-
-```bash
-export FIREBASE_SERVICE_ACCOUNT_KEY=/secure/path/to/firebase-service-account.json
-bash setup.sh ios beta
-
-# Android beta uses the existing prod flavor and package
-bash setup.sh android beta
-```
-
-The Firebase service account must be able to generate the production mobile
-configuration, and the beta bundle ID must be registered with both Firebase and
-the Apple team. Override the default bundle ID with
-`OMI_MOBILE_BETA_BUNDLE_ID` when your team uses a different registered ID. The
-beta build uses the `mobile_beta` profile and the `omi-beta://auth/callback`
-scheme. Product traffic uses the beta serving API, while Google and Apple OAuth
-remain on `https://api.omi.me/`; the beta must not be treated as a local-emulator
-build.
- 
-3. Ensure GitHub SSH access is set up correctly for pulling certificates from repositories. After running the command below, if you're prompted for a passphrase, enter your SSH passphrase — or simply press Enter/Return if you haven't set one.
-    ```bash
-   cd ~/.ssh; ssh-add
-   ```
-
-4. To run the app, navigate to the app directory and use the following command:
+4. To run the Android dev build with the in-process Dart backend on a connected device or emulator, run this from `app/`.
    ```bash
-   flutter run --flavor dev
+   defines=(
+     --dart-define=OMI_APP_PROFILE=local_dev
+     --dart-define=OMI_LOCAL_FORK=true
+     --dart-define=OMI_EMBEDDED_BACKEND=true
+     --dart-define=OMI_API_BASE_URL=http://127.0.0.1:8100/
+   )
+   bash scripts/validate_mobile_build_config.sh --flavor dev --profile local_dev --require-explicit-defines "${defines[@]}" && flutter run --flavor dev "${defines[@]}"
    ```
+   The validation must pass before `flutter run` starts. `flutter run` installs and runs the app on the connected device or emulator. To target a configured remote service instead, omit `--dart-define=OMI_EMBEDDED_BACKEND=true` and set `--dart-define=OMI_API_BASE_URL` to that service.
 
 
 ### Verifying changes
@@ -137,6 +112,33 @@ Manual equivalent:
    This will install the app directly to your connected iPhone.
 
 Once installed, the app will run on your iPhone independently from your development machine.
+
+## Upstream Omi reference
+
+The [upstream AppSetup guide](https://docs.omi.me/doc/developer/AppSetup) documents upstream Omi setup. It is reference material only and separate from 小蜗's build.
+
+### Mobile beta / dogfood (upstream Omi)
+
+The mobile beta is an explicit production-data profile. It uses the production
+Firebase project and user IDs, but routes serving traffic to
+`https://api.omiapi.com/`, matching the macOS beta serving plane:
+
+```bash
+export FIREBASE_SERVICE_ACCOUNT_KEY=/secure/path/to/firebase-service-account.json
+bash setup.sh ios beta
+
+# Android beta uses the existing prod flavor and package
+bash setup.sh android beta
+```
+
+The Firebase service account must be able to generate the production mobile
+configuration, and the beta bundle ID must be registered with both Firebase and
+the Apple team. Override the default bundle ID with
+`OMI_MOBILE_BETA_BUNDLE_ID` when your team uses a different registered ID. The
+beta build uses the `mobile_beta` profile and the `omi-beta://auth/callback`
+scheme. Product traffic uses the beta serving API, while Google and Apple OAuth
+remain on `https://api.omi.me/`; the beta must not be treated as a local-emulator
+build.
 
 ## Need Help?
 

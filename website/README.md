@@ -89,5 +89,4 @@ python -m http.server 8080 --bind 127.0.0.1 --directory website
   - 给说话的人起名并认出：声纹、置信档和命名回写已实现（`app/lib/local_backend/sherpa_voiceprint_surface.dart`、`app/lib/pages/settings/widgets/person_confidence.dart`、`app/lib/pages/conversation_detail/conversation_recording_speakers.dart`）；需先给说话人命名。
   - 每日总结：结构已实现，含要点/待办/决定（`app/lib/backend/schema/daily_summary.dart` 的 `highlights` / `actionItems` / `decisionsMade`）；需配置本地或可用的 LLM 才能生成。
   - 语音唤醒：唤醒词检测与主人声纹门禁已实现（`app/lib/local_backend/wake_word.dart`、`sherpa_kws_surface.dart`、`wake_gate_engine.dart`）；默认关闭，需开启并录入主人声纹后才生效。
-- 法律文档与“仅发布安卓版”口径的一致性（涉及 iOS 平台的功能表述）：需机主决定后修订《隐私政策》《用户协议》对应条款。
 - 官网访问日志保留天数：以线上实际配置为准，上线前核实。
