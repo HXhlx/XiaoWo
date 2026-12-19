@@ -570,4 +570,91 @@ void main() {
     expect(player.plays, 0);
     expect(player.seeks, isEmpty);
   });
+
+  testWidgets('a terminal search no-audio does not revive after the source change, while Play retries', (tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = FakeAudioPlayer()..install(tester);
+    final log = captureSeekLog();
+    late Future<void> Function(double start, double end, {String route}) seekFn;
+    Future<void> remount(ServerConversation conversation) => pumpTapBar(
+          tester,
+          conversation: conversation,
+          segments: lines,
+          localAnswer: (_) async => LocalConversationAudio.none,
+          fetch: mergedUrls,
+          onSeek: (fn) => seekFn = fn,
+        );
+    await remount(rowConversation());
+    await settle(tester);
+    await tester.runAsync(() async {
+      await seekFn(10, 20, route: 'search');
+    });
+    await settle(tester);
+    final before = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(before, hasLength(1), reason: '$before');
+    expect(before.single, contains('route=search'));
+    expect(before.single, contains('result=no_audio'));
+    expect(player.plays, 0);
+
+    await remount(mergedConversation());
+    await settle(tester);
+
+    final after = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(after, hasLength(1), reason: 'the terminal search intent must not resume on the new source: $after');
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
+
+    await tapInRealZone(tester, find.bySemanticsLabel('Play'));
+    await settle(tester);
+    expect(player.plays, 1, reason: 'an explicit Play retry still works');
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('D-B14-1: an intent created during the source change is not resumed twice', (tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = FakeAudioPlayer()..install(tester);
+    final log = captureSeekLog();
+    late Future<void> Function(double start, double end, {String route}) seekFn;
+    Future<void> remount(ServerConversation conversation) => pumpTapBar(
+          tester,
+          conversation: conversation,
+          segments: lines,
+          localAnswer: findLocal,
+          fetch: mergedUrls,
+          onSeek: (fn) => seekFn = fn,
+        );
+    await remount(rowConversation());
+    await settle(tester);
+    player.loadGate = Completer<void>();
+    await tester.runAsync(() async {
+      await seekFn(130, 140, route: 'tile');
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await settle(tester);
+    expect(player.loads, 1);
+
+    // The newer intent lands after the source-change snapshot, before the bar's post-frame resume.
+    tester.binding.addPostFrameCallback((_) {
+      controllerOf(tester).seek(10, play: true, strict: true);
+    });
+    await remount(mergedConversation());
+    player.loadGate!.complete();
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    final landed = seeks.where((l) => l.contains('result=ok')).toList();
+    expect(landed, hasLength(1), reason: 'only the newest intent lands: $seeks');
+    expect(seeks.where((l) => l.contains('result=aborted')), isEmpty, reason: 'no aborted duplicate: $seeks');
+    expect(landed.single, contains('wall=10.000'));
+    expect(landed.single, contains('strict=true'));
+    expect(player.seeks, [10]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
 }

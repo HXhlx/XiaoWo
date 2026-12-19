@@ -176,22 +176,24 @@ void main() {
         ),
       );
 
-  Future<(FakeAudioPlayer, List<String>, Completer<ServerConversation?>)> pumpSearchDetailPage(
+  Future<(FakeAudioPlayer, List<String>, Completer<ServerConversation?>, GlobalKey<NavigatorState>)>
+      pumpSearchDetailPage(
     WidgetTester tester, {
     required ServerConversation initial,
     required double seekStart,
     required double seekEnd,
-    LocalConversationAudio Function(ServerConversation)? localWhenAudio,
+    Future<LocalConversationAudio> Function(ServerConversation)? findLocal,
   }) async {
     SharedPreferences.setMockInitialValues({'has_first_conversation': true});
     await SharedPreferencesUtil.init();
     final previousFind = LocalPlayback.find;
-    LocalPlayback.find = (conversation) async =>
-        conversation.hasAudio() ? (localWhenAudio?.call(conversation) ?? _full()) : LocalConversationAudio.none;
+    LocalPlayback.find =
+        findLocal ?? (conversation) async => conversation.hasAudio() ? _full() : LocalConversationAudio.none;
     addTearDown(() => LocalPlayback.find = previousFind);
     final player = FakeAudioPlayer()..install(tester);
     final log = captureSeekLog();
     final details = Completer<ServerConversation?>();
+    final navKey = GlobalKey<NavigatorState>();
     final conversations = ConversationProvider(isSignedIn: () => false);
     final date = conversationLocalDayKey(initial.createdAt);
     conversations.conversations = [initial];
@@ -209,6 +211,7 @@ void main() {
     });
     await tester.pumpWidget(
       MaterialApp(
+        navigatorKey: navKey,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: MultiProvider(
@@ -238,11 +241,11 @@ void main() {
       ),
     );
     await tester.pump();
-    return (player, log, details);
+    return (player, log, details, navKey);
   }
 
   testWidgets('search auto-seek waits for the hydrated audio at 7.840 s and logs one ok', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchRow(),
       seekStart: 7.84,
@@ -269,7 +272,7 @@ void main() {
   });
 
   testWidgets('search auto-seek records only the hydrated ok at 7.840 s', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchRow(),
       seekStart: 7.84,
@@ -290,7 +293,7 @@ void main() {
   });
 
   testWidgets('search auto-seek at 0.000 s also waits for hydration and logs one ok', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchRow(),
       seekStart: 0,
@@ -316,25 +319,86 @@ void main() {
     await settle(tester);
   });
 
-  testWidgets('search auto-seek on an already-audio row still waits for the detail read and logs one ok',
-      (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+  testWidgets('search auto-seek on an already-audio row plays before the detail read and once after', (tester) async {
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchHydrated(),
       seekStart: 7.84,
       seekEnd: 15.36,
     );
     await settle(tester);
-    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
-        reason: 'the stale row copy must not start playback before the detail read lands');
+    final before = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(before, hasLength(1), reason: 'an already-audio row must start before the detail read lands');
+    expect(before.single, contains('route=search'));
+    expect(before.single, contains('wall=7.840'));
+    expect(before.single, contains('strict=true'));
+    expect(before.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
 
     details.complete(searchHydrated());
     await settle(tester);
 
     final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
     expect(seeks, hasLength(1), reason: '$seeks');
-    expect(seeks.single, contains('route=search'));
-    expect(seeks.single, contains('wall=7.840'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek plays immediately from complete phone audio and not again after the detail read',
+      (tester) async {
+    final (player, log, details, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+      findLocal: (_) async => _full(),
+    );
+    await settle(tester);
+    final before = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(before, hasLength(1), reason: 'full local coverage must not wait for the server detail');
+    expect(before.single, contains('route=search'));
+    expect(before.single, contains('wall=7.840'));
+    expect(before.single, contains('strict=true'));
+    expect(before.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+
+    details.complete(searchRow());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('a failed detail read does not delay or replay complete phone audio', (tester) async {
+    final (player, log, details, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+      findLocal: (_) async => _full(),
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), hasLength(1));
+
+    details.completeError(StateError('offline'));
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
     expect(seeks.single, contains('result=ok'));
     expect(player.loads, 1);
     expect(player.seeks, [7]);
@@ -345,7 +409,7 @@ void main() {
   });
 
   testWidgets('a reader scroll while the detail read is pending cancels the auto-seek', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchRow(),
       seekStart: 7.84,
@@ -369,7 +433,7 @@ void main() {
   });
 
   testWidgets('search auto-seek keeps the known no-audio result after hydration settles', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchRow(),
       seekStart: 7.84,
@@ -395,7 +459,7 @@ void main() {
   });
 
   testWidgets('search auto-seek still reports no audio when the detail read fails', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: searchRow(),
       seekStart: 7.84,
@@ -421,13 +485,14 @@ void main() {
   });
 
   testWidgets('search auto-seek in a collapsed gap still reports unmappable after hydration', (tester) async {
-    final (player, log, details) = await pumpSearchDetailPage(
+    final (player, log, details, _) = await pumpSearchDetailPage(
       tester,
       initial: gapRow(),
       seekStart: 90,
       seekEnd: 100,
-      localWhenAudio: (conversation) =>
-          LocalConversationAudio.match(conversation, [_wal(0), _wal(120)], ownerUid: 'uid'),
+      findLocal: (conversation) async => conversation.hasAudio()
+          ? LocalConversationAudio.match(conversation, [_wal(0), _wal(120)], ownerUid: 'uid')
+          : LocalConversationAudio.none,
     );
     await settle(tester);
     expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
@@ -444,6 +509,102 @@ void main() {
     expect(player.loads, 1);
     expect(player.plays, 0);
     expect(player.seeks, isEmpty);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('a covering route cancels the queued search auto-seek while the page stays mounted', (tester) async {
+    final (player, log, details, navKey) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    unawaited(navKey.currentState!.push(MaterialPageRoute(builder: (_) => const Scaffold(body: Text('cover')))));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
+    expect(find.text('cover'), findsOneWidget);
+    expect(find.byType(ConversationDetailPage, skipOffstage: false), findsOneWidget,
+        reason: 'the detail page is still mounted under the covering route');
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty, reason: 'no auto-play behind a covering route');
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('pausing the app abandons the queued search auto-seek and resume does not play', (tester) async {
+    final (player, log, details, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    details.complete(searchHydrated());
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty, reason: 'no auto-play while paused');
+    expect(player.plays, 0);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'the abandoned auto-seek must not revive on resume');
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('a user seek before hydration cancels the queued search auto-seek', (tester) async {
+    final (player, log, details, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    final controller = tester.widget<ConversationBottomBar>(find.byType(ConversationBottomBar)).playbackController!;
+    controller.seek(0, play: true, strict: true);
+    await settle(tester);
+    final before = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(before, isNotEmpty, reason: 'the reader gesture ran on its own');
+    expect(before.where((l) => l.contains('route=search')), isEmpty);
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    final landed = log.where((l) => l.contains('result=ok')).toList();
+    expect(landed, hasLength(1),
+        reason: 'only the reader gesture lands: ${log.where((l) => l.startsWith('[playback-seek]')).toList()}');
+    expect(landed.single, contains('route=play'));
+    expect(landed.single, contains('wall=0.000'));
+    expect(log.where((l) => l.contains('route=search')), isEmpty,
+        reason: 'late hydration must not run the cancelled search auto-seek');
+    expect(player.seeks, [0]);
+    expect(player.plays, 1);
     stopCapturingSeekLog();
     await tester.pumpWidget(const SizedBox.shrink());
     await settle(tester);

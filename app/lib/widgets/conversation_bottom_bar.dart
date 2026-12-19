@@ -114,6 +114,11 @@ class ConversationBottomBar extends StatefulWidget {
   final Function(Future<void> Function(double start, double end, {String route}))? onSeekFunctionReady;
   final VoidCallback? onAudioInteraction;
 
+  /// Tells the page whether the bar can play from what it knows (server audio or complete phone
+  /// audio) once the open-time probe answers. The page's first search seek waits only while this is
+  /// false and its opening detail read is still out.
+  final ValueChanged<bool>? onPlayableAudioResolved;
+
   /// Opens Ask 小蜗 about this conversation; the detail bar's Ask button and Ask 小蜗 bar.
   final VoidCallback? onAskOmi;
 
@@ -147,6 +152,7 @@ class ConversationBottomBar extends StatefulWidget {
     this.conversation,
     this.onSeekFunctionReady,
     this.onAudioInteraction,
+    this.onPlayableAudioResolved,
     this.onAskOmi,
     this.askDimmed = false,
     this.fetchAudioUrls,
@@ -285,7 +291,10 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
           if (!_isAudioInitialized) _calculateTotalDuration();
         });
       }
-    }, onError: (Object _) {});
+      widget.onPlayableAudioResolved?.call(_hasPlayableAudio);
+    }, onError: (Object _) {
+      widget.onPlayableAudioResolved?.call(_hasPlayableAudio);
+    });
   }
 
   /// Stable tear-off for attach/detach — a fresh `_seekWall` tear-off is equal
@@ -375,13 +384,14 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     final generation = _loadGeneration;
     // Only an intent that already existed when the source changed is resumed here; a new play
     // started after the change (for example after hydration) drives the fresh audio itself.
-    final resumePendingPlay = controller.hasPendingPlay;
+    final resumeIntent = controller.hasPendingPlay ? controller.intentGeneration : null;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || generation != _loadGeneration) return;
       controller.playerDetached();
       // D-B14-1: the tap that was loading the old source still wants to play; run it once more on
-      // the new one. Only the latest intent counts (checked in _seekWall).
-      if (resumePendingPlay && controller.hasPendingPlay) {
+      // the new one. The generation pins that resume to the interrupted intent, so an intent that
+      // arrived after this snapshot is left to its own seek instead of being resumed twice.
+      if (resumeIntent != null && controller.hasPendingPlay && controller.intentGeneration == resumeIntent) {
         unawaited(
           _resumePendingPlay(controller, const Duration(milliseconds: 0)),
         );
@@ -602,6 +612,8 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     final route = _pendingSeekRoute ?? (play ? 'play' : 'scrub');
     _pendingSeekRoute = null;
     final generation = ++_seekGeneration;
+    final controllerAtEntry = widget.playbackController;
+    final intentAtEntry = controllerAtEntry?.intentGeneration;
     final stopwatch = Stopwatch()..start();
     int elapsedMs() => waited.inMilliseconds + stopwatch.elapsedMilliseconds;
     if (!_isAudioInitialized && !await _initAudioIfNeeded()) {
@@ -615,6 +627,14 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
         waitedMs: elapsedMs(),
         result: _failure == _AudioFailure.unmappable ? 'unmappable' : 'no_audio',
       );
+      // A resolved search auto-play with no audio is terminal: drop its play half so a later
+      // source change cannot revive it. A newer intent (another line, Play) is left alone.
+      if (route == 'search' &&
+          controllerAtEntry != null &&
+          controllerAtEntry.intentGeneration == intentAtEntry &&
+          controllerAtEntry.hasPendingPlay) {
+        controllerAtEntry.cancelPendingPlay();
+      }
       return;
     }
     if (!mounted || _audioPlayer == null || generation != _seekGeneration) return;
