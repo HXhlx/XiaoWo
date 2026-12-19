@@ -1198,7 +1198,9 @@ class SharedPreferencesUtil {
       if (!await prefs.setInt(
         'localAudioRetentionDays',
         clampLocalAudioRetentionDays(days),
-      )) return;
+      )) {
+        return;
+      }
     }
     await prefs.setBool(markerKey, true);
   }

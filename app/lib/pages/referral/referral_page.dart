@@ -44,10 +44,24 @@ String referralShortLink(String url) {
 }
 
 class ReferralPage extends StatefulWidget {
-  const ReferralPage({super.key, this.createSession, this.accountChanges, this.shareLink});
+  const ReferralPage({super.key, this.createSession, this.accountChanges, this.shareLink})
+      : _campaignEnabled = mobileReferralCampaignEnabled;
+
+  /// Test-only instance gate so widget coverage does not depend on the build define.
+  @visibleForTesting
+  const ReferralPage.forTest({
+    super.key,
+    required ReferralLinkSession Function() testSessionFactory,
+    required bool campaignEnabled,
+    this.accountChanges,
+    this.shareLink,
+  })  : createSession = testSessionFactory,
+        _campaignEnabled = campaignEnabled;
+
   final ReferralLinkSession Function()? createSession;
   final Stream<void>? accountChanges;
   final Future<void> Function(String, Rect)? shareLink;
+  final bool _campaignEnabled;
 
   @override
   State<ReferralPage> createState() => _ReferralPageState();
@@ -70,7 +84,7 @@ class _ReferralPageState extends State<ReferralPage> with WidgetsBindingObserver
   void initState() {
     super.initState();
     PlatformManager.instance.analytics.pageOpened('Referral Program');
-    if (!mobileReferralCampaignEnabled) return;
+    if (!widget._campaignEnabled) return;
     WidgetsBinding.instance.addObserver(this);
     _accountSubscription = (widget.accountChanges ?? AuthService.instance.sessionGenerationEvents.map((_) {}))
         .listen((_) => _accountChanged());
@@ -308,7 +322,7 @@ class _ReferralPageState extends State<ReferralPage> with WidgetsBindingObserver
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    if (!mobileReferralCampaignEnabled || (!_loading && _campaign?.enabled != true)) return _affiliate(context);
+    if (!widget._campaignEnabled || (!_loading && _campaign?.enabled != true)) return _affiliate(context);
     if (_loading) {
       return Scaffold(
         appBar: AppBar(leading: const OmiBackButton(), title: Text(l10n.referralProgram)),

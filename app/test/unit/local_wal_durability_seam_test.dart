@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/backend/schema/conversation.dart';
+import 'package:omi/env/local_fork.dart' as fork;
 import 'package:omi/services/audio_sources/audio_source.dart';
 import 'package:omi/services/wals/local_wal_sync.dart';
 import 'package:omi/services/wals/wal.dart';
@@ -189,7 +190,7 @@ void main() {
     expect(index.every((wal) => wal.syncedAt == 0 && wal.status == WalStatus.miss), isTrue);
     expect(
       index.map((wal) => (wal.syncedFrameOffset, wal.holdForUser)),
-      [(0, false), (5, false), (5, false)],
+      [(0, false), (5, fork.localFork), (5, fork.localFork)],
     );
     final payloads = <int>[];
     for (final wal in index) {
@@ -284,7 +285,7 @@ void main() {
     expect(indexed.totalFrames, 1);
     expect(indexed.status, WalStatus.miss);
     expect(indexed.syncedAt, 0);
-    expect(indexed.holdForUser, isFalse);
+    expect(indexed.holdForUser, fork.localFork);
   });
 
   test('stopped ledger retries a refused write automatically after free space returns', () async {
