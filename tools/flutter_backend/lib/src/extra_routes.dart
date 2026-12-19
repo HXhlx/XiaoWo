@@ -1010,9 +1010,44 @@ class ExtraRoutes {
       final c = _conversations.get(h.conversationId);
       if (c == null) continue;
       if (!includeDiscarded && c.discarded) continue;
-      out.add(_withMatchSnippets(c.toJson(), h.text, h.start, h.end));
+      final matched = _matchedTranscriptSegment(c.transcript, h.text, h.start, h.end, query);
+      out.add(
+        matched == null
+            ? _withMatchSnippets(c.toJson(), h.text, h.start, h.end)
+            : _withMatchSnippets(c.toJson(), matched.text.trim(), matched.start, matched.end),
+      );
     }
     return out;
+  }
+
+  /// The original transcript sentence this timed chunk hit provably contains:
+  /// the literal query appears in both chunk and sentence, and the whole
+  /// sentence lies inside the chunk's text and non-empty time span. Earliest on
+  /// repeats; null keeps the chunk snippet when the match cannot be proven.
+  static TranscriptSegment? _matchedTranscriptSegment(
+    List<TranscriptSegment>? segments,
+    String chunkText,
+    double? chunkStart,
+    double? chunkEnd,
+    String query,
+  ) {
+    final needle = query.trim().toLowerCase();
+    if (needle.isEmpty || segments == null) return null;
+    if (chunkStart == null || chunkEnd == null) return null;
+    if (!chunkStart.isFinite || !chunkEnd.isFinite) return null;
+    if (chunkStart < 0 || chunkEnd <= chunkStart) return null;
+    if (!chunkText.toLowerCase().contains(needle)) return null;
+    TranscriptSegment? match;
+    for (final s in segments) {
+      if (!s.start.isFinite || !s.end.isFinite) continue;
+      if (s.start < 0 || s.end <= s.start) continue;
+      if (s.start < chunkStart || s.end > chunkEnd) continue;
+      final text = s.text.trim();
+      if (text.isEmpty || !text.toLowerCase().contains(needle)) continue;
+      if (!chunkText.contains(text)) continue;
+      if (match == null || s.start < match.start) match = s;
+    }
+    return match;
   }
 
   /// [Conversation] models for the agent tool, ranked like the search page.
