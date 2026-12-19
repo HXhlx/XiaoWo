@@ -1,0 +1,4 @@
+{
+  "change": "Cactus can load Qwen3.5 models on supported 64-bit Arm Android devices",
+  "platforms": ["android"]
+}

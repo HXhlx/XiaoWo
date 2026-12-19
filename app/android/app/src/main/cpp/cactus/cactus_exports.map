@@ -1,0 +1,8 @@
+{
+  global:
+    cactus_init;
+    cactus_complete;
+    cactus_destroy;
+    cactus_reset;
+  local: *;
+};

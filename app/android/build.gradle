@@ -16,6 +16,20 @@ allprojects {
     }
 }
 
+// The pinned cactus 1.3.0 Flutter plugin ships old libcactus*.so files in its
+// Android jniLibs. This app builds one pinned v1.14 libcactus.so from
+// src/main/cpp/cactus instead; clear that module's jniLibs so the APK contains
+// only the CMake artifact. No pickFirst and no pub-cache edits.
+subprojects { subproject ->
+    if (subproject.name == 'cactus') {
+        subproject.plugins.withId('com.android.library') {
+            subproject.androidComponents.finalizeDsl { androidDsl ->
+                androidDsl.sourceSets.getByName('main').jniLibs.setSrcDirs([])
+            }
+        }
+    }
+}
+
 rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"

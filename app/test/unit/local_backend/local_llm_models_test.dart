@@ -2,6 +2,7 @@
 // test reaches into `src/` to keep the two lists in lockstep.
 // ignore_for_file: implementation_imports
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -45,6 +46,7 @@ Uint8List _zip(Map<String, List<int>> members) {
 void main() {
   late Directory root;
   late PathProviderPlatform previousPaths;
+  final cactusModel = localLlmModel('cactus-qwen3.5-0.8b-int4')!;
 
   setUp(() {
     root = Directory.systemTemp.createTempSync('local_llm_models_test');
@@ -212,5 +214,76 @@ void main() {
     );
     // The half-written directory is gone: the next attempt starts clean.
     expect((await cactusModelDir('cactus-test-bad')).existsSync(), isFalse);
+  });
+
+  Future<Directory> seedCactusModel() async {
+    final dir = await cactusModelDir(cactusModel.slug);
+    await dir.create(recursive: true);
+    await File('${dir.path}/layer_0.weights').writeAsBytes([1, 2, 3, 4]);
+    return dir;
+  }
+
+  test('a cactus init failure keeps files, reports a fixed error, and retries', () async {
+    final dir = await seedCactusModel();
+    var initCalls = 0;
+    final backend = CactusLlmBackend(
+      cactusModel,
+      initContext: (path, contextSize) async {
+        initCalls++;
+        expect(path, dir.path);
+        expect(contextSize, cactusModel.contextSize);
+        return (null, 'synthetic SDK detail at $path (模型已清理,请重新下载)');
+      },
+    );
+    final initFailed = throwsA(
+      isA<LlmException>().having((e) => e.message, 'message', 'on-device llm init failed'),
+    );
+    final calls = <Future<Object?> Function()>[
+      () => backend.complete([
+            {'role': 'user', 'content': 'probe'}
+          ]),
+      () => backend.stream([
+            {'role': 'user', 'content': 'probe'}
+          ]).toList(),
+    ];
+    for (var i = 0; i < calls.length; i++) {
+      await expectLater(calls[i](), initFailed);
+      expect(initCalls, i + 1);
+      expect(File('${dir.path}/layer_0.weights').readAsBytesSync(), [1, 2, 3, 4]);
+      expect(await isLocalLlmModelDownloaded(cactusModel.id), isTrue);
+    }
+  });
+
+  test('a missing cactus model fails as not downloaded without calling init', () async {
+    final dir = await cactusModelDir(cactusModel.slug);
+    final backend = CactusLlmBackend(
+      cactusModel,
+      initContext: (path, contextSize) async => throw StateError('init should not run'),
+    );
+    await expectLater(
+      backend.complete([
+        {'role': 'user', 'content': 'probe'}
+      ]),
+      throwsA(isA<LlmException>().having((e) => e.message, 'message', contains('not downloaded'))),
+    );
+    expect(await dir.exists(), isFalse);
+  });
+
+  test('a long escaped reply fits the enlarged cactus response buffer', () {
+    const unit = '合成验证回答：这一段只用于检查长回复的转义与缓冲，不含任何真实用户内容。\n'
+        '字段示例为 "name":"example"、路径 C:\\temp\\note 与换行后的说明。\n';
+    // Verified Qwen3.5 tokenizer counts 736 tokens, and the 1-token <|im_end|> stop stays <= 768.
+    final reply = unit * 16;
+    final payloadBytes = utf8.encode(jsonEncode({'response': reply})).length;
+    final backend = CactusLlmBackend(cactusModel);
+    int bufferBytes(int multiplier) {
+      final scaled = backend.maxTokens * multiplier;
+      return scaled > 2048 ? scaled : 2048;
+    }
+
+    bool fits(int bufferSize) => payloadBytes < bufferSize;
+    expect(payloadBytes, greaterThan(3072));
+    expect(fits(bufferBytes(4)), isFalse);
+    expect(fits(bufferBytes(CactusLlmBackend.responseBufferMultiplier)), isTrue);
   });
 }
