@@ -11284,11 +11284,11 @@ class AppLocalizationsMs extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Gunakan 小蜗 dengan Siri & Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Benarkan Siri mencari perbualan, kenangan dan tugas anda pada peranti ini. Jika dimatikan, semuanya akan dikeluarkan daripada carian Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11972,12 +11972,12 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Hidupkan 小蜗 dalam Pintasan → Siri. Katakan “$askPhrase” atau “$questionPhrase”, kemudian ajukan soalan anda.';
+    return 'Hidupkan 小蜗 dalam Pintasan → Siri. Sebut dalam bahasa Inggeris “$askPhrase” atau “$questionPhrase”, kemudian ajukan soalan anda.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Anda juga boleh katakan “$searchPhrase for what I did today”.';
+    return ' Anda juga boleh cuba menyebut dalam bahasa Inggeris “$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13166,7 +13166,8 @@ class AppLocalizationsMs extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'Petua: Hidupkan 小蜗 dalam Pintasan → Siri. Arahan Siri mesti dalam bahasa Inggeris.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

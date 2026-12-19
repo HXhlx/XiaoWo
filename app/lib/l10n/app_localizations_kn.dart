@@ -12,7 +12,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get sessionExpiredSignInAgain => 'ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ — ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
 
   @override
-  String get appTitle => 'ಓಮಿ';
+  String get appTitle => '小蜗';
 
   @override
   String get conversationTab => 'ಸಂವಾದ';
@@ -131,7 +131,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get editPerson => 'ವ್ಯಕ್ತಿ ಸಂಪಾದಿಸಿ';
 
   @override
-  String get createPersonHint => 'ಹೊಸ ವ್ಯಕ್ತಿ ರಚಿಸಿ ಮತ್ತು ಓಮಿಯನ್ನು ತಮ್ಮ ಭಾಷಣ ಗುರುತಿಸಲು ತರಬೇತಿ ನೀಡಿ!';
+  String get createPersonHint => 'ಹೊಸ ವ್ಯಕ್ತಿ ರಚಿಸಿ ಮತ್ತು 小蜗 ಯನ್ನು ತಮ್ಮ ಭಾಷಣ ಗುರುತಿಸಲು ತರಬೇತಿ ನೀಡಿ!';
 
   @override
   String get speechProfile => 'ಧ್ವನಿ ಪ್ರೊಫೈಲ್';
@@ -170,7 +170,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get couldNotAccessFile => 'ಆಯ್ದ ಫೈಲ್ ಪ್ರವೇಶಿಸಲಾಗುವುದಿಲ್ಲ';
 
   @override
-  String get askOmi => 'ಓಮಿಗೆ ಕೇಳಿ';
+  String get askOmi => '小蜗 ಗೆ ಕೇಳಿ';
 
   @override
   String get done => 'ಪೂರ್ಣಗೊಂಡಿದೆ';
@@ -301,7 +301,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get noMessagesYet => 'ಇನ್ನೂ ಯಾವ ಸಂದೇಶ ಇಲ್ಲ!\nನೀವು ಸಂವಾದ ಪ್ರಾರಂಭಿಸಿರಿ?';
 
   @override
-  String get deletingMessages => 'ಓಮಿಯ ಸ್ಮೃತಿಯಿಂದ ನಿಮ್ಮ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸುತ್ತಿದೆ…';
+  String get deletingMessages => '小蜗 ಯ ಸ್ಮೃತಿಯಿಂದ ನಿಮ್ಮ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸುತ್ತಿದೆ…';
 
   @override
   String get messageCopied => '✨ ಸಂದೇಶ ಪರಿವರ್ತನೆಗೆ ನಕಲಿ ಮಾಡಲಾಗಿದೆ';
@@ -331,7 +331,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get maxFilesLimit => 'ಒಂದು ಸಮಯದಲ್ಲಿ 4 ಫೈಲ್‌ಗಳು ಮಾತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದು';
 
   @override
-  String get chatWithOmi => 'ಓಮಿಯೊಂದಿಗೆ ಚ್ಯಾಟ್';
+  String get chatWithOmi => '小蜗 ಯೊಂದಿಗೆ ಚ್ಯಾಟ್';
 
   @override
   String get apps => 'ಅಪ್ಲಿಕೇಶನ';
@@ -358,7 +358,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get unableToFetchApps => 'ಅಪ್ಲಿಕೇಶನ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ :(\n\nಆಪಣ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 
   @override
-  String get aboutOmi => 'ಓಮಿ ಬಗ್ಗೆ';
+  String get aboutOmi => '小蜗 ಬಗ್ಗೆ';
 
   @override
   String get privacyPolicy => 'ಗೌಪ್ಯತೆ ನೀತಿ';
@@ -479,7 +479,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get developerSettings => 'ಅಭಿವರ್ಧಕ ಸೆಟ್ಟಿಂಗ್‌ಗಳು';
 
   @override
-  String get getOmiForMac => 'Mac ಯ ಓಮಿ ಪಡೆಯಿರಿ';
+  String get getOmiForMac => 'Mac ಯ 小蜗 ಪಡೆಯಿರಿ';
 
   @override
   String get referralProgram => 'ರೆಫರಲ್ ಪ್ರೋಗ್ರಾಮ್';
@@ -561,7 +561,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get unpairAndForget => 'ಜೋಡಿ ಜೋಡಿ ರದ್ದುಗೊಳಿಸಿ ಮತ್ತು ಸಾಧನ ಮರೆತುಬಿಡಿ';
 
   @override
-  String get deviceDisconnectedMessage => 'ನಿಮ್ಮ ಓಮಿ ಸಂಪರ್ಕ ಛಿನ್ನಗೊಂಡಿದೆ 😔';
+  String get deviceDisconnectedMessage => 'ನಿಮ್ಮ 小蜗 ಸಂಪರ್ಕ ಛಿನ್ನಗೊಂಡಿದೆ 😔';
 
   @override
   String get deviceUnpairedMessage =>
@@ -703,7 +703,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get docs => 'ದಸ್ತಾವೇಜನ';
 
   @override
-  String get yourOmiInsights => 'ನಿಮ್ಮ ಓಮಿ ಸೂಚನೆ';
+  String get yourOmiInsights => 'ನಿಮ್ಮ 小蜗 ಸೂಚನೆ';
 
   @override
   String get today => 'ಇಂದು';
@@ -721,13 +721,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get noActivityYet => 'ಇನ್ನೂ ಯಾವ ಚಟುವಟಿಕೆ ಇಲ್ಲ';
 
   @override
-  String get startConversationToSeeInsights => 'ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಶಾಖೆಗಳು ಇಲ್ಲಿ ನೋಡಲು ಓಮಿಯೊಂದಿಗೆ ಸಂವಾದ ಪ್ರಾರಂಭ ಮಾಡಿ.';
+  String get startConversationToSeeInsights => 'ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಶಾಖೆಗಳು ಇಲ್ಲಿ ನೋಡಲು 小蜗 ಯೊಂದಿಗೆ ಸಂವಾದ ಪ್ರಾರಂಭ ಮಾಡಿ.';
 
   @override
   String get listening => 'ಕೇಳುತ್ತಿದೆ';
 
   @override
-  String get listeningSubtitle => 'ಓಮಿ ಸಕ್ರಿಯವಾಗಿ ಕೇಳಿದ ಒಟ್ಟು ಸಮಯ.';
+  String get listeningSubtitle => '小蜗 ಸಕ್ರಿಯವಾಗಿ ಕೇಳಿದ ಒಟ್ಟು ಸಮಯ.';
 
   @override
   String get understanding => 'ಗ್ರಹಣ';
@@ -761,7 +761,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get upgrade => 'ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ';
 
   @override
-  String get shareStatsMessage => 'ನನ್ನ ಓಮಿ ಅಂಕಿ ಹಂಚಿಕೆ! (xiaowozhushou.icu - ನಿಮ್ಮ ಯಾವಾಗ ಸಕ್ರಿಯ AI ಸಹಾಯಕ)';
+  String get shareStatsMessage => 'ನನ್ನ 小蜗 ಅಂಕಿ ಹಂಚಿಕೆ! (xiaowozhushou.icu - ನಿಮ್ಮ ಯಾವಾಗ ಸಕ್ರಿಯ AI ಸಹಾಯಕ)';
 
   @override
   String get sharePeriodToday => 'ಇಂದು, 小蜗 ಮೂಲಕ:';
@@ -805,7 +805,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get noLogFilesFound => 'ಯಾವ ಲಾಗ್ ಫೈಲ್ ಕಂಡುಬಂದಿಲ್ಲ.';
 
   @override
-  String get omiDebugLog => 'ಓಮಿ ಡೀಬಗ್ ಲಾಗ್';
+  String get omiDebugLog => '小蜗 ಡೀಬಗ್ ಲಾಗ್';
 
   @override
   String get logShared => 'ಲಾಗ್ ಹಂಚಿಕೆ';
@@ -829,7 +829,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get exportDataDesc => 'ಸಂವಾದ JSON ಫೈಲ್‌ಗೆ ರಫ್ತಿ';
 
   @override
-  String get exportedConversations => 'ಓಮಿ ನಿಂದ ಸಂವಾದ ಸರಬರಾಜು';
+  String get exportedConversations => '小蜗 ನಿಂದ ಸಂವಾದ ಸರಬರಾಜು';
 
   @override
   String get exportShared => 'ರಫ್ತಾತಿ ಹಂಚಿಕೆ';
@@ -1040,7 +1040,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String authAccessMessage(String appName) {
-    return 'ನಿಮ್ಮ $appName ಡೇಟಾ ಪ್ರವೇಶಿಸುತ್ತೆ ಓಮಿ ಅಧಿಕೃತ ಮಾಡುವುದು ಅಗತ್ಯ. ಇದು ಪ್ರಮಾಣೀಕರಣ ಬ್ರೌಜರ್ ತೆರೆಯುತ್ತದೆ.';
+    return 'ನಿಮ್ಮ $appName ಡೇಟಾ ಪ್ರವೇಶಿಸುತ್ತೆ 小蜗 ಅಧಿಕೃತ ಮಾಡುವುದು ಅಗತ್ಯ. ಇದು ಪ್ರಮಾಣೀಕರಣ ಬ್ರೌಜರ್ ತೆರೆಯುತ್ತದೆ.';
   }
 
   @override
@@ -11292,11 +11292,11 @@ class AppLocalizationsKn extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Siri ಮತ್ತು Apple Intelligence ಜೊತೆಗೆ 小蜗 ಬಳಸಿ';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಸಂವಾದಗಳು, ಸ್ಮೃತಿಗಳು ಮತ್ತು ಕಾರ್ಯಗಳನ್ನು ಹುಡುಕಲು Siri ಗೆ ಅನುಮತಿಸಿ. ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ಅವು Apple ಹುಡುಕಾಟದಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತವೆ.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11980,12 +11980,12 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು → Siri ನಲ್ಲಿ 小蜗 ಆನ್ ಮಾಡಿ. “$askPhrase” ಅಥವಾ “$questionPhrase” ಎಂದು ಹೇಳಿ, ನಂತರ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ.';
+    return 'ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು → Siri ನಲ್ಲಿ 小蜗 ಆನ್ ಮಾಡಿ. ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ “$askPhrase” ಅಥವಾ “$questionPhrase” ಎಂದು ಹೇಳಿ, ನಂತರ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' ನೀವು “$searchPhrase for what I did today” ಎಂದು ಸಹ ಹೇಳಬಹುದು.';
+    return ' ನೀವು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ “$searchPhrase for what I did today” ಎಂದು ಹೇಳಲು ಸಹ ಪ್ರಯತ್ನಿಸಬಹುದು.';
   }
 
   @override
@@ -13173,7 +13173,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'ಸಲಹೆ: ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು → Siri ನಲ್ಲಿ 小蜗 ಆನ್ ಮಾಡಿ. Siri ಆಜ್ಞೆಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿರಬೇಕು.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -14789,7 +14789,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'ಓಮಿಯಲ್ಲಿ, ನಾವು ನಿಮ್ಮ ಗೌಪ್ಯತೆ ರಕ್ಷಿಸಲು ಪ್ರತಿಶ್ರುತರಾಗಿದ್ದೇವೆ. ಈ ಪುಟವು ನಿಮ್ಮ ಡೇಟಾ ಹೇಗೆ ಸಂಗ್ರಹ ಮತ್ತು ಬಳಕೆ ಮಾಡಬೇಕೆ ಎಂಬುದನ್ನು ನಿಯಂತ್ರಿಸಲು ಅನುಮತಿ ನೀಡುತ್ತದೆ.';
+      '小蜗 ಯಲ್ಲಿ, ನಾವು ನಿಮ್ಮ ಗೌಪ್ಯತೆ ರಕ್ಷಿಸಲು ಪ್ರತಿಶ್ರುತರಾಗಿದ್ದೇವೆ. ಈ ಪುಟವು ನಿಮ್ಮ ಡೇಟಾ ಹೇಗೆ ಸಂಗ್ರಹ ಮತ್ತು ಬಳಕೆ ಮಾಡಬೇಕೆ ಎಂಬುದನ್ನು ನಿಯಂತ್ರಿಸಲು ಅನುಮತಿ ನೀಡುತ್ತದೆ.';
 
   @override
   String get dataProtectionDesc =>
@@ -16034,7 +16034,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'Claude‌ನಲ್ಲಿ ಕಸ್ಟಮ್ ಕನೆಕ್ಟರ್ ಸೇರಿಸುವ ಫಾರ್ಮ್ ತೆರೆಯುತ್ತದೆ. ಅದಕ್ಕೆ 小蜗 ಎಂದು ಹೆಸರಿಟ್ಟು ಲಿಂಕ್ ಅಂಟಿಸಿ.';
 
   @override
-  String get connectClaudeStepApprove => 'ಸೇರಿಸಿ, ನಂತರ ಸಂಪರ್ಕಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು Omiಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ';
+  String get connectClaudeStepApprove => 'ಸೇರಿಸಿ, ನಂತರ ಸಂಪರ್ಕಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು 小蜗 ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ';
 
   @override
   String get connectClaudeStepApproveBody =>
@@ -16153,7 +16153,7 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣಿಸದಿದ್ದರೆ, ಸಾಧನವನ್ನು ಆನ್ ಮಾಡಿ, ನಿಮ್ಮ ಫೋನ್‌ನ ಹತ್ತಿರ ಹಿಡಿದು, ಹೊಸ ಸಾಧನವಾಗಿ ಜೋಡಿಸಿ.';
 
   @override
-  String get voiceSetupTitle => 'ಧ್ವನಿಗಳನ್ನು ಗುರುತಿಸಲು Omiಗೆ ಕಲಿಸಿ';
+  String get voiceSetupTitle => 'ಧ್ವನಿಗಳನ್ನು ಗುರುತಿಸಲು 小蜗 ಗೆ ಕಲಿಸಿ';
 
   @override
   String voiceSetupProgress(int done, int total) {
@@ -16172,7 +16172,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get voiceSetupOwnVoice => 'ನಿಮ್ಮ ಧ್ವನಿ';
 
   @override
-  String get voiceSetupOwnVoiceDone => 'Omiಗೆ ನಿಮ್ಮ ಧ್ವನಿ ಗೊತ್ತು';
+  String get voiceSetupOwnVoiceDone => '小蜗 ಗೆ ನಿಮ್ಮ ಧ್ವನಿ ಗೊತ್ತು';
 
   @override
   String get voiceSetupOwnVoiceTodo => 'ಹೀಗಾದರೆ 小蜗 ನಿಮ್ಮನ್ನು ಬೇರೆ ಯಾರೊಂದಿಗೂ ಗೊಂದಲಗೊಳಿಸುವುದಿಲ್ಲ';
@@ -16199,7 +16199,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get voiceSetupTurnOn => 'ಆನ್ ಮಾಡಿ';
 
   @override
-  String get voiceSetupTeach => 'Omiಗೆ ಕಲಿಸಿ';
+  String get voiceSetupTeach => '小蜗 ಗೆ ಕಲಿಸಿ';
 
   @override
   String voiceBlockerRememberDetail(String name) {
@@ -16245,12 +16245,12 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String confidenceNextVoiceSetup(String name) {
-    return 'Omiಗೆ $name ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಮೊದಲು ಜನರುನಲ್ಲಿ ಧ್ವನಿ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.';
+    return '小蜗 ಗೆ $name ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಮೊದಲು ಜನರುನಲ್ಲಿ ಧ್ವನಿ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.';
   }
 
   @override
   String confidenceNextVoiceLabel(String name) {
-    return 'Omiಗೆ $name ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಸಂವಾದದಲ್ಲಿ ಅವರಿಗೆ ಲೇಬಲ್ ನೀಡಿ.';
+    return '小蜗 ಗೆ $name ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಸಂವಾದದಲ್ಲಿ ಅವರಿಗೆ ಲೇಬಲ್ ನೀಡಿ.';
   }
 
   @override

@@ -12,7 +12,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sessionExpiredSignInAgain => 'सत्र की समय-सीमा समाप्त हो गई — फिर से साइन इन करें।';
 
   @override
-  String get appTitle => 'ओमी';
+  String get appTitle => '小蜗';
 
   @override
   String get conversationTab => 'बातचीत';
@@ -11237,11 +11237,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Siri और Apple Intelligence के साथ 小蜗 का उपयोग करें';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Siri को इस डिवाइस पर आपकी बातचीत, यादें और कार्य खोजने की अनुमति दें। इसे बंद करने पर ये Apple खोज से हट जाएंगे।';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11926,12 +11926,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'शॉर्टकट → Siri में 小蜗 चालू करें। “$askPhrase” या “$questionPhrase” कहकर अपना प्रश्न पूछें।';
+    return 'शॉर्टकट → Siri में 小蜗 चालू करें। अंग्रेज़ी में “$askPhrase” या “$questionPhrase” कहकर अपना प्रश्न पूछें।';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' आप “$searchPhrase for what I did today” भी कह सकते हैं।';
+    return ' आप अंग्रेज़ी में “$searchPhrase for what I did today” कहकर भी आज़मा सकते हैं।';
   }
 
   @override
@@ -13116,7 +13116,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'सुझाव: शॉर्टकट → Siri में 小蜗 चालू करें। Siri कमांड अंग्रेज़ी में होने चाहिए।';
 
   @override
   String billingRecurringPrice(String price, String interval) {

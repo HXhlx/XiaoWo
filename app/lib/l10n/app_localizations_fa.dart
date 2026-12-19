@@ -11253,11 +11253,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'از 小蜗 با Siri و Apple Intelligence استفاده کنید';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'به Siri اجازه دهید تا گفتگوها، یادداشت‌ها و وظایف شما را در این دستگاه پیدا کند. با خاموش کردن این گزینه، آن‌ها از جستجوی Apple حذف می‌شوند.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11942,12 +11942,12 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return '小蜗 را در میان‌برها ← Siri روشن کنید. «$askPhrase» یا «$questionPhrase» بگویید و سپس سؤال خود را بپرسید.';
+    return '小蜗 را در میان‌برها ← Siri روشن کنید. به انگلیسی «$askPhrase» یا «$questionPhrase» بگویید و سپس سؤال خود را بپرسید.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' همچنین می‌توانید بگویید «$searchPhrase for what I did today».';
+    return ' همچنین می‌توانید به انگلیسی امتحان کنید: «$searchPhrase for what I did today».';
   }
 
   @override
@@ -13133,7 +13133,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'نکته: 小蜗 را در میان‌برها ← Siri روشن کنید. دستورهای Siri باید به انگلیسی باشند.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -15315,10 +15315,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get couldNotRefreshConversations => 'نوسازی ممکن نشد.';
 
   @override
-  String get connectDeviceForOfflineSync => 'برای همگام‌سازی، اومی خود را وصل کنید.';
+  String get connectDeviceForOfflineSync => 'برای همگام‌سازی، 小蜗 خود را وصل کنید.';
 
   @override
-  String get useDifferentAccountMessage => 'از حساب خود خارج می‌شوید و تنظیمات اومی این گوشی بازنشانی می‌شود.';
+  String get useDifferentAccountMessage => 'از حساب خود خارج می‌شوید و تنظیمات 小蜗 این گوشی بازنشانی می‌شود.';
 
   @override
   String get rayBanMetaNotFoundAfterSetup => 'عینک پیدا نشد. آیا روشن است؟';
@@ -15344,7 +15344,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get couldNotLoadNotificationSettings => 'بارگذاری تنظیمات شما ممکن نشد.';
 
   @override
-  String get waitForOmiToFinish => 'صبر کنید اومی کارش را تمام کند.';
+  String get waitForOmiToFinish => 'صبر کنید 小蜗 کارش را تمام کند.';
 
   @override
   String get voiceNoteTooShort => 'خیلی کوتاه است. برای ضبط نگه دارید.';

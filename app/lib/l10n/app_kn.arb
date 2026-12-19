@@ -2,7 +2,7 @@
     "@@locale": "kn",
     "sessionExpiredSignInAgain": "ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ — ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
     "@@last_modified": "2024-12-26",
-    "appTitle": "ಓಮಿ",
+    "appTitle": "小蜗",
     "@appTitle": {
         "description": "The app title displayed in various places"
     },
@@ -158,7 +158,7 @@
     "@editPerson": {
         "description": "Title for edit person dialog"
     },
-    "createPersonHint": "ಹೊಸ ವ್ಯಕ್ತಿ ರಚಿಸಿ ಮತ್ತು ಓಮಿಯನ್ನು ತಮ್ಮ ಭಾಷಣ ಗುರುತಿಸಲು ತರಬೇತಿ ನೀಡಿ!",
+    "createPersonHint": "ಹೊಸ ವ್ಯಕ್ತಿ ರಚಿಸಿ ಮತ್ತು 小蜗 ಯನ್ನು ತಮ್ಮ ಭಾಷಣ ಗುರುತಿಸಲು ತರಬೇತಿ ನೀಡಿ!",
     "@createPersonHint": {
         "description": "Hint text for creating a person"
     },
@@ -212,7 +212,7 @@
     "@couldNotAccessFile": {
         "description": "Error when file access fails"
     },
-    "askOmi": "ಓಮಿಗೆ ಕೇಳಿ",
+    "askOmi": "小蜗 ಗೆ ಕೇಳಿ",
     "@askOmi": {
         "description": "Shortcut to ask 小蜗 a question"
     },
@@ -350,7 +350,7 @@
     "@noMessagesYet": {
         "description": "Empty chat state message"
     },
-    "deletingMessages": "ಓಮಿಯ ಸ್ಮೃತಿಯಿಂದ ನಿಮ್ಮ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸುತ್ತಿದೆ…",
+    "deletingMessages": "小蜗 ಯ ಸ್ಮೃತಿಯಿಂದ ನಿಮ್ಮ ಸಂದೇಶಗಳನ್ನು ಅಳಿಸುತ್ತಿದೆ…",
     "@deletingMessages": {
         "description": "Loading text when clearing chat"
     },
@@ -390,7 +390,7 @@
     "@maxFilesLimit": {
         "description": "Max files upload warning"
     },
-    "chatWithOmi": "ಓಮಿಯೊಂದಿಗೆ ಚ್ಯಾಟ್",
+    "chatWithOmi": "小蜗 ಯೊಂದಿಗೆ ಚ್ಯಾಟ್",
     "@chatWithOmi": {
         "description": "Chat share subject"
     },
@@ -426,7 +426,7 @@
     "@unableToFetchApps": {
         "description": "Error when apps fail to load"
     },
-    "aboutOmi": "ಓಮಿ ಬಗ್ಗೆ",
+    "aboutOmi": "小蜗 ಬಗ್ಗೆ",
     "@aboutOmi": {
         "description": "About page title"
     },
@@ -573,7 +573,7 @@
     "@developerSettings": {
         "description": "Title for developer settings page"
     },
-    "getOmiForMac": "Mac ಯ ಓಮಿ ಪಡೆಯಿರಿ",
+    "getOmiForMac": "Mac ಯ 小蜗 ಪಡೆಯಿರಿ",
     "@getOmiForMac": {
         "description": "Mac app download link"
     },
@@ -681,7 +681,7 @@
     "@unpairAndForget": {
         "description": "Unpair and forget device button"
     },
-    "deviceDisconnectedMessage": "ನಿಮ್ಮ ಓಮಿ ಸಂಪರ್ಕ ಛಿನ್ನಗೊಂಡಿದೆ 😔",
+    "deviceDisconnectedMessage": "ನಿಮ್ಮ 小蜗 ಸಂಪರ್ಕ ಛಿನ್ನಗೊಂಡಿದೆ 😔",
     "@deviceDisconnectedMessage": {
         "description": "Message shown when device is disconnected"
     },
@@ -865,7 +865,7 @@
     "@docs": {
         "description": "Documentation button text"
     },
-    "yourOmiInsights": "ನಿಮ್ಮ ಓಮಿ ಸೂಚನೆ",
+    "yourOmiInsights": "ನಿಮ್ಮ 小蜗 ಸೂಚನೆ",
     "@yourOmiInsights": {
         "description": "Usage page title"
     },
@@ -889,7 +889,7 @@
     "@noActivityYet": {
         "description": "Empty state title"
     },
-    "startConversationToSeeInsights": "ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಶಾಖೆಗಳು ಇಲ್ಲಿ ನೋಡಲು ಓಮಿಯೊಂದಿಗೆ ಸಂವಾದ ಪ್ರಾರಂಭ ಮಾಡಿ.",
+    "startConversationToSeeInsights": "ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಶಾಖೆಗಳು ಇಲ್ಲಿ ನೋಡಲು 小蜗 ಯೊಂದಿಗೆ ಸಂವಾದ ಪ್ರಾರಂಭ ಮಾಡಿ.",
     "@startConversationToSeeInsights": {
         "description": "Empty state description"
     },
@@ -897,7 +897,7 @@
     "@listening": {
         "description": "Listening stat title"
     },
-    "listeningSubtitle": "ಓಮಿ ಸಕ್ರಿಯವಾಗಿ ಕೇಳಿದ ಒಟ್ಟು ಸಮಯ.",
+    "listeningSubtitle": "小蜗 ಸಕ್ರಿಯವಾಗಿ ಕೇಳಿದ ಒಟ್ಟು ಸಮಯ.",
     "@listeningSubtitle": {
         "description": "Listening stat subtitle"
     },
@@ -953,7 +953,7 @@
     "@upgrade": {
         "description": "Upgrade button"
     },
-    "shareStatsMessage": "ನನ್ನ ಓಮಿ ಅಂಕಿ ಹಂಚಿಕೆ! (xiaowozhushou.icu - ನಿಮ್ಮ ಯಾವಾಗ ಸಕ್ರಿಯ AI ಸಹಾಯಕ)",
+    "shareStatsMessage": "ನನ್ನ 小蜗 ಅಂಕಿ ಹಂಚಿಕೆ! (xiaowozhushou.icu - ನಿಮ್ಮ ಯಾವಾಗ ಸಕ್ರಿಯ AI ಸಹಾಯಕ)",
     "@shareStatsMessage": {
         "description": "Share stats base message"
     },
@@ -1016,7 +1016,7 @@
     "debugLogs": "ಡೀಬಗ್ ಲಾಗ್",
     "debugLogsAutoDelete": "3 ದಿನ ನಂತರ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅಳಿಸುವುದನ್ನು.",
     "noLogFilesFound": "ಯಾವ ಲಾಗ್ ಫೈಲ್ ಕಂಡುಬಂದಿಲ್ಲ.",
-    "omiDebugLog": "ಓಮಿ ಡೀಬಗ್ ಲಾಗ್",
+    "omiDebugLog": "小蜗 ಡೀಬಗ್ ಲಾಗ್",
     "logShared": "ಲಾಗ್ ಹಂಚಿಕೆ",
     "selectLogFile": "ಲಾಗ್ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ",
     "shareLogs": "ಲಾಗ್ ಹಂಚಿಕೆ",
@@ -1024,7 +1024,7 @@
     "exportStarted": "ರಫ್ತೀಕರಣ ಪ್ರಾರಂಭವಾಯಿತು. ಇದು ಕೆಲವು ಸೆಕೆಂಡುಗಳ ತೆಗೆದುಕೊಳ್ಳಬಹುದು…",
     "exportAllData": "ಎಲ್ಲಾ ಡೇಟಾ ರಫ್ತಿ",
     "exportDataDesc": "ಸಂವಾದ JSON ಫೈಲ್‌ಗೆ ರಫ್ತಿ",
-    "exportedConversations": "ಓಮಿ ನಿಂದ ಸಂವಾದ ಸರಬರಾಜು",
+    "exportedConversations": "小蜗 ನಿಂದ ಸಂವಾದ ಸರಬರಾಜು",
     "exportShared": "ರಫ್ತಾತಿ ಹಂಚಿಕೆ",
     "deleteKnowledgeGraphTitle": "ತಿಳಿವಳಿ ಗ್ರಾಫ್ ಅಳಿಸಿ?",
     "knowledgeGraphDeleted": "ತಿಳಿವಳಿ ಗ್ರಾಫ್ ಅಳಿಸಿ",
@@ -1167,7 +1167,7 @@
             }
         }
     },
-    "authAccessMessage": "ನಿಮ್ಮ {appName} ಡೇಟಾ ಪ್ರವೇಶಿಸುತ್ತೆ ಓಮಿ ಅಧಿಕೃತ ಮಾಡುವುದು ಅಗತ್ಯ. ಇದು ಪ್ರಮಾಣೀಕರಣ ಬ್ರೌಜರ್ ತೆರೆಯುತ್ತದೆ.",
+    "authAccessMessage": "ನಿಮ್ಮ {appName} ಡೇಟಾ ಪ್ರವೇಶಿಸುತ್ತೆ 小蜗 ಅಧಿಕೃತ ಮಾಡುವುದು ಅಗತ್ಯ. ಇದು ಪ್ರಮಾಣೀಕರಣ ಬ್ರೌಜರ್ ತೆರೆಯುತ್ತದೆ.",
     "@authAccessMessage": {
         "placeholders": {
             "appName": {
@@ -10895,8 +10895,8 @@
     "siriShortcutsAskPhrase": "Ask 小蜗",
     "siriShortcutsQuestionPhrase": "Question for 小蜗",
     "siriShortcutsSearchPhrase": "Search 小蜗",
-    "siriIndexSetting": "Use 小蜗 with Siri & Apple Intelligence",
-    "siriIndexSettingDescription": "Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.",
+    "siriIndexSetting": "Siri ಮತ್ತು Apple Intelligence ಜೊತೆಗೆ 小蜗 ಬಳಸಿ",
+    "siriIndexSettingDescription": "ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಸಂವಾದಗಳು, ಸ್ಮೃತಿಗಳು ಮತ್ತು ಕಾರ್ಯಗಳನ್ನು ಹುಡುಕಲು Siri ಗೆ ಅನುಮತಿಸಿ. ಇದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ಅವು Apple ಹುಡುಕಾಟದಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತವೆ.",
     "sendToSupport": "Send to support",
     "deviceDiagnosticsUploadDescription": "Review the diagnostics JSON below. It includes your device identifier, connection history, battery readings, firmware diagnostics, and BLE events. No audio or transcripts are included.",
     "deviceDiagnosticsTicket": "Support ticket code",
@@ -11058,8 +11058,8 @@
     "collapseAction": "ಕುಗ್ಗಿಸಿ",
     "speakerTagPromptNotMeAction": "ನಾನಲ್ಲ",
     "confidenceNextLabels": "{count, plural, =1{ಇನ್ನೂ 1 ಸಂಭಾಷಣೆಯಲ್ಲಿ ಅವರಿಗೆ ಲೇಬಲ್ ಮಾಡಿ.} other{ಇನ್ನೂ {count} ಸಂಭಾಷಣೆಗಳಲ್ಲಿ ಅವರಿಗೆ ಲೇಬಲ್ ಮಾಡಿ.}}",
-    "siriShortcutsSetupHint": "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು → Siri ನಲ್ಲಿ 小蜗 ಆನ್ ಮಾಡಿ. “{askPhrase}” ಅಥವಾ “{questionPhrase}” ಎಂದು ಹೇಳಿ, ನಂತರ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ.",
-    "siriShortcutsSearchHint": " ನೀವು “{searchPhrase} for what I did today” ಎಂದು ಸಹ ಹೇಳಬಹುದು.",
+    "siriShortcutsSetupHint": "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು → Siri ನಲ್ಲಿ 小蜗 ಆನ್ ಮಾಡಿ. ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ “{askPhrase}” ಅಥವಾ “{questionPhrase}” ಎಂದು ಹೇಳಿ, ನಂತರ ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ.",
+    "siriShortcutsSearchHint": " ನೀವು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ “{searchPhrase} for what I did today” ಎಂದು ಹೇಳಲು ಸಹ ಪ್ರಯತ್ನಿಸಬಹುದು.",
     "updateAvailableTitle": "ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ",
     "updateAvailableMessage": "小蜗 ನ ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ, ಸರಿಪಡಿಸುವಿಕೆಗಳು ಮತ್ತು ಸುಧಾರಣೆಗಳೊಂದಿಗೆ.",
     "updateRequiredTitle": "ಅಪ್‌ಡೇಟ್ ಅಗತ್ಯವಿದೆ",
@@ -11389,7 +11389,7 @@
     "firstCaptureShortWarning": "A few more sentences help 小蜗 understand you. About 30 seconds is ideal.",
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
-    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
+    "firstCaptureSiriTip": "ಸಲಹೆ: ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು → Siri ನಲ್ಲಿ 小蜗 ಆನ್ ಮಾಡಿ. Siri ಆಜ್ಞೆಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿರಬೇಕು.",
     "billingRecurringPrice": "{price}{interval, select, year{/ವರ್ಷ} other{/ತಿಂಗಳು}}",
     "connectAnAgent": "ಏಜೆಂಟ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ",
     "connectAnAgentSubtitle": "Claude, ChatGPT, Codex ಅಥವಾ ಯಾವುದೇ ಏಜೆಂಟ್‌ಗಾಗಿ ಸೆಟಪ್ ಪ್ರಾಂಪ್ಟ್ ಪಡೆಯಿರಿ",
@@ -11815,7 +11815,7 @@
     "@membersAndCounting": {
         "description": "Discord member count"
     },
-    "privacyIntro": "ಓಮಿಯಲ್ಲಿ, ನಾವು ನಿಮ್ಮ ಗೌಪ್ಯತೆ ರಕ್ಷಿಸಲು ಪ್ರತಿಶ್ರುತರಾಗಿದ್ದೇವೆ. ಈ ಪುಟವು ನಿಮ್ಮ ಡೇಟಾ ಹೇಗೆ ಸಂಗ್ರಹ ಮತ್ತು ಬಳಕೆ ಮಾಡಬೇಕೆ ಎಂಬುದನ್ನು ನಿಯಂತ್ರಿಸಲು ಅನುಮತಿ ನೀಡುತ್ತದೆ.",
+    "privacyIntro": "小蜗 ಯಲ್ಲಿ, ನಾವು ನಿಮ್ಮ ಗೌಪ್ಯತೆ ರಕ್ಷಿಸಲು ಪ್ರತಿಶ್ರುತರಾಗಿದ್ದೇವೆ. ಈ ಪುಟವು ನಿಮ್ಮ ಡೇಟಾ ಹೇಗೆ ಸಂಗ್ರಹ ಮತ್ತು ಬಳಕೆ ಮಾಡಬೇಕೆ ಎಂಬುದನ್ನು ನಿಯಂತ್ರಿಸಲು ಅನುಮತಿ ನೀಡುತ್ತದೆ.",
     "@privacyIntro": {
         "description": "Data privacy page introduction"
     },
@@ -12294,7 +12294,7 @@
     "connectClaudeStepCopyBody": "Claude ತೆರೆದಾಗ ಲಿಂಕ್ ನಿಮ್ಮ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ.",
     "connectClaudeStepAdd": "ಕಸ್ಟಮ್ ಕನೆಕ್ಟರ್‌ಗೆ ಅಂಟಿಸಿ",
     "connectClaudeStepAddBody": "Claude‌ನಲ್ಲಿ ಕಸ್ಟಮ್ ಕನೆಕ್ಟರ್ ಸೇರಿಸುವ ಫಾರ್ಮ್ ತೆರೆಯುತ್ತದೆ. ಅದಕ್ಕೆ 小蜗 ಎಂದು ಹೆಸರಿಟ್ಟು ಲಿಂಕ್ ಅಂಟಿಸಿ.",
-    "connectClaudeStepApprove": "ಸೇರಿಸಿ, ನಂತರ ಸಂಪರ್ಕಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು Omiಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "connectClaudeStepApprove": "ಸೇರಿಸಿ, ನಂತರ ಸಂಪರ್ಕಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು 小蜗 ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
     "connectClaudeStepApproveBody": "ಇಲ್ಲಿ ಬಳಸುವ ಅದೇ ಖಾತೆಯನ್ನು ಬಳಸಿ, ನಂತರ ಹಿಂತಿರುಗಿ. ಸಂಪರ್ಕವನ್ನು ನಾವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತೇವೆ.",
     "connectClaudeOpen": "ಲಿಂಕ್ ನಕಲಿಸಿ Claude ತೆರೆಯಿರಿ",
     "disconnectClaude": "Claude ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ",
@@ -12329,12 +12329,12 @@
     "pairingRemoveDeviceFailed": "ಈ ಸಾಧನವನ್ನು ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು > 小蜗 > ಪರಿಕರಗಳಲ್ಲಿ ತೆಗೆದುಹಾಕಿ.",
     "pairingPairNewDevice": "ಹೊಸ ಸಾಧನವನ್ನು ಜೋಡಿಸಿ",
     "pairingNewDeviceHint": "ಪಟ್ಟಿಯಲ್ಲಿ ಕಾಣಿಸದಿದ್ದರೆ, ಸಾಧನವನ್ನು ಆನ್ ಮಾಡಿ, ನಿಮ್ಮ ಫೋನ್‌ನ ಹತ್ತಿರ ಹಿಡಿದು, ಹೊಸ ಸಾಧನವಾಗಿ ಜೋಡಿಸಿ.",
-    "voiceSetupTitle": "ಧ್ವನಿಗಳನ್ನು ಗುರುತಿಸಲು Omiಗೆ ಕಲಿಸಿ",
+    "voiceSetupTitle": "ಧ್ವನಿಗಳನ್ನು ಗುರುತಿಸಲು 小蜗 ಗೆ ಕಲಿಸಿ",
     "voiceSetupProgress": "{done}/{total} ಪೂರ್ಣ",
     "voiceSetupReadyTitle": "ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಆನ್ ಆಗಿದೆ",
     "voiceSetupReadyCount": "小蜗 ಗುರುತಿಸುವ ಧ್ವನಿಗಳು: {count}/{total}",
     "voiceSetupOwnVoice": "ನಿಮ್ಮ ಧ್ವನಿ",
-    "voiceSetupOwnVoiceDone": "Omiಗೆ ನಿಮ್ಮ ಧ್ವನಿ ಗೊತ್ತು",
+    "voiceSetupOwnVoiceDone": "小蜗 ಗೆ ನಿಮ್ಮ ಧ್ವನಿ ಗೊತ್ತು",
     "voiceSetupOwnVoiceTodo": "ಹೀಗಾದರೆ 小蜗 ನಿಮ್ಮನ್ನು ಬೇರೆ ಯಾರೊಂದಿಗೂ ಗೊಂದಲಗೊಳಿಸುವುದಿಲ್ಲ",
     "voiceSetupCloudAudio": "ಕ್ಲೌಡ್ ಆಡಿಯೋ",
     "voiceSetupCloudAudioDone": "ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ, ಇದರಿಂದ 小蜗 ಅವುಗಳಿಂದ ಕಲಿಯಬಹುದು",
@@ -12343,7 +12343,7 @@
     "voiceSetupRememberDone": "ನೀವು ಹೆಸರಿಸುವ ಪ್ರತಿಯೊಬ್ಬರ ಧ್ವನಿಯ ಚಿಕ್ಕ ಮಾದರಿಯನ್ನು 小蜗 ಉಳಿಸುತ್ತದೆ",
     "voiceSetupRememberTodo": "ನೀವು ಯಾರಿಗಾದರೂ ಹೆಸರಿಟ್ಟಾಗ ಅವರ ಧ್ವನಿಯ ಚಿಕ್ಕ ಮಾದರಿಯನ್ನು 小蜗 ಉಳಿಸುತ್ತದೆ",
     "voiceSetupTurnOn": "ಆನ್ ಮಾಡಿ",
-    "voiceSetupTeach": "Omiಗೆ ಕಲಿಸಿ",
+    "voiceSetupTeach": "小蜗 ಗೆ ಕಲಿಸಿ",
     "voiceBlockerRememberDetail": "ಮುಂದಿನ ಬಾರಿ 小蜗 {name} ಅವರನ್ನು ಗುರುತಿಸಲು ಇದನ್ನು ಆನ್ ಮಾಡಿ.",
     "voiceBlockerCloudTitle": "ಕ್ಲೌಡ್ ಆಡಿಯೋ ಆಫ್ ಆಗಿದೆ",
     "voiceBlockerCloudDetail": "ಉಳಿಸಿದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಂದ 小蜗 ಧ್ವನಿಗಳನ್ನು ಕಲಿಯುತ್ತದೆ. {name} ಅವರನ್ನು ಗುರುತಿಸಲು ಕ್ಲೌಡ್ ಆಡಿಯೋ ಆನ್ ಮಾಡಿ.",
@@ -12354,8 +12354,8 @@
     "personVoiceNoSample": "ಇನ್ನೂ ಧ್ವನಿ ಮಾದರಿ ಇಲ್ಲ",
     "personVoiceNoSampleDetail": "ಸಂವಾದದಲ್ಲಿ {name} ಅವರಿಗೆ ಲೇಬಲ್ ನೀಡಿ, ಆಗ 小蜗 ಅವರ ಧ್ವನಿಯ ಚಿಕ್ಕ ಮಾದರಿಯನ್ನು ಉಳಿಸುತ್ತದೆ.",
     "personVoiceNeedsSeconds": "ಇನ್ನೂ ಸುಮಾರು {seconds} s ಸ್ಪಷ್ಟವಾದ ಮಾತು {name} ಅವರಿಂದ ಬಂದರೆ ಸಾಕು.",
-    "confidenceNextVoiceSetup": "Omiಗೆ {name} ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಮೊದಲು ಜನರುನಲ್ಲಿ ಧ್ವನಿ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.",
-    "confidenceNextVoiceLabel": "Omiಗೆ {name} ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಸಂವಾದದಲ್ಲಿ ಅವರಿಗೆ ಲೇಬಲ್ ನೀಡಿ.",
+    "confidenceNextVoiceSetup": "小蜗 ಗೆ {name} ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಮೊದಲು ಜನರುನಲ್ಲಿ ಧ್ವನಿ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ.",
+    "confidenceNextVoiceLabel": "小蜗 ಗೆ {name} ಅವರ ಧ್ವನಿ ಮಾದರಿಯೂ ಬೇಕು. ಸಂವಾದದಲ್ಲಿ ಅವರಿಗೆ ಲೇಬಲ್ ನೀಡಿ.",
     "peopleDeletePartial": "ಎಲ್ಲರನ್ನೂ ಅಳಿಸಲಾಗಲಿಲ್ಲ: {deleted}/{total} ಜನರನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಉಳಿದವರಿಗಾಗಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "voiceProfileEndToTeach": "小蜗 ಈಗ ಸಂವಾದವನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದೆ. ಅದನ್ನು ಅಂತ್ಯಗೊಳಿಸಿ; 小蜗 ಎಂದಿನಂತೆ ಉಳಿಸಿ, ನಂತರ ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಆಲಿಸುತ್ತದೆ.",
     "voiceProfileEndAndTeach": "ಸಂವಾದ ಅಂತ್ಯಗೊಳಿಸಿ ಮತ್ತು ಕಲಿಸಿ",

@@ -11336,11 +11336,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Χρησιμοποιήστε το 小蜗 με το Siri και το Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Επιτρέψτε στο Siri να βρίσκει τις συνομιλίες, τις αναμνήσεις και τις εργασίες σας σε αυτή τη συσκευή. Αν το απενεργοποιήσετε, θα αφαιρεθούν από την αναζήτηση της Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -12025,12 +12025,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Ενεργοποιήστε το 小蜗 στις Συντομεύσεις → Siri. Πείτε «$askPhrase» ή «$questionPhrase» και μετά κάντε την ερώτησή σας.';
+    return 'Ενεργοποιήστε το 小蜗 στις Συντομεύσεις → Siri. Πείτε στα αγγλικά «$askPhrase» ή «$questionPhrase» και μετά κάντε την ερώτησή σας.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Μπορείτε επίσης να πείτε «$searchPhrase for what I did today».';
+    return ' Μπορείτε επίσης να δοκιμάσετε να πείτε στα αγγλικά «$searchPhrase for what I did today».';
   }
 
   @override
@@ -13221,7 +13221,8 @@ class AppLocalizationsEl extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'Συμβουλή: Ενεργοποιήστε το 小蜗 στις Συντομεύσεις → Siri. Οι εντολές του Siri πρέπει να είναι στα αγγλικά.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

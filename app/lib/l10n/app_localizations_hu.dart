@@ -11301,11 +11301,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Használja az 小蜗 alkalmazást a Siri és az Apple Intelligence szolgáltatással';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Engedje meg, hogy a Siri megtalálja a beszélgetéseit, emlékeit és feladatait ezen az eszközön. Ha kikapcsolja, ezek eltűnnek az Apple kereséséből.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11989,12 +11989,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Kapcsolja be az 小蜗 alkalmazást a Parancsikonok → Siri menüben. Mondja ki: „$askPhrase” vagy „$questionPhrase”, majd tegye fel kérdését.';
+    return 'Kapcsolja be az 小蜗 alkalmazást a Parancsikonok → Siri menüben. Mondja ki angolul: „$askPhrase” vagy „$questionPhrase”, majd tegye fel kérdését.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Elmondhatja azt is: „$searchPhrase for what I did today”.';
+    return ' Kipróbálhatja angolul is: „$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13184,7 +13184,8 @@ class AppLocalizationsHu extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip =>
+      'Tipp: kapcsolja be az 小蜗 alkalmazást a Parancsikonok → Siri menüben. A Siri-parancsoknak angolul kell lenniük.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

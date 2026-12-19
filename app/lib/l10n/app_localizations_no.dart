@@ -11258,11 +11258,11 @@ class AppLocalizationsNo extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Bruk 小蜗 med Siri og Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'La Siri finne samtalene, minnene og oppgavene dine på denne enheten. Hvis du slår dette av, fjernes de fra Apples søk.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11946,12 +11946,12 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Slå på 小蜗 i Snarveier → Siri. Si «$askPhrase» eller «$questionPhrase», og still deretter spørsmålet ditt.';
+    return 'Slå på 小蜗 i Snarveier → Siri. Si på engelsk «$askPhrase» eller «$questionPhrase», og still deretter spørsmålet ditt.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Du kan også si «$searchPhrase for what I did today».';
+    return ' Du kan også prøve å si på engelsk «$searchPhrase for what I did today».';
   }
 
   @override
@@ -13135,7 +13135,7 @@ class AppLocalizationsNo extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tips: Slå på 小蜗 i Snarveier → Siri. Siri-kommandoer må være på engelsk.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

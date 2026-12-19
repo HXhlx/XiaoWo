@@ -14,6 +14,11 @@ import 'package:flutter_test/flutter_test.dart';
 ///     `/training` and `/wrapped` URLs (Omi Glass hardware copy stays);
 ///   * the three English Siri shortcut phrases are not translated in any
 ///     locale, and the Chinese Siri hints tell readers to use English;
+///   * every locale's app title, ask/chat labels and firmware label name 小蜗,
+///     and no locale ships an old brand token (including attached script and
+///     locale-specific transliteration forms) except fixed hardware copy;
+///   * Siri hint placeholders, the search example and brand names stay intact,
+///     and Chinese text has no extra ASCII space next to 小蜗;
 ///   * the dev / prod Android `app_name` are the 小蜗 names.
 /// Later brand sweeps rewrote the ARBs, so the registry now pins only the
 /// remaining hardware name instead of claiming every locale is untouched.
@@ -126,6 +131,110 @@ void main() {
     ]) {
       expect(zh![key], contains('英语'), reason: 'zh:$key must tell readers Siri commands use English');
     }
+  });
+
+  test('every locale names the app 小蜗 and keeps old brand tokens out of UI copy', () {
+    final arbs = _loadArbs();
+    expect(arbs, isNotEmpty);
+    const hardwareKeys = {'pairingTitleOmiGlass', 'connectOmiOmiGlass', 'updateOmiGlassFirmware'};
+    const transliterations = {
+      'ar': ['أومي'],
+      'fa': ['اومی'],
+      'hi': ['ओमी'],
+      'kn': ['ಓಮಿ'],
+    };
+    final cyrillicOldBrand = {
+      'sr': RegExp(r'(?<![А-Яа-яЁёІіЇїЄє])Оми'),
+      'be': RegExp(r'(?<![А-Яа-яЁёІіЇїЄє])Омі'),
+    };
+    final asciiOldBrand = RegExp(r'(?<![A-Za-z])[Oo][Mm][Ii](?![A-Za-z])');
+    final offenders = <String>[];
+    for (final entry in arbs.entries) {
+      final locale = entry.key;
+      final arb = entry.value;
+      expect(arb['appTitle'], '小蜗', reason: '$locale:appTitle must be 小蜗');
+      for (final key in const ['askOmi', 'chatWithOmi', 'updateOmiFirmware']) {
+        final value = arb[key];
+        expect(
+          value is String && value.contains('小蜗'),
+          isTrue,
+          reason: '$locale:$key must show 小蜗 (was $value)',
+        );
+      }
+      for (final message in arb.entries) {
+        if (message.key.startsWith('@') || message.value is! String) continue;
+        var value = message.value as String;
+        if (hardwareKeys.contains(message.key)) {
+          value = value.replaceAll('Omi Glass', '').replaceAll('OmiGlass', '');
+        }
+        final hits = <String>[
+          if (asciiOldBrand.hasMatch(value)) 'ASCII "${asciiOldBrand.firstMatch(value)!.group(0)}"',
+          for (final token in transliterations[locale] ?? const <String>[])
+            if (value.contains(token)) '"$token"',
+          if (cyrillicOldBrand[locale]?.hasMatch(value) ?? false)
+            '${cyrillicOldBrand[locale]!.firstMatch(value)!.group(0)}',
+        ];
+        if (hits.isNotEmpty) offenders.add('$locale:${message.key} (${hits.join(', ')}): $value');
+      }
+    }
+    expect(offenders, isEmpty, reason: 'old brand tokens remain:\n${offenders.join('\n')}');
+  });
+
+  test('Siri hints keep placeholders, search example and brand names in every locale', () {
+    final arbs = _loadArbs();
+    expect(arbs, isNotEmpty);
+    const rtlLocales = {'ar', 'fa', 'he', 'ur'};
+    final offenders = <String>[];
+    for (final entry in arbs.entries) {
+      final locale = entry.key;
+      final arb = entry.value;
+      for (final key in const ['firstCaptureSiriTip', 'siriIndexSetting', 'siriShortcutsSetupHint']) {
+        final value = arb[key];
+        if (value is! String || !value.contains('小蜗')) {
+          offenders.add('$locale:$key must mention 小蜗 (was $value)');
+        }
+      }
+      final setup = arb['siriShortcutsSetupHint'];
+      if (setup is! String ||
+          RegExp(r'\{askPhrase\}').allMatches(setup).length != 1 ||
+          RegExp(r'\{questionPhrase\}').allMatches(setup).length != 1) {
+        offenders.add('$locale:siriShortcutsSetupHint must use each phrase placeholder once (was $setup)');
+      }
+      final search = arb['siriShortcutsSearchHint'];
+      if (search is! String ||
+          !search.startsWith(' ') ||
+          search.startsWith('  ') ||
+          RegExp(r'\{searchPhrase\}').allMatches(search).length != 1 ||
+          !search.contains('{searchPhrase} for what I did today')) {
+        offenders.add('$locale:siriShortcutsSearchHint lost its leading space or search example (was $search)');
+      }
+      final arrow = rtlLocales.contains(locale) ? '←' : '→';
+      for (final key in const ['firstCaptureSiriTip', 'siriShortcutsSetupHint']) {
+        final value = arb[key];
+        if (value is! String || !value.contains(arrow)) {
+          offenders.add('$locale:$key must use $arrow in its Shortcuts → Siri path (was $value)');
+        }
+      }
+    }
+    expect(offenders, isEmpty, reason: 'Siri hint regressions:\n${offenders.join('\n')}');
+  });
+
+  test('zh has no extra ASCII space between 小蜗 and Chinese characters', () {
+    final zh = _loadArbs()['zh'];
+    expect(zh, isNotNull);
+    final extraSpace = RegExp(r'[\u4e00-\u9fff] +小蜗|小蜗 +[\u4e00-\u9fff]');
+    expect(extraSpace.hasMatch('汉  小蜗'), isTrue);
+    expect(extraSpace.hasMatch('小蜗  汉'), isTrue);
+    expect(extraSpace.hasMatch('abc  小蜗'), isFalse);
+    expect(extraSpace.hasMatch('123  小蜗'), isFalse);
+    expect(extraSpace.hasMatch('小蜗  abc'), isFalse);
+    expect(extraSpace.hasMatch('小蜗  123'), isFalse);
+    final offenders = <String>[
+      for (final message in zh!.entries)
+        if (!message.key.startsWith('@') && message.value is String && extraSpace.hasMatch(message.value as String))
+          '${message.key}: ${message.value}',
+    ];
+    expect(offenders, isEmpty, reason: 'extra space next to 小蜗 in zh:\n${offenders.join('\n')}');
   });
 
   test('Android dev/prod app_name are the 小蜗 names', () {

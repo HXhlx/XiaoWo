@@ -14348,7 +14348,7 @@
             }
         }
     },
-    "siriShortcutsSetupHint": "Turn on 小蜗 in Shortcuts → Siri. Say “{askPhrase}” or “{questionPhrase},” then speak your question.",
+    "siriShortcutsSetupHint": "Turn on 小蜗 in Shortcuts → Siri. Say “{askPhrase}” or “{questionPhrase}” in English, then ask your question.",
     "@siriShortcutsSetupHint": {
         "description": "Guidance for enabling Ask 小蜗 in the iOS Shortcuts app; askPhrase/questionPhrase are literal English Siri phrases",
         "placeholders": {
@@ -14360,7 +14360,7 @@
             }
         }
     },
-    "siriShortcutsSearchHint": " You can also say “{searchPhrase} for what I did today.”",
+    "siriShortcutsSearchHint": " You can also try saying in English “{searchPhrase} for what I did today”.",
     "@siriShortcutsSearchHint": {
         "description": "Optional iOS 27 search phrase guidance appended to the Shortcuts setup hint; searchPhrase is a literal English Siri phrase",
         "placeholders": {
@@ -15868,7 +15868,7 @@
     "firstCaptureShortWarning": "A few more sentences help 小蜗 understand you. About 30 seconds is ideal.",
     "firstCaptureCancelTitle": "Leave This Recording?",
     "firstCaptureCancelWarning": "Going back stops this recording. Keep talking to give 小蜗 a few more sentences.",
-    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri.",
+    "firstCaptureSiriTip": "Tip: Enable 小蜗 in Shortcuts → Siri. Siri commands must be in English.",
     "billingRecurringPrice": "{price}{interval, select, year{/year} other{/month}}",
     "@billingRecurringPrice": {
         "description": "Recurring catalog total with an unambiguous formatted currency amount; interval is month or year",

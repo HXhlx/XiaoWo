@@ -11268,11 +11268,11 @@ class AppLocalizationsSr extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Користите 小蜗 са Siri и Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Дозволите Siri да пронађе ваше разговоре, успомене и задатке на овом уређају. Ако ово искључите, они ће бити уклоњени из Apple претраге.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11956,12 +11956,12 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Укључите 小蜗 у Пречицама → Siri. Реците „$askPhrase“ или „$questionPhrase“, а затим поставите своје питање.';
+    return 'Укључите 小蜗 у Пречицама → Siri. Реците на енглеском „$askPhrase“ или „$questionPhrase“, а затим поставите своје питање.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Можете рећи и „$searchPhrase for what I did today“.';
+    return ' Можете покушати да кажете и на енглеском „$searchPhrase for what I did today“.';
   }
 
   @override
@@ -13146,7 +13146,7 @@ class AppLocalizationsSr extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Савет: укључите 小蜗 у Пречицама → Siri. Siri команде морају бити на енглеском.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -15627,7 +15627,7 @@ class AppLocalizationsSr extends AppLocalizations {
       'Conversations and recordings are stored on your device. When you enable cloud services, data is sent over HTTPS to the service providers you choose.';
 
   @override
-  String get consentPromiseOpenSource => 'Оми је отвореног кода, па свако може да провери шта ради.';
+  String get consentPromiseOpenSource => '小蜗 је отвореног кода, па свако може да провери шта ради.';
 
   @override
   String get consentPromiseDeleteAnytime =>
@@ -15645,7 +15645,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get permissionPrimingNotificationsBody =>
-      'Оми шаље сажетке разговора, подсетнике за задатке и одговоре из ваших апликација. Ово можете да промените у подешавањима у било ком тренутку.';
+      '小蜗 шаље сажетке разговора, подсетнике за задатке и одговоре из ваших апликација. Ово можете да промените у подешавањима у било ком тренутку.';
 
   @override
   String get permissionPrimingNotificationsCta => 'Дозволи обавештења';
@@ -15658,7 +15658,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get permissionPrimingLocationBody =>
-      'Оми бележи где се сваки разговор одвијао, па касније можете да га пронађете по месту. Ово можете да промените у подешавањима у било ком тренутку.';
+      '小蜗 бележи где се сваки разговор одвијао, па касније можете да га пронађете по месту. Ово можете да промените у подешавањима у било ком тренутку.';
 
   @override
   String get permissionPrimingLocationCta => 'Дозволи приступ локацији';
@@ -15667,7 +15667,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get permissionPrimingLocationSample => 'Кафа са Семом · Центар града';
 
   @override
-  String get permissionPrimingBackgroundTitle => 'Нека Оми ради у позадини';
+  String get permissionPrimingBackgroundTitle => 'Нека 小蜗 ради у позадини';
 
   @override
   String get pairingHavingTrouble => 'Имате проблема?';
@@ -15691,28 +15691,28 @@ class AppLocalizationsSr extends AppLocalizations {
   String get pairingReadyTitle => 'Ваш уређај је спреман';
 
   @override
-  String get firstMemoryListeningDevice => 'Слушање преко уређаја Оми';
+  String get firstMemoryListeningDevice => 'Слушање преко уређаја 小蜗';
 
   @override
   String get firstMemoryListeningPhone => 'Слушање преко телефона';
 
   @override
-  String get firstMemoryMicrophoneNeeded => 'Омију је потребан микрофон да би вас чуо.';
+  String get firstMemoryMicrophoneNeeded => '小蜗-ју је потребан микрофон да би вас чуо.';
 
   @override
   String get firstMemoryAllowMicrophone => 'Дозволи микрофон';
 
   @override
-  String get firstMemoryCouldNotStart => 'Оми није могао да почне да слуша. За сада можете да прескочите овај корак.';
+  String get firstMemoryCouldNotStart => '小蜗 није могао да почне да слуша. За сада можете да прескочите овај корак.';
 
   @override
-  String get firstMemoryFreeTalkTitle => 'Испричајте Омију како вам је протекла недеља';
+  String get firstMemoryFreeTalkTitle => 'Испричајте 小蜗-ју како вам је протекла недеља';
 
   @override
-  String get firstMemoryFreeTalkDevice => 'Само причајте. Ваш Оми већ слуша, не треба да притискате ниједно дугме.';
+  String get firstMemoryFreeTalkDevice => 'Само причајте. Ваш 小蜗 већ слуша, не треба да притискате ниједно дугме.';
 
   @override
-  String get firstMemoryFreeTalkPhone => 'Само причајте. За сада Оми слуша преко телефона.';
+  String get firstMemoryFreeTalkPhone => 'Само причајте. За сада 小蜗 слуша преко телефона.';
 
   @override
   String get firstMemoryFreeTalkHints =>
@@ -15748,7 +15748,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get voiceProfileRecordingInProgress =>
-      'Оми тренутно снима разговор. Прво га завршите, па се вратите да научите Оми свом гласу.';
+      '小蜗 тренутно снима разговор. Прво га завршите, па се вратите да научите 小蜗 свом гласу.';
 
   @override
   String playbackSkipBack(String seconds) {
@@ -15779,7 +15779,7 @@ class AppLocalizationsSr extends AppLocalizations {
   }
 
   @override
-  String get deviceCatchUpFromOmi => 'са вашег Омија';
+  String get deviceCatchUpFromOmi => 'са вашег 小蜗-ја';
 
   @override
   String get deviceNotUploading => 'Не отпрема се';
@@ -15794,7 +15794,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get onTheWayMovingFromOmi =>
-      'Звук се преноси са вашег Омија на овај телефон. Разговори се појављују чим стигну.';
+      'Звук се преноси са вашег 小蜗-ја на овај телефон. Разговори се појављују чим стигну.';
 
   @override
   String get uploadsNotGoingThrough => 'Отпремање не успева';
@@ -15804,8 +15804,8 @@ class AppLocalizationsSr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Снимци су безбедни на овом телефону. Број снимака: $count. Оми аутоматски наставља да покушава.',
-      one: '1 снимак је безбедан на овом телефону. Оми аутоматски наставља да покушава.',
+      other: 'Снимци су безбедни на овом телефону. Број снимака: $count. 小蜗 аутоматски наставља да покушава.',
+      one: '1 снимак је безбедан на овом телефону. 小蜗 аутоматски наставља да покушава.',
     );
     return '$_temp0';
   }
@@ -15820,7 +15820,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get syncCardNoNewRecordings => 'Нема нових снимака за синхронизацију';
 
   @override
-  String get deviceAlsoCatchingUp => 'преноси се и са вашег Омија';
+  String get deviceAlsoCatchingUp => 'преноси се и са вашег 小蜗-ја';
 
   @override
   String localAudioKeepDays(int days) {
@@ -15834,7 +15834,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String localAudioKeepDaysConfirmMessage(int days) {
-    return 'Звук старији од $days дана биће уклоњен са овог телефона. Разговори остају, као и звук који Оми чува у облаку.';
+    return 'Звук старији од $days дана биће уклоњен са овог телефона. Разговори остају, као и звук који 小蜗 чува у облаку.';
   }
 
   @override

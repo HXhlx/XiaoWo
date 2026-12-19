@@ -1124,7 +1124,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get editName => 'עריכת שם';
 
   @override
-  String get howShouldOmiCallYou => 'איך Omiצריך לקרוא לך?';
+  String get howShouldOmiCallYou => 'איך 小蜗 צריך לקרוא לך?';
 
   @override
   String get enterYourName => 'הזן את שמך';
@@ -1862,7 +1862,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get troubleshootingSteps =>
-      'פתרון בעיות:\n\n1. ודא שOmi מותקן בשעון שלך\n2. פתח את אפליקציית 小蜗 בשעון שלך\n3. חפש את חלון ההרשאה\n4. טפוק \"אפשר\" כשתתבקש\n5. אפליקציה בשעון שלך תיסגר - פתח מחדש\n6. חזור וטפוק \"המשך\" באייפון שלך';
+      'פתרון בעיות:\n\n1. ודא ש-小蜗 מותקן בשעון שלך\n2. פתח את אפליקציית 小蜗 בשעון שלך\n3. חפש את חלון ההרשאה\n4. טפוק \"אפשר\" כשתתבקש\n5. אפליקציה בשעון שלך תיסגר - פתח מחדש\n6. חזור וטפוק \"המשך\" באייפון שלך';
 
   @override
   String get recordingStartedSuccessfully => 'הקלטה התחילה בהצלחה!';
@@ -3521,7 +3521,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get letOmiChooseAutomatically => 'תן לOmi לבחור את האפליקציה הטובה ביותר באופן אוטומטי';
+  String get letOmiChooseAutomatically => 'תן ל-小蜗 לבחור את האפליקציה הטובה ביותר באופן אוטומטי';
 
   @override
   String get deleteConversationConfirmation => 'למחוק את השיחה הזו? לא ניתן לבטל זאת.';
@@ -3707,7 +3707,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get customVocabularyHeader => 'אוצר מילים מותאם אישית';
 
   @override
-  String get addWordsDescription => 'הוסף מילים שOmi צריכה להכיר בזמן התמלול.';
+  String get addWordsDescription => 'הוסף מילים ש-小蜗 צריכה להכיר בזמן התמלול.';
 
   @override
   String get enterWordsHint => 'הזן מילים (מופרדות בפסיקים)';
@@ -5033,7 +5033,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get welcomeBackSimple => 'ברוך השוב';
 
   @override
-  String get addVocabularyDescription => 'הוסף מילים שOmi צריך לזהות במהלך תמלול.';
+  String get addVocabularyDescription => 'הוסף מילים ש-小蜗 צריך לזהות במהלך תמלול.';
 
   @override
   String get enterWordsCommaSeparated => 'הזן מילים (מופרדות בפסיקים)';
@@ -11169,11 +11169,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'השתמשו ב-小蜗 עם Siri ו-Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'אפשרו ל-Siri למצוא את השיחות, הזיכרונות והמשימות שלכם במכשיר הזה. כיבוי האפשרות הזו מסיר אותם מחיפוש Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11855,12 +11855,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'הפעילו את 小蜗 בקיצורי דרך ← Siri. אמרו “$askPhrase” או “$questionPhrase” ואז שאלו את השאלה.';
+    return 'הפעילו את 小蜗 בקיצורי דרך ← Siri. אמרו באנגלית “$askPhrase” או “$questionPhrase” ואז שאלו את השאלה.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' ואפשר גם לומר “$searchPhrase for what I did today”.';
+    return ' אפשר גם לנסות לומר באנגלית “$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13040,7 +13040,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'טיפ: הפעילו את 小蜗 בקיצורי דרך ← Siri. פקודות Siri חייבות להיות באנגלית.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

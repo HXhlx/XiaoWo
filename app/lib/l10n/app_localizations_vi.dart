@@ -11259,11 +11259,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Dùng 小蜗 với Siri và Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Cho phép Siri tìm cuộc trò chuyện, kỷ niệm và nhiệm vụ của bạn trên thiết bị này. Tắt mục này sẽ gỡ chúng khỏi tìm kiếm của Apple.';
 
   @override
   String get sendToSupport => 'Gửi cho bộ phận hỗ trợ';
@@ -11945,12 +11945,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Bật 小蜗 trong Lối tắt → Siri. Nói “$askPhrase” hoặc “$questionPhrase”, sau đó đặt câu hỏi của bạn.';
+    return 'Bật 小蜗 trong Lối tắt → Siri. Nói bằng tiếng Anh “$askPhrase” hoặc “$questionPhrase”, sau đó đặt câu hỏi của bạn.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Bạn cũng có thể nói “$searchPhrase for what I did today”.';
+    return ' Bạn cũng có thể thử nói bằng tiếng Anh “$searchPhrase for what I did today”.';
   }
 
   @override
@@ -13134,7 +13134,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Mẹo: Bật 小蜗 trong Lối tắt → Siri. Lệnh Siri phải bằng tiếng Anh.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

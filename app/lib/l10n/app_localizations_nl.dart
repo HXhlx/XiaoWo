@@ -11289,11 +11289,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'Gebruik 小蜗 met Siri en Apple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'Sta Siri toe om je gesprekken, herinneringen en taken op dit apparaat te vinden. Als je dit uitschakelt, worden ze uit de zoekfunctie van Apple verwijderd.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11978,12 +11978,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'Zet 小蜗 aan in Sneltoetsen → Siri. Zeg “$askPhrase” of “$questionPhrase” en stel daarna je vraag.';
+    return 'Zet 小蜗 aan in Sneltoetsen → Siri. Zeg in het Engels “$askPhrase” of “$questionPhrase” en stel daarna je vraag.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' Je kunt ook “$searchPhrase for what I did today” zeggen.';
+    return ' Je kunt ook proberen in het Engels “$searchPhrase for what I did today” te zeggen.';
   }
 
   @override
@@ -13172,7 +13172,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'Tip: Zet 小蜗 aan in Sneltoetsen → Siri. Siri-opdrachten moeten in het Engels zijn.';
 
   @override
   String billingRecurringPrice(String price, String interval) {

@@ -6532,7 +6532,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get batteryFullyChargedTitle => 'أومي مشحون بالكامل';
+  String get batteryFullyChargedTitle => '小蜗 مشحون بالكامل';
 
   @override
   String get batteryFullyChargedBody => 'جهاز 小蜗 الخاص بك مشحون بالكامل. يمكنك فصله الآن!';
@@ -8881,7 +8881,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get voiceMode => 'وضع الصوت';
 
   @override
-  String get quickActionAskOmi => 'اسأل أومي أي شيء';
+  String get quickActionAskOmi => 'اسأل 小蜗 أي شيء';
 
   @override
   String get record => 'تسجيل';
@@ -10972,7 +10972,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openCall => 'فتح المكالمة';
 
   @override
-  String get captureRecoveryBannerTitle => 'أومي لا يرسل الصوت';
+  String get captureRecoveryBannerTitle => '小蜗 لا يرسل الصوت';
 
   @override
   String get phoneRecordingBlockedByPendantBatch => 'أوقف «النسخ لاحقًا» على قلادتك قبل التسجيل بهاتفك.';
@@ -11188,11 +11188,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get siriShortcutsSearchPhrase => 'Search 小蜗';
 
   @override
-  String get siriIndexSetting => 'Use 小蜗 with Siri & Apple Intelligence';
+  String get siriIndexSetting => 'استخدم 小蜗 مع Siri وApple Intelligence';
 
   @override
   String get siriIndexSettingDescription =>
-      'Allow Siri to find your conversations, memories, and tasks on this device. Turning this off removes them from Apple search.';
+      'اسمح لـ Siri بالعثور على محادثاتك وذكرياتك ومهامك على هذا الجهاز. سيؤدي إيقاف تشغيل هذا الخيار إلى إزالتها من بحث Apple.';
 
   @override
   String get sendToSupport => 'Send to support';
@@ -11875,12 +11875,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String siriShortcutsSetupHint(String askPhrase, String questionPhrase) {
-    return 'شغّل 小蜗 في الاختصارات ← Siri. قل “$askPhrase” أو “$questionPhrase” ثم اطرح سؤالك.';
+    return 'شغّل 小蜗 في الاختصارات ← Siri. قل “$askPhrase” أو “$questionPhrase” باللغة الإنجليزية ثم اطرح سؤالك.';
   }
 
   @override
   String siriShortcutsSearchHint(String searchPhrase) {
-    return ' يمكنك أيضًا قول “$searchPhrase for what I did today”.';
+    return ' يمكنك أيضًا أن تجرّب قول “$searchPhrase for what I did today” باللغة الإنجليزية.';
   }
 
   @override
@@ -13061,7 +13061,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'Going back stops this recording. Keep talking to give 小蜗 a few more sentences.';
 
   @override
-  String get firstCaptureSiriTip => 'Tip: Enable 小蜗 in Shortcuts → Siri.';
+  String get firstCaptureSiriTip => 'نصيحة: شغّل 小蜗 في الاختصارات ← Siri. يجب أن تكون أوامر Siri باللغة الإنجليزية.';
 
   @override
   String billingRecurringPrice(String price, String interval) {
@@ -13170,7 +13170,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingActDemoTitle => 'غداء مع سام';
 
   @override
-  String get onboardingActDictateBody => 'قلها بطريقتك، وOmi يتولى الباقي.';
+  String get onboardingActDictateBody => 'قلها بطريقتك، و小蜗 يتولى الباقي.';
 
   @override
   String get onboardingActDictateBodyOmi => 'تحدّث فقط. 小蜗 يستمع.';
@@ -14862,7 +14862,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get captureRecoveryBanner => 'أومي لا يرسل الصوت — انقر لإعادة الاتصال';
+  String get captureRecoveryBanner => '小蜗 لا يرسل الصوت — انقر لإعادة الاتصال';
 
   @override
   String get capturePendantDisconnectedDetail =>
