@@ -441,6 +441,51 @@ void main() {
       expect(stale['end'], 15.36);
     });
 
+    test('zero-length target sentence keeps the original chunk text and timing', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await seedTwoSentence(id: 'zero-length-sentence');
+      db.db.execute(
+        'UPDATE transcript_segments SET start = ?, end = ? '
+        "WHERE conversation_id = 'zero-length-sentence' AND text = '白塔顶上数星星'",
+        [7.84, 7.84],
+      );
+      final slice = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(slice['text'], '青石桥边看柳树 白塔顶上数星星');
+      expect(slice['start'], 0.0);
+      expect(slice['end'], 15.36);
+    });
+
+    test('negative chunk timing keeps the original chunk snippet', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await seedTwoSentence(id: 'negative-chunk');
+      db.db.execute(
+        'UPDATE conversation_chunks SET start = ?, end = ? '
+        "WHERE conversation_id = 'negative-chunk' AND kind = 'transcript'",
+        [-5.0, 15.36],
+      );
+      final slice = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(slice['text'], '青石桥边看柳树 白塔顶上数星星');
+      expect(slice['start'], -5.0);
+      expect(slice['end'], 15.36);
+    });
+
+    test('reversed sentence timing keeps the original chunk snippet', () async {
+      ProviderKeyStore(db).clearModelState('local-embed');
+      handler = Api(db).handler;
+      await seedTwoSentence(id: 'reversed-sentence');
+      db.db.execute(
+        'UPDATE transcript_segments SET start = ?, end = ? '
+        "WHERE conversation_id = 'reversed-sentence' AND text = '白塔顶上数星星'",
+        [15.36, 7.84],
+      );
+      final slice = firstSnippet(await post('/v1/conversations/search', body: {'query': '白塔'}));
+      expect(slice['text'], '青石桥边看柳树 白塔顶上数星星');
+      expect(slice['start'], 0.0);
+      expect(slice['end'], 15.36);
+    });
+
     test('same word in two blocks only matches the winning block sentence', () async {
       embed.vectorsByText = {
         '晨光里散步': [0.0, 1.0],
