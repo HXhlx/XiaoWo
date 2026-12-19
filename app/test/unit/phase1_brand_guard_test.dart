@@ -222,7 +222,13 @@ void main() {
   test('zh has no extra ASCII space between 小蜗 and Chinese characters', () {
     final zh = _loadArbs()['zh'];
     expect(zh, isNotNull);
-    final extraSpace = RegExp(r'[\u4e00-\u9fff] 小蜗|小蜗 [\u4e00-\u9fff]');
+    final extraSpace = RegExp(r'[\u4e00-\u9fff] +小蜗|小蜗 +[\u4e00-\u9fff]');
+    expect(extraSpace.hasMatch('汉  小蜗'), isTrue);
+    expect(extraSpace.hasMatch('小蜗  汉'), isTrue);
+    expect(extraSpace.hasMatch('abc  小蜗'), isFalse);
+    expect(extraSpace.hasMatch('123  小蜗'), isFalse);
+    expect(extraSpace.hasMatch('小蜗  abc'), isFalse);
+    expect(extraSpace.hasMatch('小蜗  123'), isFalse);
     final offenders = <String>[
       for (final message in zh!.entries)
         if (!message.key.startsWith('@') && message.value is String && extraSpace.hasMatch(message.value as String))
