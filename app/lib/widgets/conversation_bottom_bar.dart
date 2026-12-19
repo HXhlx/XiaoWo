@@ -262,6 +262,11 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
   /// The files the local player holds a retention lease on; released with the player.
   List<String> _leasedWalIds = const [];
 
+  /// The local match and owner the active local player was actually loaded from; cleared on
+  /// teardown. A source change re-checks these so detail-only metadata keeps the playing audio.
+  LocalConversationAudio? _loadedLocalAudio;
+  String? _loadedLocalOwnerUid;
+
   bool get _hasPlayableAudio =>
       (widget.conversation?.hasAudio() ?? false) || _localAudio?.coverage == LocalAudioCoverage.full;
 
@@ -342,11 +347,47 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     final snapshot = _audioSourceFingerprint();
     final sourceChanged = !_sourceEquality.equals(snapshot, _audioSourceSnapshot);
     _audioSourceSnapshot = snapshot;
-    if (sourceChanged) {
+    if (sourceChanged && !_localPlaybackStillApplies()) {
       _invalidateAudioSource();
     } else {
       _refreshWaveformMetadata();
     }
+  }
+
+  /// True when the active local player still plays the same, still-owned recording for the new
+  /// conversation, so a detail-only source change keeps it instead of tearing it down.
+  bool _localPlaybackStillApplies() {
+    final loaded = _loadedLocalAudio;
+    final owner = _loadedLocalOwnerUid;
+    final conversation = widget.conversation;
+    if (loaded == null || owner == null || conversation == null) return false;
+    if (!_isAudioInitialized || _audioPlayer == null || _localCache == null) return false;
+    final uid = SharedPreferencesUtil().uid;
+    if (uid.isEmpty || uid != owner) return false;
+    if (AnalyticsManager().isBooleanFeatureEnabledCached(LocalPlayback.offFlag)) return false;
+    final parts = loaded.parts;
+    if (parts.isEmpty || parts.length != _leasedWalIds.length) return false;
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].wal.id != _leasedWalIds[i] || parts[i].wal.ownerUid != uid) return false;
+    }
+    final recomputed = LocalConversationAudio.match(
+      conversation,
+      [for (final part in parts) part.wal],
+      ownerUid: uid,
+    );
+    if (recomputed.coverage != LocalAudioCoverage.full || recomputed.parts.length != parts.length) return false;
+    for (var i = 0; i < parts.length; i++) {
+      final before = parts[i];
+      final after = recomputed.parts[i];
+      if (after.wal.id != before.wal.id ||
+          after.wallOffset != before.wallOffset ||
+          after.seconds != before.seconds ||
+          after.skipSeconds != before.skipSeconds) {
+        return false;
+      }
+    }
+    _localAudio = recomputed;
+    return true;
   }
 
   List<Object?> _audioSourceFingerprint() {
@@ -500,6 +541,8 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     _isAudioLoading = false;
     _showPreparingLabel = false;
     _timelineMapper = null;
+    _loadedLocalAudio = null;
+    _loadedLocalOwnerUid = null;
     _singleArtifact = false;
     _artifactPosition.value = 0;
     _resolvedUrls = null;
@@ -1157,6 +1200,8 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     _localCache = cache;
     _leasedWalIds = [for (final part in parts) part.wal.id];
     LocalPlayback.lease(_leasedWalIds);
+    _loadedLocalAudio = local;
+    _loadedLocalOwnerUid = parts.isEmpty ? null : parts.first.wal.ownerUid;
     _singleArtifact = false;
     _timelineMapper = mapper;
     _trackStartOffsets = [

@@ -13,6 +13,8 @@ class FakeAudioPlayer {
   Completer<void>? loadGate;
   final seeks = <int>[];
   int plays = 0;
+  int disposes = 0;
+  final ids = <String>[];
   final speeds = <double>[];
   MockStreamHandlerEventSink? events;
   MockStreamHandlerEventSink? data;
@@ -33,8 +35,10 @@ class FakeAudioPlayer {
   void install(WidgetTester tester) {
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(const MethodChannel('com.ryanheise.just_audio.methods'), (call) async {
+      if (call.method == 'disposePlayer') disposes++;
       if (call.method != 'init') return <String, dynamic>{};
       final id = (call.arguments as Map)['id'] as String;
+      ids.add(id);
       messenger.setMockMethodCallHandler(MethodChannel('com.ryanheise.just_audio.methods.$id'), (call) async {
         if (call.method == 'load') {
           loads++;
@@ -47,6 +51,7 @@ class FakeAudioPlayer {
           seeks.add(((call.arguments as Map)['position'] as int) ~/ 1000000);
         }
         if (call.method == 'play') plays++;
+        if (call.method == 'dispose') disposes++;
         if (call.method == 'setSpeed') {
           speeds.add((call.arguments as Map)['speed'] as double);
         }

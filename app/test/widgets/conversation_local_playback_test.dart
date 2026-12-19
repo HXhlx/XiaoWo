@@ -17,6 +17,7 @@ import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/conversation_detail/conversation_detail_provider.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/services/playback/local_conversation_audio.dart';
+import 'package:omi/services/playback/local_playback.dart';
 import 'package:omi/utils/audio/audio_timeline_mapper.dart';
 import 'package:omi/utils/audio/conversation_playback_controller.dart';
 import 'package:omi/services/wals/wal.dart';
@@ -60,6 +61,42 @@ ServerConversation _probeRow(String id) => ServerConversation(
       finishedAt: _start.add(const Duration(seconds: 16)),
       structured: Structured('Probe $id', ''),
     );
+
+Wal _wal16() => Wal(
+      timerStart: _start.millisecondsSinceEpoch ~/ 1000,
+      codec: BleAudioCodec.opus,
+      seconds: 16,
+      status: WalStatus.synced,
+      storage: WalStorage.disk,
+      device: 'omi',
+      filePath: 'audio_omi_16s.bin',
+      conversationId: 'conv-local',
+      ownerUid: 'uid',
+    );
+
+LocalConversationAudio _full16() => LocalConversationAudio.match(_probeRow('conv-local'), [_wal16()], ownerUid: 'uid');
+
+/// The same 16 s recording, added as server audio: a source change with nothing new to play.
+ServerConversation _hydrated16({DateTime? startedAt, double capturedDuration = 16}) {
+  final start = startedAt ?? _start;
+  return ServerConversation(
+    id: 'conv-local',
+    createdAt: start,
+    startedAt: start,
+    finishedAt: start.add(const Duration(seconds: 16)),
+    structured: Structured('Probe conv-local', ''),
+  ).withAudio(
+    [
+      AudioFile(
+          id: 'a', uid: 'uid', conversationId: 'conv-local', chunkTimestamps: const [], duration: 16, startedAt: start)
+    ],
+    ConversationAudioInfo(
+      duration: 16,
+      capturedDuration: capturedDuration,
+      spans: const [ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 16)],
+    ),
+  );
+}
 
 void main() {
   setUp(PlatformManager.initializeForLocalHarness);
@@ -768,5 +805,119 @@ void main() {
     stopCapturingSeekLog();
     await tester.pumpWidget(const SizedBox.shrink());
     await settle(tester);
+  });
+
+  Future<void> useUid(String uid) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
+    SharedPreferencesUtil().uid = uid;
+  }
+
+  ({List<List<String>> leased, List<List<String>> released}) recordLocalLeases() {
+    final leased = <List<String>>[];
+    final released = <List<String>>[];
+    final previousLease = LocalPlayback.lease;
+    final previousRelease = LocalPlayback.release;
+    LocalPlayback.lease = (ids) => leased.add(ids.toList());
+    LocalPlayback.release = (ids) => released.add(ids.toList());
+    addTearDown(() {
+      LocalPlayback.lease = previousLease;
+      LocalPlayback.release = previousRelease;
+    });
+    return (leased: leased, released: released);
+  }
+
+  Future<FakeAudioPlayer> pumpPlayingLocal16(WidgetTester tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = FakeAudioPlayer()..install(tester);
+    await pumpTapBar(
+      tester,
+      conversation: _probeRow('conv-local'),
+      segments: lines,
+      localAnswer: (_) async => _full16(),
+      fetch: mergedUrls,
+      onSeek: (_) {},
+    );
+    await settle(tester);
+    await tapInRealZone(tester, find.bySemanticsLabel('Play'));
+    await settle(tester);
+    expect(player.loads, 1);
+    expect(player.plays, 1);
+    expect(player.disposes, 0);
+    return player;
+  }
+
+  Future<void> remountLocal16Test(WidgetTester tester, ServerConversation conversation) => pumpTapBar(
+        tester,
+        conversation: conversation,
+        segments: lines,
+        localAnswer: (_) async => _full16(),
+        fetch: mergedUrls,
+        onSeek: (_) {},
+      );
+
+  testWidgets('a detail-only source change keeps the playing 16 s local recording and its lease', (tester) async {
+    final leases = recordLocalLeases();
+    await useUid('uid');
+    final player = await pumpPlayingLocal16(tester);
+    expect(leases.leased, [
+      [_wal16().id]
+    ]);
+    expect(leases.released, isEmpty);
+
+    await remountLocal16Test(tester, _hydrated16());
+    await settle(tester);
+
+    expect(player.loads, 1, reason: 'the active local player stays loaded');
+    expect(player.seeks, isEmpty);
+    expect(player.plays, 1);
+    expect(player.disposes, 0, reason: 'a detail-only change must not drop the playing local player');
+    expect(player.ids, hasLength(1), reason: 'the same player instance stays loaded');
+    expect(leases.leased, hasLength(1), reason: 'no second lease');
+    expect(leases.released, isEmpty, reason: 'lease held until the bar leaves');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+    expect(leases.released, [
+      [_wal16().id]
+    ]);
+    expect(player.disposes, 1);
+  });
+
+  Future<void> expectLocalReleasedAfter(WidgetTester tester, Future<void> Function() change) async {
+    final leases = recordLocalLeases();
+    await useUid('uid');
+    final player = await pumpPlayingLocal16(tester);
+    expect(leases.released, isEmpty);
+
+    await change();
+    await settle(tester);
+
+    expect(player.loads, 1, reason: 'no automatic reload without a pending play');
+    expect(player.plays, 1, reason: 'the old playback only; no silent new play');
+    expect(player.disposes, 1, reason: 'the stale local player must be released');
+    expect(player.ids, hasLength(1), reason: 'no replacement player is created');
+    expect(leases.released, [
+      [_wal16().id]
+    ]);
+  }
+
+  testWidgets('an account change releases the playing local recording before detail metadata lands', (tester) async {
+    await expectLocalReleasedAfter(tester, () async {
+      SharedPreferencesUtil().uid = 'other-owner';
+      await remountLocal16Test(tester, _hydrated16());
+    });
+  });
+
+  testWidgets('a shifted timeline releases the playing local recording', (tester) async {
+    await expectLocalReleasedAfter(
+      tester,
+      () => remountLocal16Test(tester, _hydrated16(startedAt: _start.add(const Duration(seconds: 40)))),
+    );
+  });
+
+  testWidgets('a captured-duration drift releases the playing local recording', (tester) async {
+    await expectLocalReleasedAfter(tester, () => remountLocal16Test(tester, _hydrated16(capturedDuration: 64)));
   });
 }

@@ -52,6 +52,18 @@ Wal _wal(int offset) => Wal(
       ownerUid: 'uid',
     );
 
+Wal _wal16() => Wal(
+      timerStart: _start.millisecondsSinceEpoch ~/ 1000,
+      codec: BleAudioCodec.opus,
+      seconds: 16,
+      status: WalStatus.synced,
+      storage: WalStorage.disk,
+      device: 'omi',
+      filePath: 'audio_omi_16s.bin',
+      conversationId: 'conv-local',
+      ownerUid: 'uid',
+    );
+
 LocalConversationAudio _full() => LocalConversationAudio.match(
       ServerConversation(
         id: 'conv-local',
@@ -145,6 +157,40 @@ void main() {
         ),
       );
 
+  /// The same 16 s recording the phone holds, added as server audio: no source change for playback.
+  ServerConversation searchHydrated16() => searchRow().withAudio(
+        [
+          AudioFile(
+              id: 'a',
+              uid: 'uid',
+              conversationId: 'conv-local',
+              chunkTimestamps: const [],
+              duration: 16,
+              startedAt: _start)
+        ],
+        ConversationAudioInfo(
+          duration: 16,
+          capturedDuration: 16,
+          spans: const [ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 16)],
+        ),
+      );
+
+  LocalConversationAudio full16() => LocalConversationAudio.match(searchRow(), [_wal16()], ownerUid: 'uid');
+
+  ({List<List<String>> leased, List<List<String>> released}) recordLocalLeases() {
+    final leased = <List<String>>[];
+    final released = <List<String>>[];
+    final previousLease = LocalPlayback.lease;
+    final previousRelease = LocalPlayback.release;
+    LocalPlayback.lease = (ids) => leased.add(ids.toList());
+    LocalPlayback.release = (ids) => released.add(ids.toList());
+    addTearDown(() {
+      LocalPlayback.lease = previousLease;
+      LocalPlayback.release = previousRelease;
+    });
+    return (leased: leased, released: released);
+  }
+
   final gapLines = [
     TranscriptSegment(
         id: 'first',
@@ -202,9 +248,11 @@ void main() {
     double? seekStart = 7.84,
     double? seekEnd = 15.36,
     Future<LocalConversationAudio> Function(ServerConversation)? findLocal,
+    String? uid,
   }) async {
     SharedPreferences.setMockInitialValues({'has_first_conversation': true});
     await SharedPreferencesUtil.init();
+    if (uid != null) SharedPreferencesUtil().uid = uid;
     final previousFind = LocalPlayback.find;
     LocalPlayback.find =
         findLocal ?? (conversation) async => conversation.hasAudio() ? _full() : LocalConversationAudio.none;
@@ -401,6 +449,105 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await settle(tester);
   });
+
+  testWidgets('a detail read that only adds the same 16 s server audio keeps the playing local search snippet',
+      (tester) async {
+    final leases = recordLocalLeases();
+    final (player, log, details, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+      uid: 'uid',
+      findLocal: (_) async => full16(),
+    );
+    await settle(tester);
+    final before = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(before, hasLength(1), reason: '$before');
+    expect(before.single, contains('route=search'));
+    expect(before.single, contains('wall=7.840'));
+    expect(before.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    expect(player.disposes, 0);
+    expect(leases.leased, hasLength(1));
+    expect(leases.released, isEmpty);
+
+    details.complete(searchHydrated16());
+    await settle(tester);
+
+    final after = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(after, hasLength(1), reason: 'the same 16 s recording must not be dropped or re-seeked: $after');
+    expect(player.loads, 1, reason: 'the active local player must stay loaded');
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    expect(player.disposes, 0, reason: 'the playing local player must not be dropped by the detail-only change');
+    expect(player.ids, hasLength(1), reason: 'the same player instance stays loaded');
+    expect(leases.leased, hasLength(1), reason: 'no second lease');
+    expect(leases.released, isEmpty, reason: 'the lease is held until the reader leaves');
+    stopCapturingSeekLog();
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+    expect(
+        leases.released,
+        [
+          [_wal16().id]
+        ],
+        reason: 'leaving the page releases exactly the recording it held');
+    expect(player.disposes, 1);
+  });
+
+  for (final detailFirst in [true, false]) {
+    testWidgets(
+        'local 16 s audio and the same-server-audio detail landing together (${detailFirst ? 'detail' : 'local'} first): one player, no disposal',
+        (tester) async {
+      final leases = recordLocalLeases();
+      final localAnswer = Completer<LocalConversationAudio>();
+      final (player, log, details, _) = await pumpSearchDetailPage(
+        tester,
+        initial: searchRow(),
+        seekStart: 7.84,
+        seekEnd: 15.36,
+        uid: 'uid',
+        findLocal: (_) => localAnswer.future,
+      );
+      await settle(tester);
+      expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty);
+
+      // Same synchronized turn: no await between the two completions.
+      if (detailFirst) {
+        details.complete(searchHydrated16());
+        localAnswer.complete(full16());
+      } else {
+        localAnswer.complete(full16());
+        details.complete(searchHydrated16());
+      }
+      await settle(tester);
+
+      final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+      expect(seeks, hasLength(1), reason: '$seeks');
+      expect(seeks.single, contains('route=search'));
+      expect(seeks.single, contains('wall=7.840'));
+      expect(seeks.single, contains('result=ok'));
+      expect(player.loads, 1);
+      expect(player.seeks, [7]);
+      expect(player.plays, 1);
+      expect(player.disposes, 0);
+      expect(player.ids, hasLength(1), reason: 'the same player instance stays loaded');
+      expect(leases.leased, hasLength(1));
+      expect(leases.released, isEmpty);
+      stopCapturingSeekLog();
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await settle(tester);
+      expect(leases.released, [
+        [_wal16().id]
+      ]);
+      expect(player.disposes, 1);
+    });
+  }
 
   testWidgets('a failed detail read does not delay or replay complete phone audio', (tester) async {
     final (player, log, details, _) = await pumpSearchDetailPage(
