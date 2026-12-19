@@ -215,9 +215,13 @@ class CactusLlmBackend implements LocalLlmBackend {
     this.model, {
     int? contextSize,
     this.maxTokens = 768,
-  }) : contextSize = contextSize ?? model.contextSize;
+    Future<(int?, String)> Function(String modelPath, int contextSize)? initContext,
+  })  : contextSize = contextSize ?? model.contextSize,
+        _initContext = initContext ?? CactusContext.initContext;
 
   final LocalLlmModel model;
+
+  final Future<(int?, String)> Function(String modelPath, int contextSize) _initContext;
 
   /// The window the Cactus context is initialized with — the KV-cache budget
   /// the prompt and the reply share.
@@ -238,12 +242,10 @@ class CactusLlmBackend implements LocalLlmBackend {
       throw LlmException(_notDownloaded);
     }
     final dir = await cactusModelDir(model.slug);
-    final (handle, message) = await CactusContext.initContext(dir.path, contextSize);
+    final (handle, _) = await _initContext(dir.path, contextSize);
     if (handle == null) {
-      // A corrupt or half-extracted directory would fail every retry; drop it
-      // so the card's download action can start clean.
-      await deleteLocalLlmModel(model.id);
-      throw LlmException('on-device llm init failed: $message (模型已清理,请重新下载)');
+      // An init failure does not mean the downloaded files are corrupt.
+      throw LlmException('on-device llm init failed');
     }
     _handle = handle;
     return handle;

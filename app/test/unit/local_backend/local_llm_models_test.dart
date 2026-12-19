@@ -45,6 +45,7 @@ Uint8List _zip(Map<String, List<int>> members) {
 void main() {
   late Directory root;
   late PathProviderPlatform previousPaths;
+  final cactusModel = localLlmModel('cactus-qwen3.5-0.8b-int4')!;
 
   setUp(() {
     root = Directory.systemTemp.createTempSync('local_llm_models_test');
@@ -212,5 +213,58 @@ void main() {
     );
     // The half-written directory is gone: the next attempt starts clean.
     expect((await cactusModelDir('cactus-test-bad')).existsSync(), isFalse);
+  });
+
+  Future<Directory> seedCactusModel() async {
+    final dir = await cactusModelDir(cactusModel.slug);
+    await dir.create(recursive: true);
+    await File('${dir.path}/layer_0.weights').writeAsBytes([1, 2, 3, 4]);
+    return dir;
+  }
+
+  test('a cactus init failure keeps files, reports a fixed error, and retries', () async {
+    final dir = await seedCactusModel();
+    var initCalls = 0;
+    final backend = CactusLlmBackend(
+      cactusModel,
+      initContext: (path, contextSize) async {
+        initCalls++;
+        expect(path, dir.path);
+        expect(contextSize, cactusModel.contextSize);
+        return (null, 'synthetic SDK detail at $path (模型已清理,请重新下载)');
+      },
+    );
+    final initFailed = throwsA(
+      isA<LlmException>().having((e) => e.message, 'message', 'on-device llm init failed'),
+    );
+    final calls = <Future<Object?> Function()>[
+      () => backend.complete([
+            {'role': 'user', 'content': 'probe'}
+          ]),
+      () => backend.stream([
+            {'role': 'user', 'content': 'probe'}
+          ]).toList(),
+    ];
+    for (var i = 0; i < calls.length; i++) {
+      await expectLater(calls[i](), initFailed);
+      expect(initCalls, i + 1);
+      expect(File('${dir.path}/layer_0.weights').readAsBytesSync(), [1, 2, 3, 4]);
+      expect(await isLocalLlmModelDownloaded(cactusModel.id), isTrue);
+    }
+  });
+
+  test('a missing cactus model fails as not downloaded without calling init', () async {
+    final dir = await cactusModelDir(cactusModel.slug);
+    final backend = CactusLlmBackend(
+      cactusModel,
+      initContext: (path, contextSize) async => throw StateError('init should not run'),
+    );
+    await expectLater(
+      backend.complete([
+        {'role': 'user', 'content': 'probe'}
+      ]),
+      throwsA(isA<LlmException>().having((e) => e.message, 'message', contains('not downloaded'))),
+    );
+    expect(await dir.exists(), isFalse);
   });
 }
