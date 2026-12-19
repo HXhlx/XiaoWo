@@ -235,6 +235,8 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   }
 
   bool _didInitialSeek = false;
+  bool _initialDetailReadPending = false;
+  int _initialSeekIntentBaseline = 0;
   bool _hasExplicitTabSelection = false;
   bool _summaryOpenPending = false;
   bool _summaryOpenCheckQueued = false;
@@ -577,6 +579,8 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
     // are hydrated after the first frame. Start on Summary, then select the
     // transcript only once the final summary state is known.
     _playbackController = ConversationPlaybackController()..updateSegments(widget.conversation.transcriptSegments);
+    _initialDetailReadPending = widget.initialSeekStart != null;
+    _initialSeekIntentBaseline = _playbackController.intentGeneration;
     // A conversation still in progress opens on its transcript, where its content is; its Summary tab
     // only says the summary comes when it ends. When it ends the page does not switch tabs.
     final liveAtOpen = _isLiveV3(widget.conversation);
@@ -592,62 +596,72 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+      var readStarted = false;
+      try {
+        final provider = Provider.of<ConversationDetailProvider>(context, listen: false);
+        final conversationProvider = Provider.of<ConversationProvider>(context, listen: false);
+        final identityEpoch = AnalyticsManager.identityEpoch;
 
-      final provider = Provider.of<ConversationDetailProvider>(context, listen: false);
-      final conversationProvider = Provider.of<ConversationProvider>(context, listen: false);
-      final identityEpoch = AnalyticsManager.identityEpoch;
+        // Ensure the provider has the conversation data from the widget parameter
+        provider.setCachedConversation(widget.conversation);
+        _providerInitialized = true;
 
-      // Ensure the provider has the conversation data from the widget parameter
-      provider.setCachedConversation(widget.conversation);
-      _providerInitialized = true;
+        // Find the proper date and index for this conversation in the grouped conversations
+        ConversationDetailPage._selectDay(provider, conversationProvider, widget.conversation);
 
-      // Find the proper date and index for this conversation in the grouped conversations
-      ConversationDetailPage._selectDay(provider, conversationProvider, widget.conversation);
-
-      await provider.initConversation();
-      _recordResultViewed(provider, identityEpoch);
-      if (_awaitsTranscript(provider.conversation) || _isLiveV3(provider.conversation)) {
-        // Opened from a copy without its lines (a search hit, a locked-then-unlocked row): fetch the
-        // full conversation and let the Transcript tab say it is loading, or offer Try Again.
-        unawaited(
-          provider.refreshConversation(trackLoad: true).then((hydrated) {
-            if (!mounted || identityEpoch != AnalyticsManager.identityEpoch) return;
-            _initialLiveHydrationFinished = true;
-            if (!hydrated) _summaryOpenPending = false;
-            _scheduleSummaryOpen();
+        await provider.initConversation();
+        _recordResultViewed(provider, identityEpoch);
+        if (_awaitsTranscript(provider.conversation) || _isLiveV3(provider.conversation)) {
+          // Opened from a copy without its lines (a search hit, a locked-then-unlocked row): fetch the
+          // full conversation and let the Transcript tab say it is loading, or offer Try Again.
+          readStarted = true;
+          unawaited(
+            provider.refreshConversation(trackLoad: true).then((hydrated) {
+              if (!mounted || identityEpoch != AnalyticsManager.identityEpoch) return;
+              _initialLiveHydrationFinished = true;
+              if (!hydrated) _summaryOpenPending = false;
+              _scheduleSummaryOpen();
+              _selectInitialTabIfNeeded(provider.conversation);
+              _recordResultViewed(provider, identityEpoch);
+            }).whenComplete(_finishInitialDetailRead),
+          );
+        } else if (provider.conversation.transcriptCarried) {
+          // The lines on screen were kept across a list refresh and may be stale: re-read quietly.
+          readStarted = true;
+          unawaited(provider.refreshConversation().whenComplete(_finishInitialDetailRead));
+        } else if (provider.conversation.appResults.isEmpty) {
+          final conversationId = provider.conversation.id;
+          if (conversationProvider.getConversationDateAndIndexById(conversationId) != null) {
+            // The initial list payload is enough to render the detail page. Fill
+            // in omitted app results after the first usable frame instead of
+            // holding the destination's startup sequence on this request. The
+            // provider re-locates the conversation by ID after the await because
+            // refreshes can reorder or replace the grouped list meanwhile.
+            readStarted = true;
+            unawaited(_refreshDetailsAndSelectInitialTab(conversationProvider, provider, conversationId, identityEpoch)
+                .whenComplete(_finishInitialDetailRead));
+          } else {
+            provider.updateConversation(provider.conversation.id, provider.selectedDate);
             _selectInitialTabIfNeeded(provider.conversation);
-            _recordResultViewed(provider, identityEpoch);
-          }),
-        );
-      } else if (provider.conversation.transcriptCarried) {
-        // The lines on screen were kept across a list refresh and may be stale: re-read quietly.
-        unawaited(provider.refreshConversation());
-      } else if (provider.conversation.appResults.isEmpty) {
-        final conversationId = provider.conversation.id;
-        if (conversationProvider.getConversationDateAndIndexById(conversationId) != null) {
-          // The initial list payload is enough to render the detail page. Fill
-          // in omitted app results after the first usable frame instead of
-          // holding the destination's startup sequence on this request. The
-          // provider re-locates the conversation by ID after the await because
-          // refreshes can reorder or replace the grouped list meanwhile.
-          unawaited(_refreshDetailsAndSelectInitialTab(conversationProvider, provider, conversationId, identityEpoch));
+            readStarted = true;
+            unawaited(provider.refreshConversation().whenComplete(_finishInitialDetailRead));
+          }
         } else {
-          provider.updateConversation(provider.conversation.id, provider.selectedDate);
           _selectInitialTabIfNeeded(provider.conversation);
-          unawaited(provider.refreshConversation());
+          readStarted = true;
+          unawaited(provider.refreshConversation().whenComplete(_finishInitialDetailRead));
         }
-      } else {
-        _selectInitialTabIfNeeded(provider.conversation);
-        unawaited(provider.refreshConversation());
-      }
 
-      // Auto-open share to contacts sheet if requested (from important conversation notification)
-      if (widget.openShareToContactsOnLoad && mounted) {
-        // Small delay to ensure the page is fully rendered
-        await _delay(const Duration(milliseconds: 500));
-        if (mounted) {
-          _showShareToContactsBottomSheet();
+        // Auto-open share to contacts sheet if requested (from important conversation notification)
+        if (widget.openShareToContactsOnLoad && mounted) {
+          // Small delay to ensure the page is fully rendered
+          await _delay(const Duration(milliseconds: 500));
+          if (mounted) {
+            _showShareToContactsBottomSheet();
+          }
         }
+      } finally {
+        if (!readStarted) _finishInitialDetailRead();
       }
     });
   }
@@ -833,10 +847,32 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
     }
   }
 
+  void _finishInitialDetailRead() {
+    if (!mounted) return;
+    _initialDetailReadPending = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _maybePlayInitialSeek();
+    });
+  }
+
   Future<void> _maybePlayInitialSeek() async {
     if (_didInitialSeek || !mounted) return;
     final start = widget.initialSeekStart;
     if (start == null || _seekToSegmentCallback == null) return;
+    if (_initialDetailReadPending) return;
+    final controller = _playbackController;
+    final conversation = _detailProvider.conversationOrNull;
+    if (_routeIdentityEpoch != AnalyticsManager.identityEpoch ||
+        conversation == null ||
+        conversation.id != widget.conversation.id ||
+        _hasExplicitTabSelection ||
+        _reviewInterrupted ||
+        controller.intentGeneration != _initialSeekIntentBaseline ||
+        controller.hasPendingPlay ||
+        controller.hasPending) {
+      _didInitialSeek = true;
+      return;
+    }
     _didInitialSeek = true;
     final end = widget.initialSeekEnd ?? start;
     if (selectedTab != ConversationTab.transcript) {

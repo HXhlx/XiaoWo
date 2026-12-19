@@ -1,0 +1,451 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:omi/backend/preferences.dart';
+import 'package:omi/backend/schema/bt_device/bt_device.dart' show BleAudioCodec;
+import 'package:omi/backend/schema/conversation.dart';
+import 'package:omi/backend/schema/structured.dart';
+import 'package:omi/backend/schema/transcript_segment.dart';
+import 'package:omi/l10n/app_localizations.dart';
+import 'package:omi/pages/conversation_detail/conversation_detail_provider.dart';
+import 'package:omi/pages/conversation_detail/page.dart';
+import 'package:omi/providers/app_provider.dart';
+import 'package:omi/providers/connectivity_provider.dart';
+import 'package:omi/providers/conversation_provider.dart';
+import 'package:omi/providers/folder_provider.dart';
+import 'package:omi/providers/integration_provider.dart';
+import 'package:omi/providers/people_provider.dart';
+import 'package:omi/services/playback/local_conversation_audio.dart';
+import 'package:omi/services/playback/local_playback.dart';
+import 'package:omi/services/wals/wal.dart';
+import 'package:omi/utils/audio/audio_timeline_mapper.dart';
+import 'package:omi/utils/platform/platform_manager.dart';
+import 'package:omi/widgets/conversation_bottom_bar.dart';
+
+import '../helpers/fake_audio_player.dart';
+
+final _start = DateTime.utc(2026, 11, 28, 9);
+
+Wal _wal(int offset) => Wal(
+      timerStart: _start.millisecondsSinceEpoch ~/ 1000 + offset,
+      codec: BleAudioCodec.opus,
+      seconds: 60,
+      status: WalStatus.synced,
+      storage: WalStorage.disk,
+      device: 'omi',
+      filePath: 'audio_omi_$offset.bin',
+      conversationId: 'conv-local',
+      ownerUid: 'uid',
+    );
+
+LocalConversationAudio _full() => LocalConversationAudio.match(
+      ServerConversation(
+        id: 'conv-local',
+        createdAt: _start,
+        startedAt: _start,
+        finishedAt: _start.add(const Duration(minutes: 2)),
+        structured: Structured('t', ''),
+      ),
+      [_wal(0), _wal(60)],
+      ownerUid: 'uid',
+    );
+
+void main() {
+  setUp(PlatformManager.initializeForLocalHarness);
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      await tester.pump(const Duration(milliseconds: 30));
+    }
+  }
+
+  void Function(String?, {int? wrapWidth})? previousDebugPrint;
+
+  void stopCapturingSeekLog() {
+    if (previousDebugPrint != null) debugPrint = previousDebugPrint!;
+    previousDebugPrint = null;
+  }
+
+  List<String> captureSeekLog() {
+    final lines = <String>[];
+    previousDebugPrint = debugPrint;
+    debugPrint = (String? message, {int? wrapWidth}) => lines.add(message ?? '');
+    addTearDown(stopCapturingSeekLog);
+    return lines;
+  }
+
+  final searchLines = [
+    TranscriptSegment(
+        id: 'green',
+        text: 'green line',
+        speaker: 'SPEAKER_00',
+        isUser: false,
+        personId: 'p',
+        start: 0,
+        end: 7.84,
+        translations: const []),
+    TranscriptSegment(
+        id: 'red',
+        text: 'red line',
+        speaker: 'SPEAKER_00',
+        isUser: false,
+        personId: 'p',
+        start: 7.84,
+        end: 15.36,
+        translations: const []),
+  ];
+
+  ServerConversation searchRow() => ServerConversation(
+        id: 'conv-local',
+        createdAt: _start,
+        startedAt: _start,
+        finishedAt: _start.add(const Duration(seconds: 16)),
+        structured: Structured('Search hit', ''),
+        transcriptSegments: searchLines,
+      );
+
+  ServerConversation searchHydrated() => searchRow().withAudio(
+        [
+          AudioFile(
+              id: 'a',
+              uid: 'uid',
+              conversationId: 'conv-local',
+              chunkTimestamps: const [],
+              duration: 15.36,
+              startedAt: _start)
+        ],
+        ConversationAudioInfo(
+          duration: 15.36,
+          capturedDuration: 15.36,
+          spans: const [ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 15.36)],
+        ),
+      );
+
+  final gapLines = [
+    TranscriptSegment(
+        id: 'first',
+        text: 'first line',
+        speaker: 'SPEAKER_00',
+        isUser: false,
+        personId: 'p',
+        start: 0,
+        end: 60,
+        translations: const []),
+    TranscriptSegment(
+        id: 'second',
+        text: 'second line',
+        speaker: 'SPEAKER_00',
+        isUser: false,
+        personId: 'p',
+        start: 120,
+        end: 180,
+        translations: const []),
+  ];
+
+  ServerConversation gapRow() => ServerConversation(
+        id: 'conv-local',
+        createdAt: _start,
+        startedAt: _start,
+        finishedAt: _start.add(const Duration(seconds: 180)),
+        structured: Structured('Search hit', ''),
+        transcriptSegments: gapLines,
+      );
+
+  ServerConversation gapHydrated() => gapRow().withAudio(
+        [
+          AudioFile(
+              id: 'a',
+              uid: 'uid',
+              conversationId: 'conv-local',
+              chunkTimestamps: const [],
+              duration: 120,
+              startedAt: _start)
+        ],
+        ConversationAudioInfo(
+          duration: 180,
+          capturedDuration: 120,
+          spans: const [
+            ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 60),
+            ConversationAudioSpan(fileId: 'a', wallOffset: 120, artifactOffset: 60, len: 60),
+          ],
+        ),
+      );
+
+  Future<(FakeAudioPlayer, List<String>, Completer<ServerConversation?>)> pumpSearchDetailPage(
+    WidgetTester tester, {
+    required ServerConversation initial,
+    required double seekStart,
+    required double seekEnd,
+    LocalConversationAudio Function(ServerConversation)? localWhenAudio,
+  }) async {
+    SharedPreferences.setMockInitialValues({'has_first_conversation': true});
+    await SharedPreferencesUtil.init();
+    final previousFind = LocalPlayback.find;
+    LocalPlayback.find = (conversation) async =>
+        conversation.hasAudio() ? (localWhenAudio?.call(conversation) ?? _full()) : LocalConversationAudio.none;
+    addTearDown(() => LocalPlayback.find = previousFind);
+    final player = FakeAudioPlayer()..install(tester);
+    final log = captureSeekLog();
+    final details = Completer<ServerConversation?>();
+    final conversations = ConversationProvider(isSignedIn: () => false);
+    final date = conversationLocalDayKey(initial.createdAt);
+    conversations.conversations = [initial];
+    conversations.groupedConversations = {
+      date: [initial],
+    };
+    conversations.conversationDetailsFetcherOverride = (_) => details.future;
+    final detail = ConversationDetailProvider();
+    final apps = AppProvider();
+    detail.setProviders(apps, conversations);
+    addTearDown(() {
+      detail.dispose();
+      conversations.dispose();
+      apps.dispose();
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MultiProvider(
+          providers: [
+            ChangeNotifierProvider<ConversationProvider>.value(value: conversations),
+            ChangeNotifierProvider<ConversationDetailProvider>.value(value: detail),
+            ChangeNotifierProvider<AppProvider>.value(value: apps),
+            ChangeNotifierProvider(create: (_) => FolderProvider(foldersFetcher: () async => [])),
+            ChangeNotifierProvider(create: (_) => ConnectivityProvider()),
+            ChangeNotifierProvider(create: (_) => PeopleProvider()),
+            ChangeNotifierProvider(
+              create: (_) => IntegrationProvider(
+                fetchStatus: (_) async => null,
+                saveStatus: (_, __) async => false,
+                deleteStatus: (_) async => false,
+                persistPref: (_, __) async {},
+              ),
+            ),
+          ],
+          child: ConversationDetailPage(
+            conversation: initial,
+            initialTab: ConversationTab.transcript,
+            initialSeekStart: seekStart,
+            initialSeekEnd: seekEnd,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    return (player, log, details);
+  }
+
+  testWidgets('search auto-seek waits for the hydrated audio at 7.840 s and logs one ok', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=7.840'));
+    expect(seeks.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek records only the hydrated ok at 7.840 s', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek at 0.000 s also waits for hydration and logs one ok', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 0,
+      seekEnd: 7.84,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=0.000'));
+    expect(seeks.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [0]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek on an already-audio row still waits for the detail read and logs one ok',
+      (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchHydrated(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'the stale row copy must not start playback before the detail read lands');
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=7.840'));
+    expect(seeks.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('a reader scroll while the detail read is pending cancels the auto-seek', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    final controller = tester.widget<ConversationBottomBar>(find.byType(ConversationBottomBar)).playbackController!;
+    controller.readerMovedTo(searchLines.first);
+    await tester.pump();
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'the reader moved first; the late auto-seek must not override it');
+    expect(player.loads, 0);
+    expect(player.plays, 0);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek keeps the known no-audio result after hydration settles', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    details.complete(searchRow());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=7.840'));
+    expect(seeks.single, contains('result=no_audio'));
+    expect(player.loads, 0);
+    expect(player.plays, 0);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek still reports no audio when the detail read fails', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    details.completeError(StateError('offline'));
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=7.840'));
+    expect(seeks.single, contains('result=no_audio'));
+    expect(player.loads, 0);
+    expect(player.plays, 0);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek in a collapsed gap still reports unmappable after hydration', (tester) async {
+    final (player, log, details) = await pumpSearchDetailPage(
+      tester,
+      initial: gapRow(),
+      seekStart: 90,
+      seekEnd: 100,
+      localWhenAudio: (conversation) =>
+          LocalConversationAudio.match(conversation, [_wal(0), _wal(120)], ownerUid: 'uid'),
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'no seek while the detail read is still pending');
+
+    details.complete(gapHydrated());
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=90.000'));
+    expect(seeks.single, contains('result=unmappable'));
+    expect(player.loads, 1);
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+}

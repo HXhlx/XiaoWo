@@ -373,12 +373,15 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
     final controller = widget.playbackController;
     if (controller == null) return;
     final generation = _loadGeneration;
+    // Only an intent that already existed when the source changed is resumed here; a new play
+    // started after the change (for example after hydration) drives the fresh audio itself.
+    final resumePendingPlay = controller.hasPendingPlay;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || generation != _loadGeneration) return;
       controller.playerDetached();
       // D-B14-1: the tap that was loading the old source still wants to play; run it once more on
       // the new one. Only the latest intent counts (checked in _seekWall).
-      if (controller.hasPendingPlay) {
+      if (resumePendingPlay && controller.hasPendingPlay) {
         unawaited(
           _resumePendingPlay(controller, const Duration(milliseconds: 0)),
         );
