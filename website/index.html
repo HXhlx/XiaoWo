@@ -72,7 +72,7 @@
       </div>
 
       <figure class="demo" aria-label="使用示意：聊完后问小蜗助手，小蜗助手帮你找出来">
-        <div class="bar"><span><span class="dot" aria-hidden="true"></span>正在帮你记</span><span>不联网也能用</span></div>
+        <div class="bar"><span><span class="dot" aria-hidden="true"></span>正在帮你记</span><span>可选本地模型</span></div>
         <div class="row me"><div class="who" aria-hidden="true">我</div><div class="bubble">刚才医生说了什么？</div></div>
         <p class="wait">小蜗助手在找……</p>
         <div class="row"><div class="who" aria-hidden="true">蜗</div><div class="bubble">医生说：药一天两次，饭后吃；下周三上午复查。</div></div>
@@ -124,8 +124,8 @@
           <tr><th scope="row">手机</th><td>安卓手机。</td></tr>
           <tr><th scope="row">空间</th><td>至少留出 2 GB。小蜗助手要下载约 1 GB 的文件。</td></tr>
           <tr><th scope="row">电量</th><td>长时间记录前，先把手机充满电。</td></tr>
-          <tr><th scope="row">网络</th><td>下载时要联网。下载好以后，不联网也能用。</td></tr>
-          <tr><th scope="row">花钱吗</th><td>小蜗助手免费。不用注册，不用登录。</td></tr>
+          <tr><th scope="row">网络</th><td>下载模型时需要联网。v0.1.0 在离线时无法发送聊天消息。</td></tr>
+          <tr><th scope="row">花钱吗</th><td>小蜗助手免费。自选第三方云服务时，服务商可能另行收费。</td></tr>
         </tbody>
       </table>
       <p class="muted">我们在红米 K80 Pro、红米 K40（安卓 13）、红米 Pad 2 Pro 上试过。</p>
@@ -156,10 +156,10 @@
             <li>每天晚上，给你一份当天的总结</li>
             <li>给说话的人起个名，下次它就认得是谁在说</li>
             <li>没听清的那一段，能再放一遍</li>
-            <li>不联网也能用，不用注册</li>
+            <li>可在手机上运行本地模型，无需注册</li>
             <li>能配合人工耳蜗的颈环用</li>
           </ul>
-          <p class="muted" style="margin-top:1rem">按意思搜要先下载语义模型，否则退回按关键词找；每天总结里的要点、待办和决定，要配置本地模型后才会生成。</p>
+          <p class="muted" style="margin-top:1rem">按意思搜要先下载语义模型，否则退回按关键词找。使用本地模式时，先配置好本地语言模型，才能在每日总结中看到要点、待办和决定。</p>
         </div>
         <div class="card">
           <h3>接下来要做</h3>
