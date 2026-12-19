@@ -230,8 +230,8 @@ class CactusLlmBackend implements LocalLlmBackend {
   /// The reply cap (Cactus' `maxTokens`).
   final int maxTokens;
 
-  /// The int4 weights the app ships.
-  static const _quantization = 4;
+  /// The cactus 1.3.0 quantization argument only sizes the response buffer (32 = 24 KiB at 768 tokens).
+  static const responseBufferMultiplier = 32;
 
   int? _handle;
 
@@ -280,7 +280,7 @@ class CactusLlmBackend implements LocalLlmBackend {
         handle,
         _messages(messages),
         _params(temperature),
-        _quantization,
+        responseBufferMultiplier,
       );
       if (!result.success) {
         throw LlmException('on-device llm: ${result.response}');
@@ -304,7 +304,7 @@ class CactusLlmBackend implements LocalLlmBackend {
         handle,
         _messages(messages),
         _params(temperature),
-        _quantization,
+        responseBufferMultiplier,
       ).stream;
     } on LlmException {
       rethrow;

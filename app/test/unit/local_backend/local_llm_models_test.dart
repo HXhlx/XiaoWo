@@ -2,6 +2,7 @@
 // test reaches into `src/` to keep the two lists in lockstep.
 // ignore_for_file: implementation_imports
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -266,5 +267,23 @@ void main() {
       throwsA(isA<LlmException>().having((e) => e.message, 'message', contains('not downloaded'))),
     );
     expect(await dir.exists(), isFalse);
+  });
+
+  test('a long escaped reply fits the enlarged cactus response buffer', () {
+    const unit = '合成验证回答：这一段只用于检查长回复的转义与缓冲，不含任何真实用户内容。\n'
+        '字段示例为 "name":"example"、路径 C:\\temp\\note 与换行后的说明。\n';
+    // Verified Qwen3.5 tokenizer counts 736 tokens, and the 1-token <|im_end|> stop stays <= 768.
+    final reply = unit * 16;
+    final payloadBytes = utf8.encode(jsonEncode({'response': reply})).length;
+    final backend = CactusLlmBackend(cactusModel);
+    int bufferBytes(int multiplier) {
+      final scaled = backend.maxTokens * multiplier;
+      return scaled > 2048 ? scaled : 2048;
+    }
+
+    bool fits(int bufferSize) => payloadBytes < bufferSize;
+    expect(payloadBytes, greaterThan(3072));
+    expect(fits(bufferBytes(4)), isFalse);
+    expect(fits(bufferBytes(CactusLlmBackend.responseBufferMultiplier)), isTrue);
   });
 }

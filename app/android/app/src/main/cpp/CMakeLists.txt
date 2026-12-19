@@ -10,3 +10,7 @@ target_link_libraries(omittsmp3 ${log-lib})
 # Require 16 KB page alignment for Android 15+ devices. NDK r28 (this project's NDK)
 # already links with 16 KB alignment by default; the flag documents the requirement.
 target_link_options(omittsmp3 PRIVATE "-Wl,-z,max-page-size=16384")
+
+if(ANDROID AND ANDROID_ABI STREQUAL "arm64-v8a")
+    add_subdirectory(cactus)
+endif()
