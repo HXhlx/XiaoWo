@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/env/local_fork.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
@@ -76,6 +78,16 @@ String sensitiveConsentItemBody(AppLocalizations l10n, SensitiveInfoType type) {
   };
 }
 
+/// Whether this build can offer a new consent for [type].
+///
+/// The local-fork Android build has no Apple Health or Apple Reminders. An
+/// existing consent still stays visible so it can be withdrawn, but it cannot
+/// be granted again.
+bool sensitiveConsentTypeAvailable(SensitiveInfoType type) {
+  if (!localFork || defaultTargetPlatform != TargetPlatform.android) return true;
+  return type != SensitiveInfoType.health && type != SensitiveInfoType.reminders;
+}
+
 class SensitiveConsentService {
   SensitiveConsentService._();
 
@@ -95,9 +107,9 @@ class SensitiveConsentService {
     return record;
   }
 
-  bool hasConsent(SensitiveInfoType type) => recordFor(type) != null;
+  bool hasConsent(SensitiveInfoType type) => sensitiveConsentTypeAvailable(type) && recordFor(type) != null;
 
-  Future<void> grant(SensitiveInfoType type) async {
+  Future<void> _grant(SensitiveInfoType type) async {
     final record = SensitiveConsentRecord(
       version: currentVersion,
       grantedAt: DateTime.now().toUtc(),
@@ -111,6 +123,7 @@ class SensitiveConsentService {
   }
 
   Future<bool> ensureConsent(BuildContext context, SensitiveInfoType type) async {
+    if (!sensitiveConsentTypeAvailable(type)) return false;
     if (hasConsent(type)) return true;
     if (!context.mounted) return false;
     final granted = await showDialog<bool>(
@@ -119,7 +132,7 @@ class SensitiveConsentService {
       builder: (_) => _SensitiveConsentDialog(type: type),
     );
     if (granted != true) return false;
-    await grant(type);
+    await _grant(type);
     return true;
   }
 }

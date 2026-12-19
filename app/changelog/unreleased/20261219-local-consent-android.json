@@ -1,0 +1,4 @@
+{
+  "change": "On Android, the local app hides health and reminders consent prompts. You can still withdraw earlier consent.",
+  "platforms": ["android"]
+}

@@ -26,6 +26,7 @@ class _SensitiveConsentPageState extends State<SensitiveConsentPage> {
     final service = SensitiveConsentService.instance;
     final record = service.recordFor(type);
     if (record == null) {
+      if (!sensitiveConsentTypeAvailable(type)) return;
       final granted = await service.ensureConsent(context, type);
       if (!mounted) return;
       if (!granted) {
@@ -56,6 +57,10 @@ class _SensitiveConsentPageState extends State<SensitiveConsentPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final service = SensitiveConsentService.instance;
+    final types = [
+      for (final type in SensitiveInfoType.values)
+        if (sensitiveConsentTypeAvailable(type) || service.recordFor(type) != null) type,
+    ];
     return Scaffold(
       appBar: AppBar(leading: const OmiBackButton(), title: Text(l10n.sensitiveConsentPageTitle)),
       body: ListView(
@@ -68,7 +73,7 @@ class _SensitiveConsentPageState extends State<SensitiveConsentPage> {
           const SizedBox(height: OmiSpacing.lg),
           OmiSettingsGroup(
             children: [
-              for (final type in SensitiveInfoType.values)
+              for (final type in types)
                 Builder(
                   builder: (context) {
                     final record = service.recordFor(type);
