@@ -903,7 +903,7 @@ void main() {
     ]);
   }
 
-  testWidgets('an account change releases the playing local recording before detail metadata lands', (tester) async {
+  testWidgets('a detail update releases the previous owner\'s local player after an account change', (tester) async {
     await expectLocalReleasedAfter(tester, () async {
       SharedPreferencesUtil().uid = 'other-owner';
       await remountLocal16Test(tester, _hydrated16());
