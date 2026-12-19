@@ -293,6 +293,7 @@ class _ConversationBottomBarState extends State<ConversationBottomBar> {
       }
       widget.onPlayableAudioResolved?.call(_hasPlayableAudio);
     }, onError: (Object _) {
+      if (!mounted || generation != _localProbeGeneration) return;
       widget.onPlayableAudioResolved?.call(_hasPlayableAudio);
     });
   }

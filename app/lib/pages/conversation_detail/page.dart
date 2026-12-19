@@ -236,6 +236,8 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
 
   bool _didInitialSeek = false;
   bool _initialDetailReadPending = false;
+  bool _initialPlayCheckQueued = false;
+  bool _initialRouteSeenCurrent = false;
   int _initialSeekIntentBaseline = 0;
   bool? _barPlayableAudioResolved;
   bool _hasExplicitTabSelection = false;
@@ -771,6 +773,20 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.initialSeekStart == null || _didInitialSeek) return;
+    final route = ModalRoute.of(context);
+    if (route == null) return;
+    if (route.isCurrent) {
+      _initialRouteSeenCurrent = true;
+    } else if (_initialRouteSeenCurrent) {
+      // The reader left this route and came back; the queued auto-play is spent.
+      _didInitialSeek = true;
+    }
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _syncLiveSummaryTimer();
     if (state != AppLifecycleState.resumed) {
@@ -863,9 +879,16 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   void _finishInitialDetailRead() {
     if (!mounted) return;
     _initialDetailReadPending = false;
-    // Let the frame that hands the bar the hydrated conversation finish first. endOfFrame
-    // schedules a frame when idle, so a covered page cannot leave the seek queued forever.
+    _scheduleInitialSeekCheck();
+  }
+
+  /// Let the frame that hands the bar the latest conversation finish before deciding. endOfFrame
+  /// schedules a frame when idle, so a covered page cannot leave the seek queued forever.
+  void _scheduleInitialSeekCheck() {
+    if (_didInitialSeek || _initialPlayCheckQueued) return;
+    _initialPlayCheckQueued = true;
     WidgetsBinding.instance.endOfFrame.then((_) {
+      _initialPlayCheckQueued = false;
       if (mounted) _maybePlayInitialSeek();
     });
   }
@@ -2129,10 +2152,18 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
                     conversation: conversation,
                     hasSegments: hasBar,
                     playbackController: _playbackController,
-                    onPlayableAudioResolved: (playable) {
-                      _barPlayableAudioResolved = playable;
-                      _maybePlayInitialSeek();
-                    },
+                    onPlayableAudioResolved: widget.initialSeekStart == null
+                        ? null
+                        : (playable) {
+                            _barPlayableAudioResolved = playable;
+                            if (playable) {
+                              _maybePlayInitialSeek();
+                            } else {
+                              // The bar answered for the conversation it had rendered. A hydrated
+                              // detail may be landing in this frame, so decide against the next one.
+                              _scheduleInitialSeekCheck();
+                            }
+                          },
                     onSeekFunctionReady: (seekFunction) {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) {

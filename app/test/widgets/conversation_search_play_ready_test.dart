@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:omi/backend/schema/bt_device/bt_device.dart' show BleAudioCodec;
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/structured.dart';
 import 'package:omi/backend/schema/transcript_segment.dart';
+import 'package:omi/env/env.dart';
 import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/conversation_detail/conversation_detail_provider.dart';
 import 'package:omi/pages/conversation_detail/page.dart';
@@ -26,7 +28,15 @@ import 'package:omi/utils/audio/audio_timeline_mapper.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:omi/widgets/conversation_bottom_bar.dart';
 
+import '../helpers/canned_conversation_audio_http.dart';
 import '../helpers/fake_audio_player.dart';
+
+class _ProbeEnv implements EnvFields {
+  @override
+  String? get apiBaseUrl => 'https://audio.test/';
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
 
 final _start = DateTime.utc(2026, 11, 28, 9);
 
@@ -55,6 +65,15 @@ LocalConversationAudio _full() => LocalConversationAudio.match(
     );
 
 void main() {
+  setUpAll(() {
+    Env.init(_ProbeEnv());
+    Env.overrideApiBaseUrl('https://audio.test/');
+    HttpOverrides.global = CannedConversationAudioHttpOverrides();
+  });
+  tearDownAll(() {
+    Env.clearApiBaseUrlOverrideForTesting();
+    HttpOverrides.global = null;
+  });
   setUp(PlatformManager.initializeForLocalHarness);
 
   Future<void> settle(WidgetTester tester) async {
@@ -180,8 +199,8 @@ void main() {
       pumpSearchDetailPage(
     WidgetTester tester, {
     required ServerConversation initial,
-    required double seekStart,
-    required double seekEnd,
+    double? seekStart = 7.84,
+    double? seekEnd = 15.36,
     Future<LocalConversationAudio> Function(ServerConversation)? findLocal,
   }) async {
     SharedPreferences.setMockInitialValues({'has_first_conversation': true});
@@ -573,6 +592,160 @@ void main() {
         reason: 'the abandoned auto-seek must not revive on resume');
     expect(player.plays, 0);
     expect(player.seeks, isEmpty);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  for (final order in [
+    'local-none-then-detail',
+    'detail-then-local-none',
+    'local-error-then-detail',
+    'detail-then-local-error',
+  ]) {
+    testWidgets('search auto-seek resolves $order to one strict ok after hydration', (tester) async {
+      final localProbe = Completer<LocalConversationAudio>();
+      final (player, log, details, _) = await pumpSearchDetailPage(
+        tester,
+        initial: searchRow(),
+        seekStart: 7.84,
+        seekEnd: 15.36,
+        findLocal: (_) => localProbe.future,
+      );
+      await settle(tester);
+      expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+          reason: 'both the detail and the local probe are still pending');
+      expect(player.plays, 0);
+
+      if (order == 'local-none-then-detail') {
+        localProbe.complete(LocalConversationAudio.none);
+        details.complete(searchHydrated());
+      } else if (order == 'detail-then-local-none') {
+        details.complete(searchHydrated());
+        localProbe.complete(LocalConversationAudio.none);
+      } else if (order == 'local-error-then-detail') {
+        localProbe.completeError(StateError('synthetic local probe failure'));
+        details.complete(searchHydrated());
+      } else {
+        details.complete(searchHydrated());
+        localProbe.completeError(StateError('synthetic local probe failure'));
+      }
+      await settle(tester);
+
+      final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+      expect(seeks, hasLength(1), reason: '$seeks');
+      expect(seeks.single, contains('route=search'));
+      expect(seeks.single, contains('wall=7.840'));
+      expect(seeks.single, contains('strict=true'));
+      expect(seeks.single, contains('result=ok'));
+      expect(player.loads, 1);
+      expect(player.seeks, [7]);
+      expect(player.plays, 1);
+      stopCapturingSeekLog();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await settle(tester);
+    });
+  }
+
+  testWidgets('a covering route opened and popped during the initial wait cancels the search auto-seek',
+      (tester) async {
+    final localProbe = Completer<LocalConversationAudio>();
+    final (player, log, details, navKey) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+      findLocal: (_) => localProbe.future,
+    );
+    await settle(tester);
+    localProbe.complete(LocalConversationAudio.none);
+    await settle(tester);
+
+    unawaited(navKey.currentState!.push(MaterialPageRoute(builder: (_) => const Scaffold(body: Text('cover')))));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
+    expect(find.text('cover'), findsOneWidget);
+    expect(find.byType(ConversationDetailPage, skipOffstage: false), findsOneWidget,
+        reason: 'the detail page stays mounted under the covering route');
+
+    navKey.currentState!.pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await settle(tester);
+    expect(find.text('cover'), findsNothing);
+
+    details.complete(searchHydrated());
+    await settle(tester);
+
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty,
+        reason: 'returning to the page must not revive the abandoned initial auto-seek');
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
+
+    final controller = tester.widget<ConversationBottomBar>(find.byType(ConversationBottomBar)).playbackController!;
+    controller.seek(0, play: true, strict: true);
+    await settle(tester);
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=play'));
+    expect(seeks.single, contains('result=ok'));
+    expect(player.seeks, [0]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('search auto-seek does not wait for the open-time local probe once the detail has audio', (tester) async {
+    final openProbe = Completer<LocalConversationAudio>();
+    var localReads = 0;
+    final (player, log, details, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: 7.84,
+      seekEnd: 15.36,
+      findLocal: (_) {
+        localReads++;
+        return localReads == 1 ? openProbe.future : Future.value(LocalConversationAudio.none);
+      },
+    );
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), isEmpty);
+
+    details.complete(searchHydrated());
+    await settle(tester);
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(seeks, hasLength(1), reason: '$seeks');
+    expect(seeks.single, contains('route=search'));
+    expect(seeks.single, contains('wall=7.840'));
+    expect(seeks.single, contains('strict=true'));
+    expect(seeks.single, contains('result=ok'));
+    expect(player.loads, 1);
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+
+    openProbe.complete(LocalConversationAudio.none);
+    await settle(tester);
+    expect(log.where((l) => l.startsWith('[playback-seek]')), hasLength(1));
+    expect(player.seeks, [7]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  testWidgets('a detail page without an initial seek does not subscribe the bar playback probe', (tester) async {
+    final (_, _, _, _) = await pumpSearchDetailPage(
+      tester,
+      initial: searchRow(),
+      seekStart: null,
+      seekEnd: null,
+      findLocal: (_) async => LocalConversationAudio.none,
+    );
+    await settle(tester);
+    final bar = tester.widget<ConversationBottomBar>(find.byType(ConversationBottomBar));
+    expect(bar.onPlayableAudioResolved, isNull);
     stopCapturingSeekLog();
     await tester.pumpWidget(const SizedBox.shrink());
     await settle(tester);

@@ -27,28 +27,38 @@ import '../helpers/fake_audio_player.dart';
 
 final _start = DateTime.utc(2026, 11, 28, 9);
 
-Wal _wal(int offset) => Wal(
+Wal _walFor(String conversationId, int offset) => Wal(
       timerStart: _start.millisecondsSinceEpoch ~/ 1000 + offset,
       codec: BleAudioCodec.opus,
       seconds: 60,
       status: WalStatus.synced,
       storage: WalStorage.disk,
       device: 'omi',
-      filePath: 'audio_omi_$offset.bin',
-      conversationId: 'conv-local',
+      filePath: 'audio_${conversationId}_$offset.bin',
+      conversationId: conversationId,
       ownerUid: 'uid',
     );
 
-LocalConversationAudio _full() => LocalConversationAudio.match(
+LocalConversationAudio _fullFor(String conversationId) => LocalConversationAudio.match(
       ServerConversation(
-        id: 'conv-local',
+        id: conversationId,
         createdAt: _start,
         startedAt: _start,
         finishedAt: _start.add(const Duration(minutes: 2)),
         structured: Structured('t', ''),
       ),
-      [_wal(0), _wal(60)],
+      [_walFor(conversationId, 0), _walFor(conversationId, 60)],
       ownerUid: 'uid',
+    );
+
+LocalConversationAudio _full() => _fullFor('conv-local');
+
+ServerConversation _probeRow(String id) => ServerConversation(
+      id: id,
+      createdAt: _start,
+      startedAt: _start,
+      finishedAt: _start.add(const Duration(seconds: 16)),
+      structured: Structured('Probe $id', ''),
     );
 
 void main() {
@@ -611,6 +621,108 @@ void main() {
     stopCapturingSeekLog();
     await tester.pumpWidget(const SizedBox.shrink());
     await settle(tester);
+  });
+
+  Future<void> pumpProbeBar(
+    WidgetTester tester, {
+    required ServerConversation conversation,
+    required Future<LocalConversationAudio> Function(ServerConversation) findLocal,
+    required ValueChanged<bool> onResolved,
+  }) async {
+    SharedPreferences.setMockInitialValues({'has_first_conversation': true});
+    await SharedPreferencesUtil.init();
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ConversationBottomBar(
+            key: const ValueKey('local_probe_bar'),
+            mode: ConversationBottomBarMode.detail,
+            selectedTab: ConversationTab.transcript,
+            onTabSelected: (_) {},
+            onStopPressed: () {},
+            conversation: conversation,
+            findLocalAudio: findLocal,
+            onPlayableAudioResolved: onResolved,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  testWidgets('a late local-probe error after unmount does not call the old callback or throw', (tester) async {
+    final probe = Completer<LocalConversationAudio>();
+    final calls = <bool>[];
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-a'),
+      findLocal: (_) => probe.future,
+      onResolved: calls.add,
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    probe.completeError(StateError('synthetic late local probe failure'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(calls, isEmpty, reason: 'an unmounted bar must not call its old callback');
+  });
+
+  testWidgets('an old local-probe error after a conversation switch does not resolve the new one', (tester) async {
+    final probeA = Completer<LocalConversationAudio>();
+    final probeB = Completer<LocalConversationAudio>();
+    final calls = <bool>[];
+    Future<LocalConversationAudio> findLocal(ServerConversation conversation) =>
+        conversation.id == 'conv-probe-a' ? probeA.future : probeB.future;
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-a'),
+      findLocal: findLocal,
+      onResolved: calls.add,
+    );
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-b'),
+      findLocal: findLocal,
+      onResolved: calls.add,
+    );
+
+    probeA.completeError(StateError('synthetic old local probe failure'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(calls, isEmpty, reason: 'A error must not resolve B while B is still pending');
+
+    probeB.complete(_fullFor('conv-probe-b'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(calls, [true], reason: 'B resolves exactly once with its own complete local coverage');
+  });
+
+  testWidgets('a current local-probe error still reports unplayable once', (tester) async {
+    final probe = Completer<LocalConversationAudio>();
+    final calls = <bool>[];
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-a'),
+      findLocal: (_) => probe.future,
+      onResolved: calls.add,
+    );
+
+    probe.completeError(StateError('synthetic current local probe failure'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(calls, [false], reason: 'a current generation failure still notifies the page');
   });
 
   testWidgets('D-B14-1: an intent created during the source change is not resumed twice', (tester) async {
