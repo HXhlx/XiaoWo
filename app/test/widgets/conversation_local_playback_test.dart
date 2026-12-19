@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,105 +17,86 @@ import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/pages/conversation_detail/conversation_detail_provider.dart';
 import 'package:omi/providers/conversation_provider.dart';
 import 'package:omi/services/playback/local_conversation_audio.dart';
+import 'package:omi/services/playback/local_playback.dart';
 import 'package:omi/utils/audio/audio_timeline_mapper.dart';
 import 'package:omi/utils/audio/conversation_playback_controller.dart';
 import 'package:omi/services/wals/wal.dart';
 import 'package:omi/utils/platform/platform_manager.dart';
 import 'package:omi/widgets/conversation_bottom_bar.dart';
 
+import '../helpers/fake_audio_player.dart';
+
 final _start = DateTime.utc(2026, 11, 28, 9);
 
-/// Stands in for just_audio's native player. [loads] counts sources handed to the platform;
-/// [canLoad] false fails every load the way AVPlayer reports an unreadable source.
-class _FakePlayer {
-  int loads = 0;
-  bool canLoad = true;
-
-  /// When set, every platform `load` waits here before answering, the way a slow decoder does.
-  Completer<void>? loadGate;
-  final seeks = <int>[];
-  int plays = 0;
-  final speeds = <double>[];
-  MockStreamHandlerEventSink? events;
-  MockStreamHandlerEventSink? data;
-
-  void _emitReady() {
-    data?.success({'playing': false, 'speed': 1.0});
-    events?.success({
-      'processingState': 3,
-      'updateTime': DateTime.now().millisecondsSinceEpoch,
-      'updatePosition': 0,
-      'bufferedPosition': 0,
-      'duration': 60000000,
-      'icyMetadata': null,
-      'currentIndex': null,
-    });
-  }
-
-  void install(WidgetTester tester) {
-    final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(const MethodChannel('com.ryanheise.just_audio.methods'), (call) async {
-      if (call.method != 'init') return <String, dynamic>{};
-      final id = (call.arguments as Map)['id'] as String;
-      messenger.setMockMethodCallHandler(MethodChannel('com.ryanheise.just_audio.methods.$id'), (call) async {
-        if (call.method == 'load') {
-          loads++;
-          await loadGate?.future;
-          if (!canLoad) throw PlatformException(code: '-11800', message: 'The operation could not be completed');
-          _emitReady();
-          return <String, dynamic>{'duration': 60000000};
-        }
-        if (call.method == 'seek') {
-          seeks.add(((call.arguments as Map)['position'] as int) ~/ 1000000);
-        }
-        if (call.method == 'play') plays++;
-        if (call.method == 'setSpeed') {
-          speeds.add((call.arguments as Map)['speed'] as double);
-        }
-        return <String, dynamic>{};
-      });
-      for (final stream in ['events', 'data']) {
-        messenger.setMockStreamHandler(
-          EventChannel('com.ryanheise.just_audio.$stream.$id'),
-          MockStreamHandler.inline(
-            onListen: (_, sink) {
-              if (stream == 'events') {
-                events = sink;
-              } else {
-                data = sink;
-              }
-            },
-          ),
-        );
-      }
-      return null;
-    });
-  }
-}
-
-Wal _wal(int offset) => Wal(
+Wal _walFor(String conversationId, int offset) => Wal(
       timerStart: _start.millisecondsSinceEpoch ~/ 1000 + offset,
       codec: BleAudioCodec.opus,
       seconds: 60,
       status: WalStatus.synced,
       storage: WalStorage.disk,
       device: 'omi',
-      filePath: 'audio_omi_$offset.bin',
-      conversationId: 'conv-local',
+      filePath: 'audio_${conversationId}_$offset.bin',
+      conversationId: conversationId,
       ownerUid: 'uid',
     );
 
-LocalConversationAudio _full() => LocalConversationAudio.match(
+LocalConversationAudio _fullFor(String conversationId) => LocalConversationAudio.match(
       ServerConversation(
-        id: 'conv-local',
+        id: conversationId,
         createdAt: _start,
         startedAt: _start,
         finishedAt: _start.add(const Duration(minutes: 2)),
         structured: Structured('t', ''),
       ),
-      [_wal(0), _wal(60)],
+      [_walFor(conversationId, 0), _walFor(conversationId, 60)],
       ownerUid: 'uid',
     );
+
+LocalConversationAudio _full() => _fullFor('conv-local');
+
+ServerConversation _probeRow(String id) => ServerConversation(
+      id: id,
+      createdAt: _start,
+      startedAt: _start,
+      finishedAt: _start.add(const Duration(seconds: 16)),
+      structured: Structured('Probe $id', ''),
+    );
+
+Wal _wal16() => Wal(
+      timerStart: _start.millisecondsSinceEpoch ~/ 1000,
+      codec: BleAudioCodec.opus,
+      seconds: 16,
+      status: WalStatus.synced,
+      storage: WalStorage.disk,
+      device: 'omi',
+      filePath: 'audio_omi_16s.bin',
+      conversationId: 'conv-local',
+      ownerUid: 'uid',
+    );
+
+LocalConversationAudio _full16() => LocalConversationAudio.match(_probeRow('conv-local'), [_wal16()], ownerUid: 'uid');
+
+/// The same 16 s recording, added as server audio: a source change with nothing new to play.
+ServerConversation _hydrated16({DateTime? startedAt, double capturedDuration = 16}) {
+  final start = startedAt ?? _start;
+  return ServerConversation(
+    id: 'conv-local',
+    createdAt: start,
+    startedAt: start,
+    finishedAt: start.add(const Duration(seconds: 16)),
+    structured: Structured('Probe conv-local', ''),
+  ).withAudio(
+    [
+      AudioFile(
+          id: 'a', uid: 'uid', conversationId: 'conv-local', chunkTimestamps: const [], duration: 16, startedAt: start)
+    ],
+    ConversationAudioInfo(
+      duration: 16,
+      capturedDuration: capturedDuration,
+      spans: const [ConversationAudioSpan(fileId: 'a', wallOffset: 0, artifactOffset: 0, len: 16)],
+    ),
+  );
+}
 
 void main() {
   setUp(PlatformManager.initializeForLocalHarness);
@@ -194,7 +174,7 @@ void main() {
   }
 
   testWidgets('a conversation with no server audio plays from the phone when the phone holds it all', (tester) async {
-    final player = _FakePlayer()..install(tester);
+    final player = FakeAudioPlayer()..install(tester);
     var fetches = 0;
     await pumpBar(tester, serverAudio: false, local: _full(), fetch: (_) async {
       fetches++;
@@ -217,7 +197,7 @@ void main() {
     await SharedPreferencesUtil.init();
     SharedPreferencesUtil().playbackSpeed = 2.0;
     expect(SharedPreferencesUtil().playbackSpeed, 2.0);
-    final player = _FakePlayer()..install(tester);
+    final player = FakeAudioPlayer()..install(tester);
     await pumpBar(
       tester,
       serverAudio: false,
@@ -235,7 +215,7 @@ void main() {
   });
 
   testWidgets('partial local coverage plays from the server', (tester) async {
-    _FakePlayer().install(tester);
+    FakeAudioPlayer().install(tester);
     var fetches = 0;
     await pumpBar(tester, serverAudio: true, local: LocalConversationAudio.partialMissingFile, fetch: (_) async {
       fetches++;
@@ -247,7 +227,7 @@ void main() {
   });
 
   testWidgets('a local load that fails falls back to the server once', (tester) async {
-    final player = _FakePlayer()
+    final player = FakeAudioPlayer()
       ..canLoad = false
       ..install(tester);
     var fetches = 0;
@@ -263,7 +243,7 @@ void main() {
   });
 
   testWidgets('phone-only audio with a file gone shows Audio unavailable instead of vanishing', (tester) async {
-    _FakePlayer().install(tester);
+    FakeAudioPlayer().install(tester);
     var fetches = 0;
     await pumpBar(tester, serverAudio: false, local: LocalConversationAudio.partialMissingFile, fetch: (_) async {
       fetches++;
@@ -298,7 +278,7 @@ void main() {
   });
 
   testWidgets('retry picks up phone-only coverage recovered after opening', (tester) async {
-    final player = _FakePlayer()..install(tester);
+    final player = FakeAudioPlayer()..install(tester);
     var coverage = LocalConversationAudio.partialMissingFile;
     await pumpBar(tester,
         serverAudio: false,
@@ -316,7 +296,7 @@ void main() {
   });
 
   testWidgets('a tap before the open-time probe answers waits for it and plays locally', (tester) async {
-    final player = _FakePlayer()..install(tester);
+    final player = FakeAudioPlayer()..install(tester);
     final answer = Completer<LocalConversationAudio>();
     var fetches = 0;
     await pumpBar(tester,
@@ -337,7 +317,7 @@ void main() {
   });
 
   testWidgets('no server audio and nothing on the phone: no player', (tester) async {
-    _FakePlayer().install(tester);
+    FakeAudioPlayer().install(tester);
     await pumpBar(tester,
         serverAudio: false,
         local: LocalConversationAudio.none,
@@ -482,7 +462,7 @@ void main() {
   ConversationPlaybackController controllerOf(WidgetTester tester) =>
       tester.widget<ConversationBottomBar>(find.byType(ConversationBottomBar)).playbackController!;
 
-  Future<(_FakePlayer, List<String>)> tapThenSwap(
+  Future<(FakeAudioPlayer, List<String>)> tapThenSwap(
     WidgetTester tester, {
     required String route,
     required Future<void> Function(WidgetTester, Future<void> Function(double, double, {String route})) tap,
@@ -490,7 +470,7 @@ void main() {
   }) async {
     tapController = null;
     _tapControllerDisposeRegistered = false;
-    final player = _FakePlayer()..install(tester);
+    final player = FakeAudioPlayer()..install(tester);
     final log = captureSeekLog();
     late Future<void> Function(double start, double end, {String route}) seekFn;
     Future<void> remount(ServerConversation conversation) => pumpTapBar(
@@ -559,7 +539,7 @@ void main() {
   testWidgets('D-B14-1: Play pressed while the phone audio decodes plays after the source change', (tester) async {
     tapController = null;
     _tapControllerDisposeRegistered = false;
-    final player = _FakePlayer()..install(tester);
+    final player = FakeAudioPlayer()..install(tester);
     final log = captureSeekLog();
     Future<void> remount(ServerConversation conversation) => pumpTapBar(
           tester,
@@ -636,5 +616,308 @@ void main() {
     expect(seeks.single, contains('result=unmappable'));
     expect(player.plays, 0);
     expect(player.seeks, isEmpty);
+  });
+
+  testWidgets('a terminal search no-audio does not revive after the source change, while Play retries', (tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = FakeAudioPlayer()..install(tester);
+    final log = captureSeekLog();
+    late Future<void> Function(double start, double end, {String route}) seekFn;
+    Future<void> remount(ServerConversation conversation) => pumpTapBar(
+          tester,
+          conversation: conversation,
+          segments: lines,
+          localAnswer: (_) async => LocalConversationAudio.none,
+          fetch: mergedUrls,
+          onSeek: (fn) => seekFn = fn,
+        );
+    await remount(rowConversation());
+    await settle(tester);
+    await tester.runAsync(() async {
+      await seekFn(10, 20, route: 'search');
+    });
+    await settle(tester);
+    final before = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(before, hasLength(1), reason: '$before');
+    expect(before.single, contains('route=search'));
+    expect(before.single, contains('result=no_audio'));
+    expect(player.plays, 0);
+
+    await remount(mergedConversation());
+    await settle(tester);
+
+    final after = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    expect(after, hasLength(1), reason: 'the terminal search intent must not resume on the new source: $after');
+    expect(player.plays, 0);
+    expect(player.seeks, isEmpty);
+
+    await tapInRealZone(tester, find.bySemanticsLabel('Play'));
+    await settle(tester);
+    expect(player.plays, 1, reason: 'an explicit Play retry still works');
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  Future<void> pumpProbeBar(
+    WidgetTester tester, {
+    required ServerConversation conversation,
+    required Future<LocalConversationAudio> Function(ServerConversation) findLocal,
+    required ValueChanged<bool> onResolved,
+  }) async {
+    SharedPreferences.setMockInitialValues({'has_first_conversation': true});
+    await SharedPreferencesUtil.init();
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: ConversationBottomBar(
+            key: const ValueKey('local_probe_bar'),
+            mode: ConversationBottomBarMode.detail,
+            selectedTab: ConversationTab.transcript,
+            onTabSelected: (_) {},
+            onStopPressed: () {},
+            conversation: conversation,
+            findLocalAudio: findLocal,
+            onPlayableAudioResolved: onResolved,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  testWidgets('a late local-probe error after unmount does not call the old callback or throw', (tester) async {
+    final probe = Completer<LocalConversationAudio>();
+    final calls = <bool>[];
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-a'),
+      findLocal: (_) => probe.future,
+      onResolved: calls.add,
+    );
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    probe.completeError(StateError('synthetic late local probe failure'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(calls, isEmpty, reason: 'an unmounted bar must not call its old callback');
+  });
+
+  testWidgets('an old local-probe error after a conversation switch does not resolve the new one', (tester) async {
+    final probeA = Completer<LocalConversationAudio>();
+    final probeB = Completer<LocalConversationAudio>();
+    final calls = <bool>[];
+    Future<LocalConversationAudio> findLocal(ServerConversation conversation) =>
+        conversation.id == 'conv-probe-a' ? probeA.future : probeB.future;
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-a'),
+      findLocal: findLocal,
+      onResolved: calls.add,
+    );
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-b'),
+      findLocal: findLocal,
+      onResolved: calls.add,
+    );
+
+    probeA.completeError(StateError('synthetic old local probe failure'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(calls, isEmpty, reason: 'A error must not resolve B while B is still pending');
+
+    probeB.complete(_fullFor('conv-probe-b'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(calls, [true], reason: 'B resolves exactly once with its own complete local coverage');
+  });
+
+  testWidgets('a current local-probe error still reports unplayable once', (tester) async {
+    final probe = Completer<LocalConversationAudio>();
+    final calls = <bool>[];
+    await pumpProbeBar(
+      tester,
+      conversation: _probeRow('conv-probe-a'),
+      findLocal: (_) => probe.future,
+      onResolved: calls.add,
+    );
+
+    probe.completeError(StateError('synthetic current local probe failure'));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(calls, [false], reason: 'a current generation failure still notifies the page');
+  });
+
+  testWidgets('D-B14-1: an intent created during the source change is not resumed twice', (tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = FakeAudioPlayer()..install(tester);
+    final log = captureSeekLog();
+    late Future<void> Function(double start, double end, {String route}) seekFn;
+    Future<void> remount(ServerConversation conversation) => pumpTapBar(
+          tester,
+          conversation: conversation,
+          segments: lines,
+          localAnswer: findLocal,
+          fetch: mergedUrls,
+          onSeek: (fn) => seekFn = fn,
+        );
+    await remount(rowConversation());
+    await settle(tester);
+    player.loadGate = Completer<void>();
+    await tester.runAsync(() async {
+      await seekFn(130, 140, route: 'tile');
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await settle(tester);
+    expect(player.loads, 1);
+
+    // The newer intent lands after the source-change snapshot, before the bar's post-frame resume.
+    tester.binding.addPostFrameCallback((_) {
+      controllerOf(tester).seek(10, play: true, strict: true);
+    });
+    await remount(mergedConversation());
+    player.loadGate!.complete();
+    await settle(tester);
+
+    final seeks = log.where((l) => l.startsWith('[playback-seek]')).toList();
+    final landed = seeks.where((l) => l.contains('result=ok')).toList();
+    expect(landed, hasLength(1), reason: 'only the newest intent lands: $seeks');
+    expect(seeks.where((l) => l.contains('result=aborted')), isEmpty, reason: 'no aborted duplicate: $seeks');
+    expect(landed.single, contains('wall=10.000'));
+    expect(landed.single, contains('strict=true'));
+    expect(player.seeks, [10]);
+    expect(player.plays, 1);
+    stopCapturingSeekLog();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+  });
+
+  Future<void> useUid(String uid) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
+    SharedPreferencesUtil().uid = uid;
+  }
+
+  ({List<List<String>> leased, List<List<String>> released}) recordLocalLeases() {
+    final leased = <List<String>>[];
+    final released = <List<String>>[];
+    final previousLease = LocalPlayback.lease;
+    final previousRelease = LocalPlayback.release;
+    LocalPlayback.lease = (ids) => leased.add(ids.toList());
+    LocalPlayback.release = (ids) => released.add(ids.toList());
+    addTearDown(() {
+      LocalPlayback.lease = previousLease;
+      LocalPlayback.release = previousRelease;
+    });
+    return (leased: leased, released: released);
+  }
+
+  Future<FakeAudioPlayer> pumpPlayingLocal16(WidgetTester tester) async {
+    tapController = null;
+    _tapControllerDisposeRegistered = false;
+    final player = FakeAudioPlayer()..install(tester);
+    await pumpTapBar(
+      tester,
+      conversation: _probeRow('conv-local'),
+      segments: lines,
+      localAnswer: (_) async => _full16(),
+      fetch: mergedUrls,
+      onSeek: (_) {},
+    );
+    await settle(tester);
+    await tapInRealZone(tester, find.bySemanticsLabel('Play'));
+    await settle(tester);
+    expect(player.loads, 1);
+    expect(player.plays, 1);
+    expect(player.disposes, 0);
+    return player;
+  }
+
+  Future<void> remountLocal16Test(WidgetTester tester, ServerConversation conversation) => pumpTapBar(
+        tester,
+        conversation: conversation,
+        segments: lines,
+        localAnswer: (_) async => _full16(),
+        fetch: mergedUrls,
+        onSeek: (_) {},
+      );
+
+  testWidgets('a detail-only source change keeps the playing 16 s local recording and its lease', (tester) async {
+    final leases = recordLocalLeases();
+    await useUid('uid');
+    final player = await pumpPlayingLocal16(tester);
+    expect(leases.leased, [
+      [_wal16().id]
+    ]);
+    expect(leases.released, isEmpty);
+
+    await remountLocal16Test(tester, _hydrated16());
+    await settle(tester);
+
+    expect(player.loads, 1, reason: 'the active local player stays loaded');
+    expect(player.seeks, isEmpty);
+    expect(player.plays, 1);
+    expect(player.disposes, 0, reason: 'a detail-only change must not drop the playing local player');
+    expect(player.ids, hasLength(1), reason: 'the same player instance stays loaded');
+    expect(leases.leased, hasLength(1), reason: 'no second lease');
+    expect(leases.released, isEmpty, reason: 'lease held until the bar leaves');
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await settle(tester);
+    expect(leases.released, [
+      [_wal16().id]
+    ]);
+    expect(player.disposes, 1);
+  });
+
+  Future<void> expectLocalReleasedAfter(WidgetTester tester, Future<void> Function() change) async {
+    final leases = recordLocalLeases();
+    await useUid('uid');
+    final player = await pumpPlayingLocal16(tester);
+    expect(leases.released, isEmpty);
+
+    await change();
+    await settle(tester);
+
+    expect(player.loads, 1, reason: 'no automatic reload without a pending play');
+    expect(player.plays, 1, reason: 'the old playback only; no silent new play');
+    expect(player.disposes, 1, reason: 'the stale local player must be released');
+    expect(player.ids, hasLength(1), reason: 'no replacement player is created');
+    expect(leases.released, [
+      [_wal16().id]
+    ]);
+  }
+
+  testWidgets('a detail update releases the previous owner\'s local player after an account change', (tester) async {
+    await expectLocalReleasedAfter(tester, () async {
+      SharedPreferencesUtil().uid = 'other-owner';
+      await remountLocal16Test(tester, _hydrated16());
+    });
+  });
+
+  testWidgets('a shifted timeline releases the playing local recording', (tester) async {
+    await expectLocalReleasedAfter(
+      tester,
+      () => remountLocal16Test(tester, _hydrated16(startedAt: _start.add(const Duration(seconds: 40)))),
+    );
+  });
+
+  testWidgets('a captured-duration drift releases the playing local recording', (tester) async {
+    await expectLocalReleasedAfter(tester, () => remountLocal16Test(tester, _hydrated16(capturedDuration: 64)));
   });
 }

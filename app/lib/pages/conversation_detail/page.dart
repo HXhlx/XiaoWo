@@ -235,6 +235,11 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   }
 
   bool _didInitialSeek = false;
+  bool _initialDetailReadPending = false;
+  bool _initialPlayCheckQueued = false;
+  bool _initialRouteSeenCurrent = false;
+  int _initialSeekIntentBaseline = 0;
+  bool? _barPlayableAudioResolved;
   bool _hasExplicitTabSelection = false;
   bool _summaryOpenPending = false;
   bool _summaryOpenCheckQueued = false;
@@ -577,6 +582,8 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
     // are hydrated after the first frame. Start on Summary, then select the
     // transcript only once the final summary state is known.
     _playbackController = ConversationPlaybackController()..updateSegments(widget.conversation.transcriptSegments);
+    _initialDetailReadPending = widget.initialSeekStart != null;
+    _initialSeekIntentBaseline = _playbackController.intentGeneration;
     // A conversation still in progress opens on its transcript, where its content is; its Summary tab
     // only says the summary comes when it ends. When it ends the page does not switch tabs.
     final liveAtOpen = _isLiveV3(widget.conversation);
@@ -604,41 +611,57 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
       // Find the proper date and index for this conversation in the grouped conversations
       ConversationDetailPage._selectDay(provider, conversationProvider, widget.conversation);
 
-      await provider.initConversation();
-      _recordResultViewed(provider, identityEpoch);
-      if (_awaitsTranscript(provider.conversation) || _isLiveV3(provider.conversation)) {
-        // Opened from a copy without its lines (a search hit, a locked-then-unlocked row): fetch the
-        // full conversation and let the Transcript tab say it is loading, or offer Try Again.
-        unawaited(
-          provider.refreshConversation(trackLoad: true).then((hydrated) {
-            if (!mounted || identityEpoch != AnalyticsManager.identityEpoch) return;
-            _initialLiveHydrationFinished = true;
-            if (!hydrated) _summaryOpenPending = false;
-            _scheduleSummaryOpen();
+      var readStarted = false;
+      try {
+        await provider.initConversation();
+        _recordResultViewed(provider, identityEpoch);
+        if (_awaitsTranscript(provider.conversation) || _isLiveV3(provider.conversation)) {
+          // Opened from a copy without its lines (a search hit, a locked-then-unlocked row): fetch the
+          // full conversation and let the Transcript tab say it is loading, or offer Try Again.
+          readStarted = true;
+          unawaited(
+            _afterInitialRead(
+              provider.refreshConversation(trackLoad: true).then((hydrated) {
+                if (!mounted || identityEpoch != AnalyticsManager.identityEpoch) return;
+                _initialLiveHydrationFinished = true;
+                if (!hydrated) _summaryOpenPending = false;
+                _scheduleSummaryOpen();
+                _selectInitialTabIfNeeded(provider.conversation);
+                _recordResultViewed(provider, identityEpoch);
+              }),
+            ),
+          );
+        } else if (provider.conversation.transcriptCarried) {
+          // The lines on screen were kept across a list refresh and may be stale: re-read quietly.
+          readStarted = true;
+          unawaited(_afterInitialRead(provider.refreshConversation()));
+        } else if (provider.conversation.appResults.isEmpty) {
+          final conversationId = provider.conversation.id;
+          if (conversationProvider.getConversationDateAndIndexById(conversationId) != null) {
+            // The initial list payload is enough to render the detail page. Fill
+            // in omitted app results after the first usable frame instead of
+            // holding the destination's startup sequence on this request. The
+            // provider re-locates the conversation by ID after the await because
+            // refreshes can reorder or replace the grouped list meanwhile.
+            readStarted = true;
+            unawaited(
+              _afterInitialRead(
+                _refreshDetailsAndSelectInitialTab(conversationProvider, provider, conversationId, identityEpoch),
+              ),
+            );
+          } else {
+            provider.updateConversation(provider.conversation.id, provider.selectedDate);
             _selectInitialTabIfNeeded(provider.conversation);
-            _recordResultViewed(provider, identityEpoch);
-          }),
-        );
-      } else if (provider.conversation.transcriptCarried) {
-        // The lines on screen were kept across a list refresh and may be stale: re-read quietly.
-        unawaited(provider.refreshConversation());
-      } else if (provider.conversation.appResults.isEmpty) {
-        final conversationId = provider.conversation.id;
-        if (conversationProvider.getConversationDateAndIndexById(conversationId) != null) {
-          // The initial list payload is enough to render the detail page. Fill
-          // in omitted app results after the first usable frame instead of
-          // holding the destination's startup sequence on this request. The
-          // provider re-locates the conversation by ID after the await because
-          // refreshes can reorder or replace the grouped list meanwhile.
-          unawaited(_refreshDetailsAndSelectInitialTab(conversationProvider, provider, conversationId, identityEpoch));
+            readStarted = true;
+            unawaited(_afterInitialRead(provider.refreshConversation()));
+          }
         } else {
-          provider.updateConversation(provider.conversation.id, provider.selectedDate);
           _selectInitialTabIfNeeded(provider.conversation);
-          unawaited(provider.refreshConversation());
+          readStarted = true;
+          unawaited(_afterInitialRead(provider.refreshConversation()));
         }
-      } else {
-        _selectInitialTabIfNeeded(provider.conversation);
-        unawaited(provider.refreshConversation());
+      } finally {
+        if (!readStarted && widget.initialSeekStart != null) _finishInitialDetailRead();
       }
 
       // Auto-open share to contacts sheet if requested (from important conversation notification)
@@ -750,11 +773,26 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.initialSeekStart == null || _didInitialSeek) return;
+    final route = ModalRoute.of(context);
+    if (route == null) return;
+    if (route.isCurrent) {
+      _initialRouteSeenCurrent = true;
+    } else if (_initialRouteSeenCurrent) {
+      // The reader left this route and came back; the queued auto-play is spent.
+      _didInitialSeek = true;
+    }
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _syncLiveSummaryTimer();
     if (state != AppLifecycleState.resumed) {
       _summaryOpenPending = false;
       _tabDragStartedOnTranscript = false;
+      if (widget.initialSeekStart != null) _didInitialSeek = true;
     }
     if (state == AppLifecycleState.paused) {
       _detailProvider.confirmSpeakerLabelingSession(conversationId: widget.conversation.id);
@@ -833,10 +871,58 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
     }
   }
 
+  /// The open detail read is only tracked when the page was opened with an initial seek:
+  /// other detail pages keep their startup sequence untouched.
+  Future<T> _afterInitialRead<T>(Future<T> read) =>
+      widget.initialSeekStart == null ? read : read.whenComplete(_finishInitialDetailRead);
+
+  void _finishInitialDetailRead() {
+    if (!mounted) return;
+    _initialDetailReadPending = false;
+    _scheduleInitialSeekCheck();
+  }
+
+  /// Let the frame that hands the bar the latest conversation finish before deciding. endOfFrame
+  /// schedules a frame when idle, so a covered page cannot leave the seek queued forever.
+  void _scheduleInitialSeekCheck() {
+    if (_didInitialSeek || _initialPlayCheckQueued) return;
+    _initialPlayCheckQueued = true;
+    WidgetsBinding.instance.endOfFrame.then((_) {
+      _initialPlayCheckQueued = false;
+      if (mounted) _maybePlayInitialSeek();
+    });
+  }
+
   Future<void> _maybePlayInitialSeek() async {
     if (_didInitialSeek || !mounted) return;
     final start = widget.initialSeekStart;
     if (start == null || _seekToSegmentCallback == null) return;
+    final controller = _playbackController;
+    final conversation = _detailProvider.conversationOrNull;
+    final route = ModalRoute.of(context);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (_routeIdentityEpoch != AnalyticsManager.identityEpoch ||
+        SharedPreferencesUtil().uid != _routeUid ||
+        conversation == null ||
+        conversation.id != widget.conversation.id ||
+        _hasExplicitTabSelection ||
+        _reviewInterrupted ||
+        controller.intentGeneration != _initialSeekIntentBaseline ||
+        controller.hasPendingPlay ||
+        controller.hasPending ||
+        (route != null && !route.isCurrent) ||
+        (lifecycle != null && lifecycle != AppLifecycleState.resumed)) {
+      // A page that was left, covered or backgrounded consumes the intent: resume must not revive it.
+      _didInitialSeek = true;
+      return;
+    }
+    // Audio the page already has plays now. Only a conversation whose audio is missing waits for
+    // the open detail read or the bar's local-coverage probe; that decision stays in the bar.
+    if (!conversation.hasAudio()) {
+      final playableFromBar = _barPlayableAudioResolved;
+      if (playableFromBar == null) return;
+      if (!playableFromBar && _initialDetailReadPending) return;
+    }
     _didInitialSeek = true;
     final end = widget.initialSeekEnd ?? start;
     if (selectedTab != ConversationTab.transcript) {
@@ -2066,6 +2152,18 @@ class ConversationDetailPageState extends State<ConversationDetailPage>
                     conversation: conversation,
                     hasSegments: hasBar,
                     playbackController: _playbackController,
+                    onPlayableAudioResolved: widget.initialSeekStart == null
+                        ? null
+                        : (playable) {
+                            _barPlayableAudioResolved = playable;
+                            if (playable) {
+                              _maybePlayInitialSeek();
+                            } else {
+                              // The bar answered for the conversation it had rendered. A hydrated
+                              // detail may be landing in this frame, so decide against the next one.
+                              _scheduleInitialSeekCheck();
+                            }
+                          },
                     onSeekFunctionReady: (seekFunction) {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) {
