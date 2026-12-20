@@ -1,0 +1,4 @@
+{
+  "change": "You can now record your voiceprint with your phone microphone without a paired device. Model downloads handle repeated taps, and short recordings show how to retry.",
+  "platforms": ["android"]
+}
