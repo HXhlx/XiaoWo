@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'package:omi/backend/http/api/provider_settings.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/device_voiceprint_source.dart';
 import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/on_device_models.dart' show kOnDeviceModelSizeBytes;
 import 'package:omi/local_backend/owner_voiceprint.dart';
@@ -9,13 +11,13 @@ import 'package:omi/local_backend/owner_voiceprint_controller.dart';
 import 'package:omi/local_backend/wake_kws_listener.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_card.dart';
 import 'package:omi/pages/settings/provider_llm_picker.dart' show providerDownloadSize;
+import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/services/compliance/sensitive_consent_service.dart';
-import 'package:omi/services/services.dart';
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// Records the owner's voiceprint: three read-aloud sentences, the local
-/// CAM++ embedding computed from them, and a switch for the wake listener.
+/// Records the owner voiceprint: three read-aloud sentences, the local CAM++
+/// embedding computed from them, and a switch for the wake listener.
 /// Skipping finishes onboarding with no voiceprint and wake disabled.
 class OwnerVoiceprintStep extends StatefulWidget {
   const OwnerVoiceprintStep({
@@ -26,7 +28,6 @@ class OwnerVoiceprintStep extends StatefulWidget {
     this.modelReady,
     this.bootstrap,
     this.apiClient,
-    this.askConsent = false,
   });
 
   final Future<void> Function() onDone;
@@ -42,21 +43,19 @@ class OwnerVoiceprintStep extends StatefulWidget {
   /// Test seam for the model activation report.
   final ProviderApi? apiClient;
 
-  /// Asks for the voiceprint consent even when a controller was injected.
-  /// The default controller is the phone microphone, which always asks; a
-  /// caller that brings its own source asks here.
-  final bool askConsent;
-
   @override
   State<OwnerVoiceprintStep> createState() => _OwnerVoiceprintStepState();
 }
 
-class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
+class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> with WidgetsBindingObserver {
+  late final OwnerVoiceprintSource? _source =
+      widget.controller == null ? OwnerVoiceprintSource(context.read<CaptureProvider?>()) : null;
   late final OwnerVoiceprintController _controller = widget.controller ??
       OwnerVoiceprintController(
-        startMic: (onPcm) => ServiceManager.instance().mic.start(onByteReceived: onPcm),
-        stopMic: () => ServiceManager.instance().mic.stop(),
+        startMic: _source!.start,
+        stopMic: _source!.stop,
       );
+  bool get _ownsController => widget.controller == null;
   late final ModelBootstrap _bootstrap = widget.bootstrap ?? ModelBootstrap.instance;
   ProviderApi get _api => widget.apiClient ?? const ProviderApi();
 
@@ -65,12 +64,12 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
   bool _wakeModelReady = false;
   bool _wakeModelChecked = false;
   bool _wakeModelProbeFailed = false;
-  bool _checkingModel = false;
+  bool _voiceprintBusy = false;
+  bool _wakeBusy = false;
   bool _saving = false;
-  bool _downloadingVoiceprint = false;
   bool _voiceprintDownloadFailed = false;
-  bool _downloadingWake = false;
   bool _wakeDownloadFailed = false;
+  String? _lastBootstrapChannel;
 
   List<String> get _prompts => [
         context.l10n.ownerVoiceprintPrompt1,
@@ -84,28 +83,62 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
   @override
   void initState() {
     super.initState();
-    _controller.addListener(_onControllerChanged);
-    _bootstrap.current.addListener(_onBootstrapChanged);
-    _bootstrap.fraction.addListener(_onBootstrapChanged);
+    WidgetsBinding.instance.addObserver(this);
+    _controller.addListener(_refresh);
+    _bootstrap.current.addListener(_onBootstrapCurrentChanged);
+    _bootstrap.fraction.addListener(_refresh);
     _enableWake = SharedPreferencesUtil().kwsEnabled;
-    _checkModel();
-    _checkWakeModel();
+    _lastBootstrapChannel = _bootstrap.current.value;
+    // A download already in flight by another page owns the file check; do
+    // not probe a partial file that could return ready too early.
+    if (_bootstrap.current.value != 'local-diar') _checkModel();
+    if (_bootstrap.current.value != 'local-kws') _checkWakeModel();
   }
 
   @override
   void dispose() {
-    _controller.removeListener(_onControllerChanged);
-    _bootstrap.current.removeListener(_onBootstrapChanged);
-    _bootstrap.fraction.removeListener(_onBootstrapChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    _controller.removeListener(_refresh);
+    _bootstrap.current.removeListener(_onBootstrapCurrentChanged);
+    _bootstrap.fraction.removeListener(_refresh);
+    // The controller releases its own mic and source on dispose.
+    if (_ownsController) _controller.dispose();
     super.dispose();
   }
 
-  void _onControllerChanged() {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // A system permission dialog only makes the app inactive. Only a real
+    // background transition cancels this page's take.
+    if (state != AppLifecycleState.paused && state != AppLifecycleState.detached) return;
+    // Drops the take in progress: the sentences already taken stay, and the
+    // take in flight is never counted.
+    _controller.cancelRecording();
+  }
+
+  /// The controller state and the download progress both change what the
+  /// page shows: one refresh serves both.
+  void _refresh() {
     if (mounted) setState(() {});
   }
 
-  void _onBootstrapChanged() {
-    if (mounted) setState(() {});
+  void _onBootstrapCurrentChanged() {
+    if (!mounted) return;
+    final current = _bootstrap.current.value;
+    final previous = _lastBootstrapChannel;
+    _lastBootstrapChannel = current;
+    if (current == 'local-diar') {
+      if (!_voiceprintBusy) setState(() => _modelReady = false);
+    } else if (previous == 'local-diar' && !_voiceprintBusy) {
+      // Another page's download ended. Our own download owns its recheck.
+      _checkModel();
+    }
+    if (current == 'local-kws') {
+      if (!_wakeBusy) setState(() => _wakeModelReady = false);
+    } else if (previous == 'local-kws' && !_wakeBusy) {
+      _checkWakeModel();
+    }
+    setState(() {});
   }
 
   Future<bool> _probeVoiceprintModel() async {
@@ -116,19 +149,65 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
     }
   }
 
-  Future<void> _checkModel() async {
-    if (_checkingModel) return;
-    _checkingModel = true;
-    bool ready;
-    try {
-      ready = await _probeVoiceprintModel();
-    } finally {
-      _checkingModel = false;
+  /// Checks the voiceprint model. With [download] the model is fetched
+  /// first and checked again afterwards, so one path owns the download and
+  /// the re-check that follows it.
+  Future<void> _checkModel({bool download = false}) async {
+    if (_voiceprintBusy) return;
+    // A download that is already running owns the file: never start a second.
+    if (download && _bootstrap.current.value == 'local-diar') return;
+    setState(() {
+      _voiceprintBusy = true;
+      if (download) _voiceprintDownloadFailed = false;
+    });
+    if (download) {
+      try {
+        await _bootstrap.ensure(['local-diar'], apiClient: _api);
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _voiceprintDownloadFailed = true;
+          _voiceprintBusy = false;
+        });
+        OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+        return;
+      }
+      if (!mounted) return;
     }
-    if (mounted) setState(() => _modelReady = ready);
+    final ready = await _probeVoiceprintModel();
+    if (!mounted) return;
+    setState(() {
+      // A partial file can already exist while another page owns the
+      // download. Never unlock recording on it.
+      _modelReady = ready && _bootstrap.current.value != 'local-diar';
+      _voiceprintBusy = false;
+    });
   }
 
-  Future<void> _checkWakeModel() async {
+  /// Checks the wake model, and with [download] fetches it first. A check
+  /// never touches the wake preference itself: only the finish does.
+  Future<void> _checkWakeModel({bool download = false}) async {
+    if (_wakeBusy) return;
+    // A download that is already running owns the file: never start a second.
+    if (download && _bootstrap.current.value == 'local-kws') return;
+    setState(() {
+      _wakeBusy = true;
+      if (download) _wakeDownloadFailed = false;
+    });
+    if (download) {
+      try {
+        await _bootstrap.ensure(['local-kws'], apiClient: _api);
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _wakeDownloadFailed = true;
+          _wakeBusy = false;
+        });
+        OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+        return;
+      }
+      if (!mounted) return;
+    }
     bool ready;
     var probeFailed = false;
     try {
@@ -137,59 +216,17 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
       ready = false;
       probeFailed = true;
     }
-    if (mounted) {
-      setState(() {
-        _wakeModelReady = ready;
-        _wakeModelChecked = true;
-        _wakeModelProbeFailed = probeFailed;
-      });
-    }
-  }
-
-  Future<void> _downloadVoiceprintModel() async {
-    if (_downloadingVoiceprint) return;
-    setState(() {
-      _downloadingVoiceprint = true;
-      _voiceprintDownloadFailed = false;
-    });
-    var succeeded = false;
-    try {
-      await _bootstrap.ensure(['local-diar'], apiClient: _api);
-      succeeded = true;
-    } catch (_) {
-      if (mounted) {
-        setState(() => _voiceprintDownloadFailed = true);
-        OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
-      }
-    }
     if (!mounted) return;
-    setState(() => _downloadingVoiceprint = false);
-    if (succeeded) await _checkModel();
-  }
-
-  Future<void> _downloadWakeModel() async {
-    if (_downloadingWake) return;
     setState(() {
-      _downloadingWake = true;
-      _wakeDownloadFailed = false;
+      _wakeModelReady = ready && _bootstrap.current.value != 'local-kws';
+      _wakeModelChecked = true;
+      _wakeModelProbeFailed = probeFailed;
+      _wakeBusy = false;
     });
-    var succeeded = false;
-    try {
-      await _bootstrap.ensure(['local-kws'], apiClient: _api);
-      succeeded = true;
-    } catch (_) {
-      if (mounted) {
-        setState(() => _wakeDownloadFailed = true);
-        OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
-      }
-    }
-    if (!mounted) return;
-    setState(() => _downloadingWake = false);
-    if (succeeded) await _checkWakeModel();
   }
 
-  String _downloadProgressText(String channel, bool downloading, bool failed, String missingLabel) {
-    if (downloading) {
+  String _downloadProgressText(String channel, bool busy, bool failed, String missingLabel) {
+    if (busy) {
       if (_bootstrap.current.value == channel) {
         return '${context.l10n.providerModelDownloading} '
             '${(_bootstrap.fraction.value * 100).round()}%';
@@ -199,6 +236,24 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
     return failed ? context.l10n.providerModelDownloadFailed : missingLabel;
   }
 
+  String _errorText(String code) {
+    final l10n = context.l10n;
+    switch (code) {
+      case OwnerVoiceprintController.errorTooShort:
+        return l10n.ownerVoiceprintTooShort;
+      case OwnerVoiceprintController.errorNoAudio:
+        return l10n.voiceQuestionNoSpeech;
+      case 'permission_denied':
+        return l10n.onboardingMicrophoneRequired;
+      case 'mic_busy':
+        return l10n.voiceProfileRecordingInProgress;
+      case OwnerVoiceprintController.errorRecordingFailed:
+        return l10n.couldNotStartRecording;
+      default:
+        return l10n.processingFailed;
+    }
+  }
+
   Future<void> _finish() async {
     if (_saving) return;
     setState(() => _saving = true);
@@ -206,25 +261,28 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
     if (value == null) {
       if (!mounted) return;
       setState(() => _saving = false);
-      if (_controller.error != null) {
-        OmiFeedback.error(context, context.l10n.ownerVoiceprintTooShort);
-      }
+      final code = _controller.error;
+      if (code != null) OmiFeedback.error(context, _errorText(code));
       return;
     }
-    await saveOwnerVoiceprint(value);
-    SharedPreferencesUtil().ownerVoiceprintRecorded = true;
-    // Without the wake model there is nothing that could listen. Writing true
-    // here would leave a switch on that quietly does nothing. A probe error or
-    // a probe still in flight is not proof the existing setting is invalid, so
-    // keep a prior true in those cases rather than silently disabling an
-    // already-working wake.
-    final existingWakeEnabled = SharedPreferencesUtil().kwsEnabled;
-    final enableWake =
-        _wakeModelReady ? _enableWake : ((_wakeModelProbeFailed || !_wakeModelChecked) && existingWakeEnabled);
-    await SharedPreferencesUtil().setKwsEnabled(enableWake);
-    // The wake word may have just been turned on: the listener follows the
-    // switch without waiting for a restart.
-    await WakeKwsRuntime.instance?.sync();
+    try {
+      // The reader already consented: leaving the page mid-compute or
+      // mid-write must not abandon the save or desync the wake setting.
+      await saveOwnerVoiceprint(value);
+      SharedPreferencesUtil().ownerVoiceprintRecorded = true;
+      // Without the wake model there is nothing that could listen. An
+      // unfinished or failed probe is not proof the old setting is invalid.
+      final existingWakeEnabled = SharedPreferencesUtil().kwsEnabled;
+      final enableWake =
+          _wakeModelReady ? _enableWake : ((_wakeModelProbeFailed || !_wakeModelChecked) && existingWakeEnabled);
+      await SharedPreferencesUtil().setKwsEnabled(enableWake);
+      await WakeKwsRuntime.instance?.sync();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      OmiFeedback.error(context, context.l10n.memoryReviewSaveFailed);
+      return;
+    }
     if (mounted) await widget.onDone();
   }
 
@@ -232,12 +290,20 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final saved = _controller.samples.length;
+    final voiceprintDownloading = _voiceprintBusy || _bootstrap.current.value == 'local-diar';
+    final wakeDownloading = _wakeBusy || _bootstrap.current.value == 'local-kws';
     return OnboardingStep(
       card: OnboardingCard(
         content: [
           Text(l10n.ownerVoiceprintTitle, style: OmiType.title1),
           const SizedBox(height: OmiSpacing.md),
           Text(l10n.ownerVoiceprintIntro, style: OmiType.subhead),
+          const SizedBox(height: OmiSpacing.xs),
+          Text(
+            key: const ValueKey('voiceprint_source'),
+            (_source?.usesDevice ?? false) ? l10n.captureSourcePendant : l10n.captureSourcePhoneMic,
+            style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+          ),
           const SizedBox(height: OmiSpacing.md),
           if (!_modelReady) ...[
             Text(l10n.ownerVoiceprintModelMissing, style: OmiType.footnote),
@@ -246,12 +312,13 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
               l10n.onDeviceDownloadSize(providerDownloadSize(_voiceprintModelBytes)),
               style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
             ),
-            if (_downloadingVoiceprint || _voiceprintDownloadFailed) ...[
+            if (voiceprintDownloading || _voiceprintDownloadFailed) ...[
               const SizedBox(height: OmiSpacing.xs),
               Text(
+                key: const ValueKey('voiceprint_download_progress'),
                 _downloadProgressText(
                   'local-diar',
-                  _downloadingVoiceprint,
+                  voiceprintDownloading,
                   _voiceprintDownloadFailed,
                   l10n.providerModelNotDownloaded,
                 ),
@@ -265,7 +332,7 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
               key: const ValueKey('voiceprint_download_model'),
               label: _voiceprintDownloadFailed ? l10n.retry : l10n.ownerVoiceprintDownloadModel,
               expand: true,
-              onPressed: _downloadingVoiceprint ? null : _downloadVoiceprintModel,
+              onPressed: voiceprintDownloading ? null : () => _checkModel(download: true),
             ),
           ] else ...[
             Text(
@@ -273,19 +340,44 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
               _prompts[_controller.promptIndex],
               style: OmiType.title3,
             ),
+            if (_controller.error != null) ...[
+              const SizedBox(height: OmiSpacing.xs),
+              Text(
+                key: const ValueKey('voiceprint_error'),
+                _errorText(_controller.error!),
+                style: OmiType.footnote.copyWith(color: OmiColors.danger),
+              ),
+            ],
+            const SizedBox(height: OmiSpacing.xs),
+            Text(
+              key: const ValueKey('voiceprint_take_hint'),
+              '${l10n.secondsCount(_controller.minSampleSeconds)} - '
+              '${l10n.secondsCount(_controller.maxSampleSeconds)}',
+              style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+            ),
+            if (_controller.recording) ...[
+              const SizedBox(height: OmiSpacing.xs),
+              Text(
+                key: const ValueKey('voiceprint_record_progress'),
+                l10n.secondsCount(_controller.recordedSeconds),
+                style: OmiType.title3,
+              ),
+            ],
             const SizedBox(height: OmiSpacing.md),
             OmiButton(
               key: const ValueKey('voiceprint_record'),
               label: _controller.recording ? l10n.ownerVoiceprintStop : l10n.ownerVoiceprintRecord,
               variant: _controller.recording ? OmiButtonVariant.secondary : OmiButtonVariant.primary,
               expand: true,
-              onPressed: _controller.saving
+              onPressed: _controller.saving || saved >= OwnerVoiceprintController.promptCount
                   ? null
                   : () async {
                       if (_controller.recording) {
                         await _controller.stopRecording();
                       } else {
-                        if (widget.controller == null || widget.askConsent) {
+                        // The step that owns the microphone asks first: the
+                        // recording is the sensitive part, not the model.
+                        if (widget.controller == null) {
                           final granted = await SensitiveConsentService.instance.ensureConsent(
                             context,
                             SensitiveInfoType.voiceprint,
@@ -298,9 +390,8 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
             ),
             const SizedBox(height: OmiSpacing.xs),
             Text(
-              saved >= OwnerVoiceprintController.promptCount
-                  ? l10n.ownerVoiceprintSaved
-                  : l10n.ownerVoiceprintProgress(saved, OwnerVoiceprintController.promptCount),
+              key: const ValueKey('voiceprint_take_progress'),
+              l10n.ownerVoiceprintProgress(saved, OwnerVoiceprintController.promptCount),
               style: OmiType.footnote,
             ),
             const SizedBox(height: OmiSpacing.md),
@@ -323,12 +414,12 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
                 l10n.onDeviceDownloadSize(providerDownloadSize(_wakeModelBytes)),
                 style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
               ),
-              if (_downloadingWake || _wakeDownloadFailed) ...[
+              if (wakeDownloading || _wakeDownloadFailed) ...[
                 const SizedBox(height: OmiSpacing.xs),
                 Text(
                   _downloadProgressText(
                     'local-kws',
-                    _downloadingWake,
+                    wakeDownloading,
                     _wakeDownloadFailed,
                     l10n.providerModelNotDownloaded,
                   ),
@@ -342,7 +433,7 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
                 key: const ValueKey('voiceprint_download_wake'),
                 label: _wakeDownloadFailed ? l10n.retry : l10n.download,
                 expand: true,
-                onPressed: _downloadingWake ? null : _downloadWakeModel,
+                onPressed: wakeDownloading ? null : () => _checkWakeModel(download: true),
               ),
             ],
           ],
@@ -351,7 +442,9 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
           const SizedBox(height: OmiSpacing.lg),
           OmiButton(
             key: const ValueKey('voiceprint_finish'),
-            label: l10n.ownerVoiceprintFinish,
+            label: _controller.error == OwnerVoiceprintController.errorComputeFailed
+                ? l10n.retry
+                : l10n.ownerVoiceprintFinish,
             expand: true,
             onPressed: saved < OwnerVoiceprintController.promptCount || _saving ? null : _finish,
           ),
@@ -359,7 +452,13 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> {
             key: const ValueKey('voiceprint_skip'),
             label: l10n.ownerVoiceprintSkip,
             expand: true,
-            onPressed: widget.onSkip,
+            onPressed: _saving
+                ? null
+                : () {
+                    // The take in flight is dropped, never counted.
+                    _controller.cancelRecording();
+                    widget.onSkip();
+                  },
           ),
         ],
       ),

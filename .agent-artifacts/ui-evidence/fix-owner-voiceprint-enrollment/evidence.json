@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-android-download.png",
+      "platform": "mobile-android",
+      "description": "Flutter widget fixture using the phone mic: local voiceprint model download at 42 percent with a busy spinner",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "002-mobile-android-recording.png",
+      "platform": "mobile-android",
+      "description": "Flutter widget fixture using the phone mic: recording in progress with 3 seconds captured against a 5 second minimum and the stop button active",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "003-mobile-android-retry.png",
+      "platform": "mobile-android",
+      "description": "Flutter widget fixture using the phone mic: a too-short take rejected with a red hint and the same first prompt kept open for retry",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "004-mobile-android-finish.png",
+      "platform": "mobile-android",
+      "description": "Flutter widget fixture using the phone mic: three of three takes accepted and Finish enabled at 3/3, with the voiceprint not yet saved",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    }
+  ]
+}

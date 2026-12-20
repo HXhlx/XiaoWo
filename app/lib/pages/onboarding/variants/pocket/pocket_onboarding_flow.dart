@@ -7,8 +7,6 @@ import 'package:provider/provider.dart';
 import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/env/local_fork.dart' as env;
-import 'package:omi/local_backend/device_voiceprint_source.dart';
-import 'package:omi/local_backend/owner_voiceprint_controller.dart';
 import 'package:omi/backend/schema/bt_device/bt_device.dart';
 import 'package:omi/pages/onboarding/first_memory/first_memory_step.dart';
 import 'package:omi/pages/onboarding/interactive_device_onboarding/interactive_device_onboarding_wrapper.dart';
@@ -20,7 +18,6 @@ import 'package:omi/pages/onboarding/primary_language/primary_language_widget.da
 import 'package:omi/pages/onboarding/variants/pocket/pocket_pairing_step.dart';
 import 'package:omi/pages/onboarding/widgets/onboarding_step_layout.dart';
 import 'package:omi/pages/settings/provider_cards_page.dart';
-import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/device_provider.dart';
 import 'package:omi/providers/usage_provider.dart';
 import 'package:omi/ui/ui.dart';
@@ -160,20 +157,14 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
 
   /// LOCAL ADAPT (local fork): the owner voiceprint step, as its own route so
   /// the page indices of this flow stay untouched.
+  ///
+  /// The step owns its audio source; this flow builds none of its own.
   Future<void> _leavePairingThenVoiceprint() async {
-    final capture = context.read<CaptureProvider>();
-    final source = DeviceVoiceprintSource(
-      addListener: capture.addDeviceAudioListener,
-      removeListener: capture.removeDeviceAudioListener,
-      codec: () => capture.pendantTapCodec,
-    );
     await routeToPage(
       context,
       OnboardingStepLayout(
         reserveHeader: true,
         child: OwnerVoiceprintStep(
-          askConsent: true,
-          controller: OwnerVoiceprintController(startMic: source.start, stopMic: source.stop),
           onDone: () async {
             if (mounted) Navigator.of(context).pop();
           },
@@ -183,7 +174,6 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
         ),
       ),
     );
-    source.stop();
     if (!mounted) return;
     _show(kFirstMemoryPage);
   }
