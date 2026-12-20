@@ -132,7 +132,8 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
   bool isLoading = false;
 
   Future updatePermissions() async {
-    hasBluetoothPermission = await Permission.bluetooth.isGranted;
+    hasBluetoothPermission =
+        Platform.isIOS ? await Permission.bluetooth.isGranted : await _readAndroidBluetoothPermission();
     hasLocationPermission = await Permission.location.isGranted;
     hasNotificationPermission = await Permission.notification.isGranted;
     hasMicrophonePermission = await Permission.microphone.isGranted;
@@ -199,11 +200,10 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
         _bluetoothPermissionNeedsSettings = permissionStatusIsPermanentDenial(bleStatus);
         updateBluetoothPermission(bleStatus.isGranted);
       } else {
-        PermissionStatus bleScanStatus = await Permission.bluetoothScan.request();
-        PermissionStatus bleConnectStatus = await Permission.bluetoothConnect.request();
+        final statuses = await BluetoothReadiness.instance.requestNearbyDevicesPermissions();
         _bluetoothPermissionNeedsSettings =
-            permissionStatusIsPermanentDenial(bleScanStatus) || permissionStatusIsPermanentDenial(bleConnectStatus);
-        updateBluetoothPermission(bleConnectStatus.isGranted && bleScanStatus.isGranted);
+            permissionStatusIsPermanentDenial(statuses.scan) || permissionStatusIsPermanentDenial(statuses.connect);
+        updateBluetoothPermission(statuses.connect.isGranted && statuses.scan.isGranted);
         // Android 11 and below require location permission for BLE scanning
         if (PlatformService.isAndroid) {
           final deviceInfo = await DeviceInfoPlugin().androidInfo;
@@ -239,10 +239,14 @@ class OnboardingProvider extends BaseProvider with MessageNotifierMixin implemen
   Future<bool> readBluetoothPermission() async {
     final granted = Platform.isIOS
         ? (await AccessorySetup.instance.isActive() || await Permission.bluetooth.isGranted)
-        : await Permission.bluetoothScan.isGranted && await Permission.bluetoothConnect.isGranted;
+        : await _readAndroidBluetoothPermission();
     if (granted != hasBluetoothPermission) updateBluetoothPermission(granted);
     return granted;
   }
+
+  /// Modern Android reads scan + connect together, without prompting.
+  Future<bool> _readAndroidBluetoothPermission() async =>
+      await Permission.bluetoothScan.isGranted && await Permission.bluetoothConnect.isGranted;
 
   /// Starts looking for nearby devices in the background, without prompts, when Bluetooth is
   /// already allowed. "Connect your 小蜗" then shows the device the moment it opens.

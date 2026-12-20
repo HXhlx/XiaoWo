@@ -1,0 +1,4 @@
+{
+  "change": "Android now asks for Nearby devices access once when you connect a Bluetooth device.",
+  "platforms": ["android"]
+}

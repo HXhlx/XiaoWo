@@ -11,6 +11,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:omi/pages/episodes/live_preview_setup_row.dart' show openLivePreviewSettings;
 import 'package:omi/services/compliance/sensitive_consent_service.dart';
 import 'package:omi/services/devices/accessory_setup.dart';
+import 'package:omi/services/devices/bluetooth_readiness.dart';
 import 'package:omi/services/live_preview/live_preview_setup.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 import 'package:omi/ui/ui.dart';
@@ -118,9 +119,8 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
           await openAppSettings();
         }
       } else {
-        final scan = await Permission.bluetoothScan.request();
-        final connect = await Permission.bluetoothConnect.request();
-        if (scan.isPermanentlyDenied || connect.isPermanentlyDenied) {
+        final statuses = await BluetoothReadiness.instance.requestNearbyDevicesPermissions();
+        if (statuses.scan.isPermanentlyDenied || statuses.connect.isPermanentlyDenied) {
           await openAppSettings();
         }
       }
@@ -143,8 +143,7 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
     if (_locationGranted) {
       await openAppSettings();
     } else {
-      final consentGranted =
-          await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
+      final consentGranted = await SensitiveConsentService.instance.ensureConsent(context, SensitiveInfoType.location);
       if (!mounted || !consentGranted) return;
       if (await Permission.location.serviceStatus.isDisabled) {
         await openAppSettings();

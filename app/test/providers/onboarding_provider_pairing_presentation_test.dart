@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -62,6 +63,15 @@ class DiscoveryDeviceProvider extends AuditDeviceProvider {
 
   @override
   void stopDiscoveryScanning() {}
+}
+
+class _RecordingDeviceProvider extends DiscoveryDeviceProvider {
+  final connectionSources = <String>[];
+
+  @override
+  Future<void> initiateConnection(String source, {bool boundDeviceOnly = false}) async {
+    connectionSources.add(source);
+  }
 }
 
 class RecordingAdapter implements AnalyticsAdapter {
@@ -415,6 +425,170 @@ void main() {
       expect(
           tester.widget<OmiButton>(find.byKey(const Key('pairing_failure_retry'))).variant, OmiButtonVariant.primary);
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  group('Android nearby devices permission request', () {
+    const permissions = MethodChannel('flutter.baseflow.com/permissions/methods');
+    // permission_handler_android values: 21 legacy Bluetooth, 28 scan, 30 connect.
+    const bluetoothScan = 28;
+    const bluetoothConnect = 30;
+    const legacyBluetooth = 21;
+    late List<List<int>> requestBatches;
+    late Map<int, int> statuses;
+    Future<Map<int, int>> Function(List<int> requested)? replyToRequest;
+
+    setUp(() {
+      requestBatches = [];
+      statuses = {bluetoothScan: 0, bluetoothConnect: 0, legacyBluetooth: 0};
+      replyToRequest = null;
+      binding.defaultBinaryMessenger.setMockMethodCallHandler(permissions, (call) async {
+        if (call.method == 'checkPermissionStatus') {
+          return statuses[call.arguments as int] ?? 0;
+        }
+        if (call.method == 'requestPermissions') {
+          final requested = (call.arguments as List).cast<int>().toList();
+          requestBatches.add(requested);
+          final reply = replyToRequest != null
+              ? await replyToRequest!(requested)
+              : {for (final permission in requested) permission: 1};
+          if (replyToRequest == null) statuses.addAll(reply);
+          return reply;
+        }
+        if (call.method == 'openAppSettings') return true;
+        return 0;
+      });
+      provider.hasBluetoothPermission = false;
+    });
+    tearDown(() => binding.defaultBinaryMessenger.setMockMethodCallHandler(permissions, null));
+
+    test('asks scan and connect in one platform request, then starts discovery', () async {
+      final deviceProvider = _RecordingDeviceProvider();
+      provider.deviceProvider = deviceProvider;
+      // Go through the real unauthorized scan entry; never ask on a cached flag.
+      await provider.scanDevices(onShowDialog: () {});
+      expect(requestBatches, hasLength(1));
+      expect(requestBatches.single, unorderedEquals([bluetoothScan, bluetoothConnect]));
+      expect(provider.hasBluetoothPermission, isTrue);
+      expect(deviceProvider.connectionSources, contains('Onboarding'));
+    });
+
+    test('updatePermissions reads modern scan and connect status without prompting', () async {
+      statuses.addAll({bluetoothScan: 1, bluetoothConnect: 1, legacyBluetooth: 0});
+      await provider.updatePermissions();
+      expect(provider.hasBluetoothPermission, isTrue);
+      expect(requestBatches, isEmpty);
+
+      statuses.addAll({bluetoothScan: 1, bluetoothConnect: 0, legacyBluetooth: 1});
+      await provider.updatePermissions();
+      expect(provider.hasBluetoothPermission, isFalse);
+      expect(requestBatches, isEmpty);
+    });
+
+    test('granted read and background pre-scan never prompt', () async {
+      statuses.addAll({bluetoothScan: 1, bluetoothConnect: 1});
+      final deviceProvider = _RecordingDeviceProvider();
+      provider.deviceProvider = deviceProvider;
+      expect(await provider.readBluetoothPermission(), isTrue);
+      await provider.startQuietDeviceScan();
+      expect(requestBatches, isEmpty);
+      expect(deviceProvider.connectionSources, ['OnboardingEarlyScan']);
+    });
+
+    test('partial permission blocks discovery instead of starting it', () async {
+      statuses.addAll({bluetoothScan: 1, bluetoothConnect: 0});
+      replyToRequest = (requested) async => {
+            for (final permission in requested)
+              if (statuses.containsKey(permission)) permission: statuses[permission]!,
+          };
+      final deviceProvider = _RecordingDeviceProvider();
+      provider.deviceProvider = deviceProvider;
+      await provider.scanDevices(onShowDialog: () {});
+      expect(requestBatches, hasLength(1));
+      expect(requestBatches.single, unorderedEquals([bluetoothScan, bluetoothConnect]));
+      expect(provider.hasBluetoothPermission, isFalse);
+      expect(deviceProvider.connectionSources, isEmpty);
+    });
+
+    final outcomes = [
+      (name: 'both denied', reply: {bluetoothScan: 0, bluetoothConnect: 0}, granted: false, permanent: false),
+      (name: 'only scan granted', reply: {bluetoothScan: 1, bluetoothConnect: 0}, granted: false, permanent: false),
+      (name: 'only connect granted', reply: {bluetoothScan: 0, bluetoothConnect: 1}, granted: false, permanent: false),
+      (name: 'missing connect result', reply: {bluetoothScan: 1}, granted: false, permanent: false),
+      (name: 'missing scan result', reply: {bluetoothConnect: 1}, granted: false, permanent: false),
+      (
+        name: 'permanently denied connect',
+        reply: {bluetoothScan: 1, bluetoothConnect: 4},
+        granted: false,
+        permanent: true
+      ),
+      (name: 'restricted scan', reply: {bluetoothScan: 2, bluetoothConnect: 1}, granted: false, permanent: true),
+    ];
+    for (final outcome in outcomes) {
+      test('${outcome.name} stays ungranted with matching settings routing', () async {
+        replyToRequest = (requested) async => {
+              for (final permission in requested)
+                if (outcome.reply.containsKey(permission)) permission: outcome.reply[permission]!,
+            };
+        provider.pairingFailureReason = Reason.bluetoothPermissionDenied;
+        await provider.askForBluetoothPermissions();
+        expect(requestBatches, hasLength(1));
+        expect(requestBatches.single, unorderedEquals([bluetoothScan, bluetoothConnect]));
+        expect(provider.hasBluetoothPermission, outcome.granted);
+        expect(provider.pairingBlockNeedsSettings, outcome.permanent);
+      });
+    }
+
+    test('manual retry after denial prompts once more and can grant', () async {
+      var allow = false;
+      replyToRequest = (requested) async {
+        final reply = {for (final permission in requested) permission: allow ? 1 : 0};
+        if (allow) statuses.addAll(reply);
+        return reply;
+      };
+      await provider.askForBluetoothPermissions();
+      expect(requestBatches, hasLength(1));
+      expect(provider.hasBluetoothPermission, isFalse);
+
+      allow = true;
+      await provider.askForBluetoothPermissions();
+      expect(requestBatches, hasLength(2));
+      expect(requestBatches.every((batch) => batch.length == 2), isTrue);
+      expect(provider.hasBluetoothPermission, isTrue);
+    });
+
+    test('concurrent requests share one in-flight platform prompt and clear it afterward', () async {
+      final gate = Completer<Map<int, int>>();
+      final started = Completer<void>();
+      replyToRequest = (requested) {
+        if (!started.isCompleted) started.complete();
+        return gate.future;
+      };
+      final first = provider.askForBluetoothPermissions();
+      await started.future;
+      final second = provider.askForBluetoothPermissions();
+      gate.complete({bluetoothScan: 1, bluetoothConnect: 1});
+      await Future.wait([first, second]);
+      expect(requestBatches, hasLength(1));
+      expect(requestBatches.single, unorderedEquals([bluetoothScan, bluetoothConnect]));
+      expect(provider.hasBluetoothPermission, isTrue);
+    });
+
+    test('failed request is not cached and a manual retry prompts once more', () async {
+      var attempts = 0;
+      replyToRequest = (requested) async {
+        if (attempts++ == 0) throw PlatformException(code: 'request_failed');
+        final reply = {for (final permission in requested) permission: 1};
+        statuses.addAll(reply);
+        return reply;
+      };
+      await provider.askForBluetoothPermissions();
+      expect(requestBatches, hasLength(1));
+      expect(provider.hasBluetoothPermission, isFalse);
+
+      await provider.askForBluetoothPermissions();
+      expect(requestBatches, hasLength(2));
+      expect(provider.hasBluetoothPermission, isTrue);
     });
   });
 

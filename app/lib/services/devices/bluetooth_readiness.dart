@@ -72,6 +72,22 @@ class BluetoothReadiness extends ChangeNotifier {
   BluetoothAdapterState get state => _state;
   BluetoothGuidance? get guidance => _guidance;
 
+  Future<({PermissionStatus scan, PermissionStatus connect})>? _nearbyPermissionsInFlight;
+
+  /// Android 12+ groups scan/connect in one dialog; share the in-flight round.
+  Future<({PermissionStatus scan, PermissionStatus connect})> requestNearbyDevicesPermissions() =>
+      _nearbyPermissionsInFlight ??= _requestNearbyDevicesPermissions().whenComplete(
+        () => _nearbyPermissionsInFlight = null,
+      );
+
+  Future<({PermissionStatus scan, PermissionStatus connect})> _requestNearbyDevicesPermissions() async {
+    final statuses = await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
+    return (
+      scan: statuses[Permission.bluetoothScan] ?? PermissionStatus.denied,
+      connect: statuses[Permission.bluetoothConnect] ?? PermissionStatus.denied,
+    );
+  }
+
   static BluetoothAdapterState parse(String value) => switch (value) {
         'on' => BluetoothAdapterState.on,
         'off' => BluetoothAdapterState.off,
