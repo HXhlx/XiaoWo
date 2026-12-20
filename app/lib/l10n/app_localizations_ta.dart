@@ -16503,10 +16503,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'தேவைக்கேற்ப மாதிரிகளைப் பதிவிறக்கவும் அல்லது உங்கள் கிளவுட் சேவைக்கான விசையைச் சேர்க்கவும்.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'மேம்பட்ட சேவைகள்';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16519,10 +16519,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'சத்தமாக வாசி';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'கேள்வி பதில் மற்றும் சுருக்கங்கள்';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16573,7 +16573,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get providerKwsToggle => 'வேக் வார்ட் கண்டறிதல்';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'பிறகு அமைத்து பதிவு செய்யத் தொடங்கு';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16688,7 +16688,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'ஸ்மார்ட் தேடல்';
 
   @override
   String get consentDataMessageLocal =>
@@ -16816,10 +16816,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get useHeadsetMicRecording => 'புளூடூத் ஹெட்செட் மூலம் பதிவு செய்';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16928,4 +16924,73 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'நீங்கள் சமீபத்திய பதிப்பைப் பயன்படுத்துகிறீர்கள்';
+
+  @override
+  String get providerGuideTitle => 'கேள்வி பதில் மற்றும் சுருக்கங்களை இயக்கவா?';
+
+  @override
+  String get providerGuideIntro =>
+      'பேச்சை உரையாக மாற்றுவதைத் தனியாக அமைக்கலாம். சிஸ்டத்தின் பேச்சு அறிதல் இணையத்தைப் பயன்படுத்தலாம்.';
+
+  @override
+  String get providerGuideLocal => 'இந்த மொபைலைப் பயன்படுத்து';
+
+  @override
+  String get providerGuideLocalHint => 'இந்த சாதனத்திலேயே முக்கிய குறிப்புகள், பணிகள் மற்றும் முடிவுகளை உருவாக்கு.';
+
+  @override
+  String get providerGuideCloud => 'எனது கிளவுட் சேவையைப் பயன்படுத்து';
+
+  @override
+  String get providerGuideCloudHint =>
+      'உங்கள் சொந்த API விசையைக் கொண்டு வாருங்கள். தொடர்புடைய உரை நீங்கள் தேர்ந்தெடுக்கும் வழங்குநருக்குச் செல்லும்.';
+
+  @override
+  String get providerGuideExample => 'கூட்டத்திற்குப் பிறகு 小蜗-ஐக் கேளுங்கள் “நாம் என்ன முடிவெடுத்தோம்?”';
+
+  @override
+  String get providerGuideChange => 'மாற்று';
+
+  @override
+  String get providerGuideDownload => 'பதிவிறக்கி இயக்கு';
+
+  @override
+  String get providerGuideCloudSetup => 'கிளவுட் சேவையை அமை';
+
+  @override
+  String get providerModelLight => 'லைட்';
+
+  @override
+  String get providerModelStandard => 'ஸ்டாண்டர்ட்';
+
+  @override
+  String get providerModelMoreMemory => 'அதிக நினைவகம் தேவை';
+
+  @override
+  String get providerModelEngine => 'இன்ஃபரன்ஸ் இன்ஜின்';
+
+  @override
+  String get providerModelUseDefault => 'இயல்புநிலை மாதிரியைப் பயன்படுத்து';
+
+  @override
+  String get providerNotEnabled => 'இயக்காமல் விடு';
+
+  @override
+  String get providerUseLocal => 'சாதனத்தில் கேள்வி பதில் மற்றும் சுருக்கங்களை இயக்கு';
+
+  @override
+  String get providerOptionalDownloads => 'விருப்பப் பதிவிறக்கங்கள்';
+
+  @override
+  String get providerGuideReady => 'கேள்வி பதில் மற்றும் சுருக்கங்கள் இயக்கப்பட்டுள்ளன';
+
+  @override
+  String get providerSetupHint => 'மாதிரி இல்லாமல், தினசரி சுருக்கங்கள் பதிவுகளின் தலைப்புகளை மட்டுமே காட்டும்.';
+
+  @override
+  String get providerSearchModelHint =>
+      'பொருள் அடிப்படையில் தேட பதிவிறக்கவும். இல்லையெனில் தேடல் முக்கியச்சொற்களைப் பயன்படுத்தும்.';
+
+  @override
+  String get providerSpeechModelHint => 'பதிவுகளை உரையாக மாற்ற பேச்சு அறிதல் மாதிரியைப் பதிவிறக்கவும்.';
 }

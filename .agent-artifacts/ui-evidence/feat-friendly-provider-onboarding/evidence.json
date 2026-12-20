@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-android-setup.png",
+      "platform": "mobile-android",
+      "description": "First-run Q&A setup with a 533 MB local option and a skip action",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "002-mobile-android-model-picker.png",
+      "platform": "mobile-android",
+      "description": "Light and standard models with the advanced engine choices expanded",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "003-mobile-android-cloud-setup.png",
+      "platform": "mobile-android",
+      "description": "Cloud provider selection with a blank API key field and text-sharing notice",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "004-mobile-android-download.png",
+      "platform": "mobile-android",
+      "description": "A simulated local download at 42 percent with a cancel action",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "005-mobile-android-local-models.png",
+      "platform": "mobile-android",
+      "description": "One local Q&A model selector in Settings and separate downloads for other services",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    },
+    {
+      "file": "006-mobile-android-search.png",
+      "platform": "mobile-android",
+      "description": "Keyword results stay available before downloading the optional semantic search model",
+      "captured_by": "agent",
+      "source": "visual-audit"
+    }
+  ]
+}

@@ -16438,10 +16438,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Töltsön le modelleket szükség szerint, vagy adjon hozzá kulcsot a felhőszolgáltatásához.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Speciális szolgáltatások';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16454,10 +16454,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Felolvasás';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Kérdések és válaszok és összefoglalók';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16508,7 +16508,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get providerKwsToggle => 'Ébresztőszó felismerése';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Beállítás később, majd felvétel indítása';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16623,7 +16623,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Intelligens keresés';
 
   @override
   String get consentDataMessageLocal =>
@@ -16751,10 +16751,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get useHeadsetMicRecording => 'Felvétel Bluetooth-fejhallgatóval';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16863,4 +16859,73 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'A legfrissebb verziót használja';
+
+  @override
+  String get providerGuideTitle => 'Be legyenek kapcsolva a kérdések és válaszok, valamint az összefoglalók?';
+
+  @override
+  String get providerGuideIntro =>
+      'Az átírás külön is beállítható. A rendszer beszédfelismerése internetet használhat.';
+
+  @override
+  String get providerGuideLocal => 'A telefon használata';
+
+  @override
+  String get providerGuideLocalHint => 'Fő pontok, feladatok és döntések létrehozása ezen az eszközön.';
+
+  @override
+  String get providerGuideCloud => 'Saját felhőszolgáltatás használata';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Hozza saját API-kulcsát. A kapcsolódó szöveg az Ön által választott szolgáltatóhoz kerül.';
+
+  @override
+  String get providerGuideExample => 'Egy értekezlet után kérdezze meg a 小蜗 alkalmazást: „Mit döntöttünk?”';
+
+  @override
+  String get providerGuideChange => 'Módosítás';
+
+  @override
+  String get providerGuideDownload => 'Letöltés és engedélyezés';
+
+  @override
+  String get providerGuideCloudSetup => 'Felhőszolgáltatás beállítása';
+
+  @override
+  String get providerModelLight => 'Könnyű';
+
+  @override
+  String get providerModelStandard => 'Standard';
+
+  @override
+  String get providerModelMoreMemory => 'Több memóriát használ';
+
+  @override
+  String get providerModelEngine => 'Következtetési motor';
+
+  @override
+  String get providerModelUseDefault => 'Alapértelmezett modell használata';
+
+  @override
+  String get providerNotEnabled => 'Kikapcsolva hagyás';
+
+  @override
+  String get providerUseLocal => 'Kérdések és válaszok, valamint összefoglalók engedélyezése az eszközön';
+
+  @override
+  String get providerOptionalDownloads => 'Opcionális letöltések';
+
+  @override
+  String get providerGuideReady => 'A kérdések és válaszok, valamint az összefoglalók be vannak kapcsolva';
+
+  @override
+  String get providerSetupHint => 'Modell nélkül a napi összefoglalók csak a felvételek címeit mutatják.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Töltse le a jelentés szerinti kereséshez. Egyébként a keresés kulcsszavakat használ.';
+
+  @override
+  String get providerSpeechModelHint => 'A felvételek szöveggé alakításához töltsön le egy beszédfelismerő modellt.';
 }

@@ -16247,11 +16247,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'הורידו מודלים לפי הצורך או הוסיפו מפתח לשירות הענן שלכם.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'שירותים מתקדמים';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16264,10 +16263,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'הקראה בקול';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'שאלות ותשובות וסיכומים';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16318,7 +16317,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get providerKwsToggle => 'זיהוי מילת ההשקה';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'להגדיר מאוחר יותר ולהתחיל בהקלטה';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16433,7 +16432,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'חיפוש חכם';
 
   @override
   String get consentDataMessageLocal =>
@@ -16560,10 +16559,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get useHeadsetMicRecording => 'הקלטה באמצעות אוזניות בלוטות\'';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16672,4 +16667,70 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'יש לך את הגרסה האחרונה';
+
+  @override
+  String get providerGuideTitle => 'להפעיל שאלות ותשובות וסיכומים?';
+
+  @override
+  String get providerGuideIntro => 'אפשר להגדיר תמלול בנפרד. זיהוי הדיבור של המערכת עשוי להשתמש באינטרנט.';
+
+  @override
+  String get providerGuideLocal => 'להשתמש בטלפון הזה';
+
+  @override
+  String get providerGuideLocalHint => 'ליצור נקודות עיקריות, משימות והחלטות במכשיר הזה.';
+
+  @override
+  String get providerGuideCloud => 'להשתמש בשירות הענן שלי';
+
+  @override
+  String get providerGuideCloudHint => 'הביאו מפתח API משלכם. הטקסט הרלוונטי נשלח לספק שתבחרו.';
+
+  @override
+  String get providerGuideExample => 'אחרי פגישה, שאלו את 小蜗 «מה החלטנו?»';
+
+  @override
+  String get providerGuideChange => 'שינוי';
+
+  @override
+  String get providerGuideDownload => 'הורדה והפעלה';
+
+  @override
+  String get providerGuideCloudSetup => 'הגדרת שירות ענן';
+
+  @override
+  String get providerModelLight => 'קל';
+
+  @override
+  String get providerModelStandard => 'סטנדרטי';
+
+  @override
+  String get providerModelMoreMemory => 'צורך יותר זיכרון';
+
+  @override
+  String get providerModelEngine => 'מנוע הסקה';
+
+  @override
+  String get providerModelUseDefault => 'שימוש במודל ברירת המחדל';
+
+  @override
+  String get providerNotEnabled => 'להשאיר כבוי';
+
+  @override
+  String get providerUseLocal => 'הפעלת שאלות ותשובות וסיכומים במכשיר';
+
+  @override
+  String get providerOptionalDownloads => 'הורדות אופציונליות';
+
+  @override
+  String get providerGuideReady => 'שאלות ותשובות וסיכומים מופעלים';
+
+  @override
+  String get providerSetupHint => 'בלי מודל, הסיכומים היומיים מציגים רק את שמות ההקלטות.';
+
+  @override
+  String get providerSearchModelHint => 'הורידו כדי לחפש לפי משמעות. אחרת החיפוש משתמש במילות מפתח.';
+
+  @override
+  String get providerSpeechModelHint => 'כדי להמיר הקלטות לטקסט, הורידו מודל זיהוי דיבור.';
 }

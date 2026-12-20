@@ -16390,11 +16390,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'ضرورت کے مطابق ماڈلز ڈاؤن لوڈ کریں یا اپنی کلاؤڈ سروس کے لیے کلید شامل کریں۔';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'ایڈوانسڈ خدمات';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16407,10 +16406,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'بلند آواز میں پڑھیں';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'سوال و جواب اور خلاصے';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16461,7 +16460,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get providerKwsToggle => 'ویک لفظ کی نشاندہی';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'بعد میں سیٹ اپ کریں اور ریکارڈنگ شروع کریں';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16576,7 +16575,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'اسمارٹ تلاش';
 
   @override
   String get consentDataMessageLocal =>
@@ -16704,10 +16703,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get useHeadsetMicRecording => 'بلوٹوتھ ہیڈسیٹ سے ریکارڈ کریں';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16816,4 +16811,72 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'آپ تازہ ترین ورژن استعمال کر رہے ہیں';
+
+  @override
+  String get providerGuideTitle => 'سوال و جواب اور خلاصے آن کریں؟';
+
+  @override
+  String get providerGuideIntro =>
+      'تقریر کو متن میں بدلنے کی ترتیب الگ سے دی جا سکتی ہے۔ سسٹم کی تقریر کی شناخت انٹرنیٹ استعمال کر سکتی ہے۔';
+
+  @override
+  String get providerGuideLocal => 'یہ فون استعمال کریں';
+
+  @override
+  String get providerGuideLocalHint => 'اسی ڈیوائس پر اہم نکات، کام اور فیصلے بنائیں۔';
+
+  @override
+  String get providerGuideCloud => 'میری کلاؤڈ سروس استعمال کریں';
+
+  @override
+  String get providerGuideCloudHint => 'اپنی API کلید لائیں۔ متعلقہ متن آپ کے منتخب کردہ فراہم کنندہ کو جاتا ہے۔';
+
+  @override
+  String get providerGuideExample => 'میٹنگ کے بعد 小蜗 سے پوچھیں “ہم نے کیا طے کیا؟”';
+
+  @override
+  String get providerGuideChange => 'تبدیل کریں';
+
+  @override
+  String get providerGuideDownload => 'ڈاؤن لوڈ کریں اور فعال کریں';
+
+  @override
+  String get providerGuideCloudSetup => 'کلاؤڈ سروس سیٹ اپ کریں';
+
+  @override
+  String get providerModelLight => 'ہلکا';
+
+  @override
+  String get providerModelStandard => 'معیاری';
+
+  @override
+  String get providerModelMoreMemory => 'زیادہ میموری استعمال کرتا ہے';
+
+  @override
+  String get providerModelEngine => 'انفرنس انجن';
+
+  @override
+  String get providerModelUseDefault => 'ڈیفالٹ ماڈل استعمال کریں';
+
+  @override
+  String get providerNotEnabled => 'بند رہنے دیں';
+
+  @override
+  String get providerUseLocal => 'ڈیوائس پر سوال و جواب اور خلاصے فعال کریں';
+
+  @override
+  String get providerOptionalDownloads => 'اختیاری ڈاؤن لوڈز';
+
+  @override
+  String get providerGuideReady => 'سوال و جواب اور خلاصے فعال ہیں';
+
+  @override
+  String get providerSetupHint => 'ماڈل کے بغیر روزانہ خلاصے صرف ریکارڈنگ کے عنوانات دکھاتے ہیں۔';
+
+  @override
+  String get providerSearchModelHint =>
+      'معنی کے مطابق تلاش کے لیے ڈاؤن لوڈ کریں۔ ورنہ تلاش کلیدی الفاظ استعمال کرتی ہے۔';
+
+  @override
+  String get providerSpeechModelHint => 'ریکارڈنگز کو متن میں بدلنے کے لیے تقریر کی شناخت کا ماڈل ڈاؤن لوڈ کریں۔';
 }

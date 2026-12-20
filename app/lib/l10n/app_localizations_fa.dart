@@ -16371,11 +16371,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'مدل‌ها را در صورت نیاز دانلود کنید یا کلیدی برای سرویس ابری خود اضافه کنید.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'سرویس‌های پیشرفته';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16388,10 +16387,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'بلندخوانی';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'پرسش و پاسخ و خلاصه‌ها';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16442,7 +16441,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get providerKwsToggle => 'تشخیص کلمه بیدارباش';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'بعداً راه‌اندازی کن و ضبط را شروع کن';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16557,7 +16556,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'جست‌وجوی هوشمند';
 
   @override
   String get consentDataMessageLocal =>
@@ -16684,10 +16683,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get useHeadsetMicRecording => 'ضبط با هدست بلوتوث';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16796,4 +16791,73 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'شما آخرین نسخه را دارید';
+
+  @override
+  String get providerGuideTitle => 'پرسش و پاسخ و خلاصه‌ها فعال شود؟';
+
+  @override
+  String get providerGuideIntro =>
+      'تبدیل گفتار به متن را می‌توان جداگانه تنظیم کرد. تشخیص گفتار سیستم ممکن است از اینترنت استفاده کند.';
+
+  @override
+  String get providerGuideLocal => 'استفاده از این تلفن';
+
+  @override
+  String get providerGuideLocalHint => 'تولید نکات کلیدی، کارها و تصمیم‌ها در همین دستگاه.';
+
+  @override
+  String get providerGuideCloud => 'استفاده از سرویس ابری من';
+
+  @override
+  String get providerGuideCloudHint =>
+      'کلید API خودتان را بیاورید. متن مرتبط به ارائه‌دهنده‌ای که انتخاب می‌کنید ارسال می‌شود.';
+
+  @override
+  String get providerGuideExample => 'بعد از جلسه از 小蜗 بپرسید «چه چیزهایی را تصمیم گرفتیم؟»';
+
+  @override
+  String get providerGuideChange => 'تغییر';
+
+  @override
+  String get providerGuideDownload => 'دانلود و فعال‌سازی';
+
+  @override
+  String get providerGuideCloudSetup => 'راه‌اندازی سرویس ابری';
+
+  @override
+  String get providerModelLight => 'سبک';
+
+  @override
+  String get providerModelStandard => 'استاندارد';
+
+  @override
+  String get providerModelMoreMemory => 'حافظه بیشتری می‌گیرد';
+
+  @override
+  String get providerModelEngine => 'موتور استنتاج';
+
+  @override
+  String get providerModelUseDefault => 'استفاده از مدل پیش‌فرض';
+
+  @override
+  String get providerNotEnabled => 'غیرفعال بماند';
+
+  @override
+  String get providerUseLocal => 'فعال‌سازی پرسش و پاسخ و خلاصه‌ها روی دستگاه';
+
+  @override
+  String get providerOptionalDownloads => 'دانلودهای اختیاری';
+
+  @override
+  String get providerGuideReady => 'پرسش و پاسخ و خلاصه‌ها فعال است';
+
+  @override
+  String get providerSetupHint => 'بدون مدل، خلاصه‌های روزانه فقط عنوان ضبط‌ها را نشان می‌دهند.';
+
+  @override
+  String get providerSearchModelHint =>
+      'برای جست‌وجو براساس معنا دانلود کنید. در غیر این صورت جست‌وجو از کلیدواژه‌ها استفاده می‌کند.';
+
+  @override
+  String get providerSpeechModelHint => 'برای تبدیل ضبط‌ها به متن، یک مدل تشخیص گفتار دانلود کنید.';
 }

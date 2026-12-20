@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_edge_ai/flutter_edge_ai.dart' show CancelToken;
 
 import 'package:omi/backend/http/api/provider_settings.dart' as api;
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/local_backend/embedded_backend.dart' show kEmbeddedLocalBackend;
 import 'package:omi/local_backend/local_llm_models.dart' as llm;
 import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/owner_voiceprint.dart';
@@ -11,6 +13,9 @@ import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/local_backend/sherpa_kws_surface.dart';
 import 'package:omi/local_backend/wake_kws_listener.dart';
 import 'package:omi/pages/settings/owner_voiceprint_page.dart';
+import 'package:omi/pages/settings/provider_guide.dart';
+import 'package:omi/pages/settings/provider_guide_actions.dart';
+import 'package:omi/pages/settings/provider_llm_picker.dart';
 import 'package:omi/pages/settings/transcription/transcription_fields.dart';
 import 'package:omi/pages/settings/wake_word_editor.dart';
 import 'package:omi/ui/ui.dart';
@@ -34,6 +39,7 @@ class ProviderCardsView extends StatefulWidget {
     this.apiClient,
     this.embedded = false,
     this.autoDownloadModels = true,
+    this.bootstrap,
     this.onContinue,
     this.onSkip,
   });
@@ -47,6 +53,9 @@ class ProviderCardsView extends StatefulWidget {
   /// Settings saves queue the selected models; tests disable the network queue.
   final bool autoDownloadModels;
 
+  /// Test seam for the on-device model queue.
+  final ModelBootstrap? bootstrap;
+
   /// Onboarding: continue after saving and queueing the models.
   final VoidCallback? onContinue;
 
@@ -58,11 +67,12 @@ class ProviderCardsView extends StatefulWidget {
 }
 
 class ProviderCardsPage extends StatelessWidget {
-  const ProviderCardsPage({super.key, this.apiClient, this.autoDownloadModels = true});
+  const ProviderCardsPage({super.key, this.apiClient, this.autoDownloadModels = true, this.bootstrap});
 
   /// Test seam.
   final api.ProviderApi? apiClient;
   final bool autoDownloadModels;
+  final ModelBootstrap? bootstrap;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +82,11 @@ class ProviderCardsPage extends StatelessWidget {
         leading: const OmiBackButton(),
         title: Text(context.l10n.providerCards),
       ),
-      body: ProviderCardsView(apiClient: apiClient, autoDownloadModels: autoDownloadModels),
+      body: ProviderCardsView(
+        apiClient: apiClient,
+        autoDownloadModels: autoDownloadModels,
+        bootstrap: bootstrap,
+      ),
     );
   }
 }
@@ -88,14 +102,16 @@ const List<String> _routedCapabilities = ['asr', 'tts', 'llm', 'realtime'];
 /// Expansion key of the single local card (not a channel id).
 const String _localCardKey = '__local__';
 
-/// Local service rows inside the combined card, in display order.
-const List<String> _localCardCapabilities = ['asr', 'tts', 'llm', 'embed'];
+/// Local service rows inside the combined card, in display order. `llm` is
+/// the dedicated question-answering row, not another engine dropdown.
+const List<String> _localCardCapabilities = ['asr', 'tts', 'embed'];
 
 /// On-device downloads that serve no routable service.
 const List<String> _localUtilityIds = ['local-diar', 'local-denoise', 'local-kws', 'local-punct'];
 
 class _ProviderCardsViewState extends State<ProviderCardsView> {
   late final api.ProviderApi _api = widget.apiClient ?? const api.ProviderApi();
+  late final ModelBootstrap _bootstrap = widget.bootstrap ?? ModelBootstrap.instance;
 
   bool _loading = true;
   String? _error;
@@ -104,6 +120,31 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
 
   /// Draft settings being edited. Saved on demand.
   api.ProviderSettings? _draft;
+
+  /// Invalidates late async completions once the guide is left.
+  int _epoch = 0;
+  bool _enableBusy = false;
+
+  /// The one cancellable local-download round in the guide. Cleared as soon as
+  /// the write starts or that round ends, so an old job's cleanup never frees
+  /// a newer round.
+  CancelToken? _guideCancelToken;
+  bool _guideCancelable = false;
+
+  /// Local LLM download state in Settings.
+  bool _enablingLocal = false;
+  double? _localProgress;
+
+  /// One on-device model downloading from its own Settings row.
+  String? _downloadingChannel;
+  double? _downloadProgress;
+
+  /// Fences switch replies so a slow reply cannot undo a newer tap.
+  int _flagEpoch = 0;
+
+  /// Increments on every reader edit of the settings draft, so an enable or
+  /// download started from an older draft cannot commit over a newer choice.
+  int _draftRevision = 0;
 
   /// Per-card key input controllers, created lazily.
   final Map<String, TextEditingController> _keyControllers = {};
@@ -133,11 +174,20 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   @override
   void initState() {
     super.initState();
-    _load();
+    if (widget.embedded) {
+      _loadGuide();
+    } else {
+      _load();
+    }
   }
 
   @override
   void dispose() {
+    // Any enable still running is stale: it must not write the route or move on.
+    _epoch++;
+    _guideCancelable = false;
+    _guideCancelToken?.cancel('provider guide left');
+    _guideCancelToken = null;
     for (final c in _keyControllers.values) {
       c.dispose();
     }
@@ -164,11 +214,137 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     }
   }
 
+  /// The first-run guide only needs the catalog, settings and activation:
+  /// it must not clean up other models, probe them, read the voiceprint or
+  /// write activation rows before the reader confirms anything.
+  Future<void> _loadGuide() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final catalog = await _api.getCatalog();
+      final settings = await _api.getSettings();
+      final active = await _api.getActive();
+      if (!mounted) return;
+      setState(() {
+        _catalog = catalog;
+        _draft = settings;
+        _active = active;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = context.l10n.couldNotLoadNotificationSettings;
+        _loading = false;
+      });
+    }
+  }
+
+  /// Leaves the guide step (skip or continue) and fences late completions.
+  void _leaveGuide(VoidCallback? callback) {
+    _epoch++;
+    _guideCancelable = false;
+    _guideCancelToken?.cancel('provider guide left');
+    _guideCancelToken = null;
+    callback?.call();
+  }
+
+  /// Only the current local download round, before its settings write starts,
+  /// can be cancelled. Saving and the enabled state are not cancellable.
+  bool _guideCancelDownload() {
+    final token = _guideCancelToken;
+    if (token == null || !_guideCancelable) return false;
+    _guideCancelable = false;
+    _guideCancelToken = null;
+    // Let a retry start immediately; the cancelled job's cleanup checks the
+    // token identity so it cannot free the next round.
+    _enableBusy = false;
+    token.cancel('cancelled from the setup guide');
+    return true;
+  }
+
+  Future<void> _guideEnableLocal(String modelId, ValueChanged<double> onProgress) async {
+    final draft = _draft;
+    if (draft == null) throw StateError('provider settings are not loaded');
+    if (_enableBusy) throw StateError('provider setup is already in progress');
+    final epoch = _epoch;
+    final token = CancelToken();
+    _enableBusy = true;
+    _guideCancelToken = token;
+    _guideCancelable = true;
+    try {
+      final saved = await enableLocalLlm(
+        client: _api,
+        settings: draft,
+        catalog: _catalog,
+        modelId: modelId,
+        bootstrap: _bootstrap,
+        allowDownloads: widget.autoDownloadModels,
+        onProgress: (p) {
+          if (p >= 1 && mounted && epoch == _epoch && identical(_guideCancelToken, token)) {
+            // Download + registration are starting: the write must not be
+            // cancelled any more.
+            _guideCancelable = false;
+          }
+          onProgress(p);
+        },
+        isActive: () => mounted && epoch == _epoch,
+        cancelToken: token,
+      );
+      if (!mounted || epoch != _epoch) return;
+      setState(() => _draft = saved);
+    } finally {
+      if (identical(_guideCancelToken, token)) {
+        _guideCancelToken = null;
+        _guideCancelable = false;
+        _enableBusy = false;
+      }
+    }
+  }
+
+  Future<void> _guideEnableCloud(String providerId, String key, String modelId) async {
+    final draft = _draft;
+    if (draft == null) throw StateError('provider settings are not loaded');
+    if (_enableBusy) throw StateError('provider setup is already in progress');
+    final epoch = _epoch;
+    _enableBusy = true;
+    try {
+      final saved = await enableCloudLlm(
+        client: _api,
+        settings: draft,
+        catalog: _catalog,
+        activeLlmIds: _active['llm'] ?? const <String>[],
+        providerId: providerId,
+        key: key,
+        modelId: modelId,
+        isActive: () => mounted && epoch == _epoch,
+      );
+      if (!mounted || epoch != _epoch) return;
+      setState(() {
+        _draft = saved;
+        // The key is stored: mark this provider active locally so a second
+        // edit reuses the saved credential, without another round trip.
+        final next = Map<String, List<String>>.of(_active);
+        final ids = List<String>.of(next['llm'] ?? const <String>[]);
+        if (!ids.contains(providerId)) ids.add(providerId);
+        next['llm'] = ids;
+        _active = next;
+      });
+    } on ProviderEnableCancelled {
+      return;
+    } finally {
+      _enableBusy = false;
+    }
+  }
+
   /// Reloads catalog, settings and activation. [keepDraft] leaves the
   /// on-screen selections alone: a refresh after a model download must not
   /// discard dropdown choices the user has not saved yet — only the
   /// downloaded-state and activation lists are worth refreshing then.
   Future<void> _load({bool keepDraft = false}) async {
+    _draftRevision++;
     setState(() {
       _loading = true;
       _error = null;
@@ -203,11 +379,12 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       // disk), so the page reflects reality even before the backend row.
       // The local LLM card follows the model the user picked: the old
       // model's download must not make the new one look ready.
-      final selectedLlm = _localLlmModelId(keepDraft ? (_draft ?? settings) : settings);
+      final loadedDraft = keepDraft ? (_draft ?? settings) : settings;
+      final selectedLlm = _localLlmModelId(loadedDraft);
       final ready = <String>{};
       for (final c in catalog.where((c) => c.requiresModel)) {
         if (c.id == 'local-llm') {
-          if (await llm.isLocalLlmModelDownloaded(selectedLlm)) ready.add(c.id);
+          if (await _bootstrap.isReady('local-llm', model: selectedLlm)) ready.add(c.id);
         } else if (await models.isOnDeviceModelDownloaded(c.id)) {
           ready.add(c.id);
         }
@@ -215,7 +392,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       if (!mounted) return;
       setState(() {
         _catalog = catalog;
-        _draft = keepDraft ? (_draft ?? settings) : settings;
+        _draft = loadedDraft;
         _active = active;
         _flags = flags;
         _kwsEnabled = kwsEnabled;
@@ -227,18 +404,33 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
         _loading = false;
       });
       // Files already on disk mean the local card is downloaded even if the
-      // backend row was lost; report it once so routing sees it as activated.
+      // backend row was lost; report the exact selected model once so routing
+      // sees it as activated. A newer model pick or save invalidates it.
       for (final id in ready) {
         if (!active.values.any((ids) => ids.contains(id))) {
-          unawaited(
-            _api.reportModelDownloaded(id, _modelSizeBytes(id)).then((_) => _refreshActive()).catchError((_) {}),
-          );
+          final model = id == 'local-llm' ? selectedLlm : null;
+          final size = id == 'local-llm' ? llm.localLlmModelOrFallback(selectedLlm).sizeBytes : _modelSizeBytes(id);
+          unawaited(() async {
+            if (!mounted || !identical(_draft, loadedDraft)) return;
+            try {
+              await _api.reportModelDownloaded(id, size, model: model);
+              if (mounted && identical(_draft, loadedDraft)) await _refreshActive();
+            } catch (_) {
+              if (!mounted || !identical(_draft, loadedDraft)) return;
+              OmiFeedback.error(
+                context,
+                context.l10n.providerSaveFailed,
+                actionLabel: context.l10n.tryAgain,
+                onAction: () => _load(keepDraft: true),
+              );
+            }
+          }());
         }
       }
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = context.l10n.couldNotLoadNotificationSettings;
         _loading = false;
       });
     }
@@ -306,6 +498,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     final next = account.copyWith(selectedModels: models);
     final previous = draft;
     setState(() {
+      _draftRevision++;
       // A different model means a different download: the card's ready
       // state belongs to the old file until the new one is checked.
       if (channelId == 'local-llm' && cap == 'llm') {
@@ -338,7 +531,9 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       if (!mounted) return;
       if (identical(_draft, attempted)) {
         setState(() => _draft = previous);
+        await _refreshLocalLlmReady();
       }
+      if (!mounted) return;
       OmiFeedback.error(context, context.l10n.providerSaveFailed);
     }
   }
@@ -362,13 +557,24 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     return models.kOnDeviceModelSizeBytes[channelId] ?? 0;
   }
 
+  /// Direct download labels carry the known size so the reader sees what the
+  /// button fetches before tapping; size-less channels keep the plain label.
+  String _downloadLabel(String id) {
+    final bytes = _modelSizeBytes(id);
+    final label = context.l10n.providerModelDownload;
+    return bytes > 0 ? '$label · ${providerDownloadSize(bytes)}' : label;
+  }
+
   /// Re-checks the local LLM card's ready state after the user picked
   /// another model: the download of the old one says nothing about the new.
   Future<void> _refreshLocalLlmReady() async {
     final draft = _draft;
     if (draft == null) return;
-    final ready = await llm.isLocalLlmModelDownloaded(_localLlmModelId(draft));
+    final modelId = _localLlmModelId(draft);
+    final ready = await _bootstrap.isReady('local-llm', model: modelId);
     if (!mounted) return;
+    final current = _draft;
+    if (current == null || _localLlmModelId(current) != modelId) return;
     setState(() {
       if (ready) {
         _modelReady.add('local-llm');
@@ -378,32 +584,32 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     });
   }
 
+  /// Persists a route decision now (D-B6-7), so leaving the page or a system
+  /// back cannot silently discard it. A pick promotes [channelId] and keeps the
+  /// old primary and backups; an empty pick removes the whole chain. The saved
+  /// document is written back only while it is still the current draft, so a
+  /// newer edit is never overwritten.
   Future<void> _setRoute(String cap, String channelId) async {
     final draft = _draft;
     if (draft == null) return;
     final routes = Map<String, api.RouteChain>.of(draft.routing);
-    final existing = routes[cap] ?? const api.RouteChain();
-    // Picking a new primary must not drop the other steps of the chain
-    // (D-B3-5): keep the old primary, then the old fallbacks, minus the new one.
-    routes[cap] = api.RouteChain(
-      primary: channelId,
-      fallbacks: [
-        if (existing.primary.isNotEmpty && existing.primary != channelId) existing.primary,
-        ...existing.fallbacks,
-      ].where((f) => f != channelId).toList(),
+    if (channelId.isEmpty) {
+      routes.remove(cap);
+    } else {
+      routes[cap] = promoteRoute(draft.routing[cap], channelId);
+    }
+    final nextDraft = api.ProviderSettings(
+      version: draft.version,
+      accounts: draft.accounts,
+      routing: routes,
     );
-    setState(() => _draft = api.ProviderSettings(
-          version: draft.version,
-          accounts: draft.accounts,
-          routing: routes,
-        ));
-    // A route change is itself the user's decision: persist it now so leaving
-    // the page (or a system back) cannot silently discard it the way it did
-    // before the D-B6-7 fix. The saved document is written back so a rapid
-    // second pick starts from the persisted state.
+    setState(() {
+      _draftRevision++;
+      _draft = nextDraft;
+    });
     try {
-      final saved = await _api.saveSettings(_draft!);
-      if (!mounted) return;
+      final saved = await _api.saveSettings(nextDraft);
+      if (!mounted || !identical(_draft, nextDraft)) return;
       setState(() => _draft = saved);
     } catch (_) {
       // Keep the in-memory choice; the bottom Save button is still the
@@ -414,17 +620,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     }
   }
 
-  void _clearRoute(String cap) {
-    final draft = _draft;
-    if (draft == null) return;
-    final routes = Map<String, api.RouteChain>.of(draft.routing)..remove(cap);
-    setState(() => _draft = api.ProviderSettings(
-          version: draft.version,
-          accounts: draft.accounts,
-          routing: routes,
-        ));
-  }
-
   /// Picks a local engine for [cap] and makes it the primary route for that
   /// service, adding its card if this settings document lacks one.
   void _selectLocalEngine(String cap, String channelId) {
@@ -432,10 +627,13 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     if (draft == null) return;
     if (draft.account(channelId) == null) {
       final channel = _channelOf(channelId);
-      setState(() => _draft = _withAccount(
-            draft,
-            api.ProviderAccount(id: channelId, defaultVoice: channel?.defaultVoice ?? ''),
-          ));
+      setState(() {
+        _draftRevision++;
+        _draft = _withAccount(
+          draft,
+          api.ProviderAccount(id: channelId, defaultVoice: channel?.defaultVoice ?? ''),
+        );
+      });
     }
     unawaited(_setRoute(cap, channelId));
   }
@@ -494,70 +692,72 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     }
   }
 
-  Future<void> _save({bool downloadModels = true}) async {
+  Future<void> _save() async {
     final draft = _draft;
     if (draft == null) return;
+    final revision = _draftRevision;
     try {
       final saved = await _api.saveSettings(draft);
-      if (!mounted) return;
+      if (!mounted || revision != _draftRevision) return;
       setState(() => _draft = saved);
       await _refreshActive();
+      if (!mounted || revision != _draftRevision) return;
       await _refreshLocalLlmReady();
-      if (!mounted) return;
+      if (!mounted || revision != _draftRevision) return;
       OmiFeedback.confirm(context, context.l10n.providerSaved);
-      if (downloadModels && widget.autoDownloadModels) {
-        unawaited(_bootstrapModels(includeVoiceWake: false));
-      }
     } catch (_) {
       if (!mounted) return;
       OmiFeedback.error(context, context.l10n.providerSaveFailed);
     }
   }
 
-  /// The whole on-device queue: routed local engines (plus voiceprint/wake
-  /// models in onboarding) download once, in the background, instead of each
-  /// option carrying its own download button.
-  Set<String> _pendingModels({required bool includeVoiceWake}) {
-    final draft = _draft;
-    if (draft == null) return const {};
-    return requiredModelChannels(
-      settings: draft,
-      catalog: _catalog,
-      ready: _modelReady,
-      includeVoiceWake: includeVoiceWake,
-    );
-  }
-
-  /// The model each card downloads. Only the local LLM card has a
-  /// choice — the other cards' models are fixed by their catalog entry.
+  /// The model the local LLM card downloads. The other cards' models are
+  /// fixed by their catalog entry.
   Map<String, String> _modelByChannel() {
     final draft = _draft;
     if (draft == null) return const {};
     return {'local-llm': _localLlmModelId(draft)};
   }
 
-  Future<void> _bootstrapModels({required bool includeVoiceWake}) async {
-    final pending = _pendingModels(includeVoiceWake: includeVoiceWake);
-    if (pending.isEmpty) return;
-    try {
-      await ModelBootstrap.instance.ensure(pending, modelByChannel: _modelByChannel());
-      if (!mounted) return;
-      await _load(keepDraft: true);
-      if (mounted) OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
-    } catch (_) {
-      if (mounted) OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+  Widget _buildGuide(BuildContext context) {
+    final draft = _draft;
+    // A slow or hanging load still keeps "set up later" on screen.
+    if (_loading || _error != null || draft == null) {
+      return Column(
+        children: [
+          Expanded(
+            child: _loading
+                ? const OmiLoadingState()
+                : OmiErrorState(
+                    message: _error ?? context.l10n.couldNotLoadNotificationSettings,
+                    onRetry: _loadGuide,
+                  ),
+          ),
+          // Onboarding must stay skippable while the provider catalog loads or
+          // fails.
+          Padding(
+            padding: const EdgeInsets.all(OmiSpacing.lg),
+            child: OmiButton.tertiary(
+              key: const ValueKey('provider_cards_skip'),
+              label: context.l10n.localOnboardingProvidersSkip,
+              expand: true,
+              onPressed: () => _leaveGuide(widget.onSkip),
+            ),
+          ),
+        ],
+      );
     }
-  }
-
-  Future<void> _continueOnboarding() async {
-    await _save(downloadModels: false);
-    unawaited(_bootstrapModels(includeVoiceWake: true));
-    widget.onContinue?.call();
-  }
-
-  void _skipOnboarding() {
-    unawaited(_bootstrapModels(includeVoiceWake: true));
-    widget.onSkip?.call();
+    return ProviderGuide(
+      settings: draft,
+      catalog: _catalog,
+      activeLlmIds: _active['llm'] ?? const <String>[],
+      isReady: (modelId) => _bootstrap.isReady('local-llm', model: modelId),
+      onEnableLocal: _guideEnableLocal,
+      onEnableCloud: _guideEnableCloud,
+      onCancelDownload: _guideCancelDownload,
+      onContinue: () => _leaveGuide(widget.onContinue),
+      onSkip: () => _leaveGuide(widget.onSkip),
+    );
   }
 
   String _capabilityLabel(String cap) => switch (cap) {
@@ -573,58 +773,27 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.embedded) return _buildGuide(context);
     final draft = _draft;
     return _loading
         ? const OmiLoadingState()
         : _error != null
-            ? Column(
-                children: [
-                  Expanded(child: OmiErrorState(message: _error!, onRetry: _load)),
-                  // Onboarding must stay skippable when the provider catalog cannot load.
-                  if (widget.embedded && widget.onSkip != null)
-                    Padding(
-                      padding: const EdgeInsets.all(OmiSpacing.lg),
-                      child: OmiButton.tertiary(
-                        key: const ValueKey('provider_cards_skip'),
-                        label: context.l10n.localOnboardingProvidersSkip,
-                        expand: true,
-                        onPressed: _skipOnboarding,
-                      ),
-                    ),
-                ],
-              )
+            ? OmiErrorState(message: _error!, onRetry: _load)
             : ListView(
-                padding: widget.embedded
-                    ? const EdgeInsets.symmetric(horizontal: OmiSpacing.lg, vertical: OmiSpacing.md)
-                    : const EdgeInsets.fromLTRB(OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.xxl),
+                padding: const EdgeInsets.fromLTRB(OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.lg, OmiSpacing.xxl),
                 children: [
                   ..._cardSections(draft),
                   const SizedBox(height: OmiSpacing.xl),
                   _unifiedChannelSection(draft),
                   if (draft != null) ...[
                     const SizedBox(height: OmiSpacing.xl),
-                    _modelBootstrapSection(),
-                    const SizedBox(height: OmiSpacing.sm),
-                    if (widget.onContinue != null) ...[
-                      OmiButton(
-                        key: const ValueKey('provider_cards_continue'),
-                        label: context.l10n.continueButton,
-                        expand: true,
-                        onPressed: _continueOnboarding,
-                      ),
-                      OmiButton.tertiary(
-                        key: const ValueKey('provider_cards_skip'),
-                        label: context.l10n.localOnboardingProvidersSkip,
-                        expand: true,
-                        onPressed: _skipOnboarding,
-                      ),
-                    ] else
-                      OmiButton(
-                        key: const ValueKey('provider_cards_save'),
-                        label: context.l10n.save,
-                        expand: true,
-                        onPressed: _save,
-                      ),
+                    OmiButton(
+                      key: const ValueKey('provider_cards_save'),
+                      label: context.l10n.save,
+                      expand: true,
+                      maxLines: null,
+                      onPressed: _save,
+                    ),
                   ],
                 ],
               );
@@ -633,9 +802,14 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   List<Widget> _cardSections(api.ProviderSettings? draft) {
     if (draft == null) return const [];
     final widgets = <Widget>[
-      OmiSectionHeader(
-        context.l10n.providerCards,
-        subtitle: context.l10n.providerCardsSubtitle,
+      // The AppBar already carries the page title; keep only the subtitle so
+      // it is not repeated on narrow screens.
+      Padding(
+        padding: const EdgeInsets.fromLTRB(OmiSpacing.xs, OmiSpacing.xxs, OmiSpacing.xs, OmiSpacing.md),
+        child: Text(
+          context.l10n.providerCardsSubtitle,
+          style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+        ),
       ),
     ];
     if (_catalog.any((c) => _isLocal(c.id))) {
@@ -702,8 +876,10 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final cap in _localCardCapabilities) _localServiceRow(draft, cap),
-                  ..._localModelRows(draft),
+                  for (final cap in _localCardCapabilities) ...[
+                    if (cap == 'embed') _localLlmRow(draft),
+                    _localServiceRow(draft, cap),
+                  ],
                   ..._localUtilityRows(),
                 ],
               ),
@@ -715,12 +891,17 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   }
 
   /// One local service row: pick which local engine is the primary provider
-  /// for [cap], then download its model when it needs one.
+  /// for [cap], then download its model from this row when it is missing.
   Widget _localServiceRow(api.ProviderSettings draft, String cap) {
     final options = _catalog.where((c) => _isLocal(c.id) && c.capabilities.contains(cap)).toList();
     if (options.isEmpty) return const SizedBox.shrink();
     final primary = draft.routing[cap]?.primary ?? '';
-    final selected = options.any((c) => c.id == primary) ? primary : null;
+    final selectedId = options.any((c) => c.id == primary) ? primary : null;
+    final selectedChannel = selectedId == null ? null : _channelOf(selectedId);
+    final needsModel = selectedChannel != null && selectedChannel.requiresModel;
+    final ready = selectedId != null && _modelReady.contains(selectedId);
+    final downloading = selectedId != null && _downloadingChannel == selectedId;
+    final downloadId = selectedId;
     return Padding(
       padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
       child: Column(
@@ -730,107 +911,192 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           const SizedBox(height: OmiSpacing.xxs),
           TranscriptionDropdown<String>(
             key: ValueKey('provider_local_$cap'),
-            value: selected,
-            hint: '—',
+            value: selectedId ?? '',
+            hint: context.l10n.providerNotEnabled,
             items: [
               DropdownMenuItem(
                 value: '',
-                child: Text(context.l10n.clearSelection, overflow: TextOverflow.ellipsis),
+                child: Text(context.l10n.providerNotEnabled, overflow: TextOverflow.ellipsis),
               ),
               for (final channel in options)
                 DropdownMenuItem(
                   value: channel.id,
-                  child: Text(channel.label, overflow: TextOverflow.ellipsis),
+                  child: Text(_channelDisplayLabel(channel.id), overflow: TextOverflow.ellipsis),
                 ),
             ],
             onChanged: (v) {
               if (v == null) return;
               if (v.isEmpty) {
-                _clearRoute(cap);
+                unawaited(_setRoute(cap, ''));
               } else {
                 _selectLocalEngine(cap, v);
               }
             },
           ),
+          if (needsModel && !ready && downloadId != null) ...[
+            const SizedBox(height: OmiSpacing.xs),
+            if (downloading)
+              LinearProgressIndicator(
+                key: ValueKey('provider_model_download_progress_$downloadId'),
+                value: _downloadProgress,
+                minHeight: 4,
+              )
+            else
+              OmiButton(
+                key: ValueKey('provider_model_download_$downloadId'),
+                label: _downloadLabel(downloadId),
+                variant: OmiButtonVariant.secondary,
+                expand: true,
+                maxLines: null,
+                onPressed: _downloadingChannel == null && !_enablingLocal ? () => _downloadChannel(downloadId) : null,
+              ),
+          ],
         ],
       ),
     );
   }
 
-  /// The model dropdowns of the local cards.
-  ///
-  /// The local card picks the primary engine per service; the model behind
-  /// that engine is a second choice, and the card follows it: the ready
-  /// state, the download and the activation all read the picked model.
-  ///
-  /// Only models the app can actually fetch are offered. A catalog entry
-  /// without a downloader (whisper's 'base'/'small', the embedding
-  /// alternatives) must not appear as a choice — picking it would promise a
-  /// download that never arrives. So a row needs at least two downloadable
-  /// models.
-  ///
-  /// Unlike the supplier cards, these rows are shown before the model is
-  /// downloaded: picking the model is what the download is for.
-  List<Widget> _localModelRows(api.ProviderSettings draft) {
-    final widgets = <Widget>[];
-    for (final channel in _catalog.where((c) => _isLocal(c.id))) {
-      final account = draft.account(channel.id);
-      if (account == null) continue;
-      for (final cap in channel.capabilities) {
-        final candidates = _candidates(account, cap).where((m) => llm.localLlmModel(m) != null).toList();
-        if (candidates.length < 2) continue;
-        widgets.add(_localModelRow(channel, account, cap, candidates));
+  /// Single entry for on-device question answering and summaries: one model
+  /// choice (friendly name, never the raw id), its download state, and one
+  /// explicit action that downloads that exact model and switches the route.
+  Widget _localLlmRow(api.ProviderSettings draft) {
+    final channel = _channelOf('local-llm');
+    if (channel == null || !channel.capabilities.contains('llm')) return const SizedBox.shrink();
+    final selected = draft.account('local-llm')?.selectedModels['llm'] ?? '';
+    final ready = _modelReady.contains('local-llm');
+    final routeActive = draft.routing['llm']?.primary == 'local-llm';
+    final backendActive = (_active['llm'] ?? const <String>[]).contains('local-llm');
+    return LocalLlmSettingsRow(
+      selectedId: selected,
+      ready: ready,
+      active: ready && routeActive && backendActive,
+      busy: _enablingLocal,
+      progress: _localProgress,
+      onPick: _pickLocalLlmModel,
+      onEnable: _enableLocalLlm,
+    );
+  }
+
+  Future<void> _pickLocalLlmModel(String selected) async {
+    final picked = await showLocalLlmPicker(context, selectedId: selected, includeDefault: true);
+    if (!mounted || picked == null) return;
+    final current = _draft?.account('local-llm')?.selectedModels['llm'] ?? '';
+    if (picked == current) return;
+    _setModel('local-llm', 'llm', picked);
+  }
+
+  Future<void> _enableLocalLlm(String modelId) async {
+    final draft = _draft;
+    if (draft == null || _enablingLocal || _downloadingChannel != null) return;
+    final epoch = _epoch;
+    final revision = _draftRevision;
+    var downloadFinished = false;
+    setState(() {
+      _enablingLocal = true;
+      _localProgress = 0;
+    });
+    try {
+      final saved = await enableLocalLlm(
+        client: _api,
+        settings: draft,
+        catalog: _catalog,
+        modelId: modelId,
+        bootstrap: _bootstrap,
+        allowDownloads: widget.autoDownloadModels,
+        onProgress: (p) {
+          if (p >= 1) downloadFinished = true;
+          if (mounted && epoch == _epoch && revision == _draftRevision) {
+            setState(() => _localProgress = p);
+          }
+        },
+        isActive: () => mounted && epoch == _epoch && revision == _draftRevision,
+        settingsProvider: () => _draft ?? draft,
+      );
+      if (!mounted || epoch != _epoch) return;
+      if (revision != _draftRevision) {
+        // A newer edit landed while the save was in flight: never overwrite it.
+        setState(() {
+          _enablingLocal = false;
+          _localProgress = null;
+        });
+        return;
+      }
+      setState(() {
+        _draft = saved;
+        _enablingLocal = false;
+        _localProgress = null;
+      });
+      await _refreshActive();
+      await _refreshLocalLlmReady();
+      if (mounted && epoch == _epoch) OmiFeedback.confirm(context, context.l10n.providerGuideReady);
+    } on ProviderEnableCancelled {
+      if (mounted && epoch == _epoch) {
+        setState(() {
+          _enablingLocal = false;
+          _localProgress = null;
+        });
+      }
+    } catch (_) {
+      if (mounted && epoch == _epoch) {
+        setState(() {
+          _enablingLocal = false;
+          _localProgress = null;
+        });
+        OmiFeedback.error(
+          context,
+          downloadFinished ? context.l10n.providerSaveFailed : context.l10n.providerModelDownloadFailed,
+        );
       }
     }
-    return widgets;
   }
 
-  Widget _localModelRow(
-    api.ProviderChannel channel,
-    api.ProviderAccount account,
-    String cap,
-    List<String> candidates,
-  ) {
-    // An empty selection means "the card's default" (the first entry of the
-    // list), the same rule the backend and the routing use.
-    final selected = account.selectedModels[cap] ?? '';
-    final value = selected.isNotEmpty && candidates.contains(selected) ? selected : '';
-    return Padding(
-      padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            channel.label,
-            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
-          ),
-          const SizedBox(height: OmiSpacing.xxs),
-          TranscriptionDropdown<String>(
-            key: ValueKey('provider_local_model_${channel.id}_$cap'),
-            value: value,
-            hint: '—',
-            items: [
-              DropdownMenuItem(
-                value: '',
-                child: Text(
-                  context.l10n.clearSelection,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              for (final m in candidates)
-                DropdownMenuItem(
-                  value: m,
-                  child: Text(m, overflow: TextOverflow.ellipsis),
-                ),
-            ],
-            onChanged: (v) {
-              if (v == null) return;
-              _setModel(channel.id, cap, v);
-            },
-          ),
-        ],
-      ),
-    );
+  Future<void> _downloadChannel(String id) async {
+    if (_downloadingChannel != null || _enablingLocal) return;
+    final draft = _draft;
+    if (draft == null) return;
+    if (!widget.autoDownloadModels) {
+      OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+      return;
+    }
+    final epoch = _epoch;
+    final revision = _draftRevision;
+    setState(() {
+      _downloadingChannel = id;
+      _downloadProgress = 0;
+    });
+    try {
+      await _bootstrap.ensure(
+        [id],
+        modelByChannel: _modelByChannel(),
+        apiClient: _api,
+        onProgress: (p) {
+          if (mounted && epoch == _epoch && revision == _draftRevision && _downloadingChannel == id) {
+            setState(() => _downloadProgress = p);
+          }
+        },
+      );
+      if (!mounted || epoch != _epoch) return;
+      if (revision != _draftRevision) {
+        setState(() {
+          _downloadingChannel = null;
+          _downloadProgress = null;
+        });
+        return;
+      }
+      setState(() {
+        _downloadingChannel = null;
+        _downloadProgress = null;
+      });
+      await _load(keepDraft: true);
+      if (mounted && epoch == _epoch) OmiFeedback.confirm(context, context.l10n.providerModelDownloaded);
+    } catch (_) {
+      if (!mounted || epoch != _epoch) return;
+      setState(() {
+        _downloadingChannel = null;
+        _downloadProgress = null;
+      });
+      OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+    }
   }
 
   List<Widget> _localUtilityRows() {
@@ -843,7 +1109,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           padding: const EdgeInsets.only(top: OmiSpacing.sm, bottom: OmiSpacing.xxs),
           child: Row(
             children: [
-              Expanded(child: Text(channel.label, style: OmiType.subhead)),
+              Expanded(child: Text(_channelDisplayLabel(channel.id), style: OmiType.subhead)),
               Text(
                 _modelReady.contains(id)
                     ? context.l10n.providerModelDownloaded
@@ -856,7 +1122,34 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           ),
         ),
       );
-      if (_modelReady.contains(id)) widgets.addAll(_cardSwitchRows(id));
+      if (_modelReady.contains(id)) {
+        widgets.addAll(_cardSwitchRows(id));
+      } else if (_downloadingChannel == id) {
+        widgets.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
+            child: LinearProgressIndicator(
+              key: ValueKey('provider_model_download_progress_$id'),
+              value: _downloadProgress,
+              minHeight: 4,
+            ),
+          ),
+        );
+      } else {
+        widgets.add(
+          Padding(
+            padding: const EdgeInsets.only(bottom: OmiSpacing.sm),
+            child: OmiButton(
+              key: ValueKey('provider_model_download_$id'),
+              label: _downloadLabel(id),
+              variant: OmiButtonVariant.secondary,
+              expand: true,
+              maxLines: null,
+              onPressed: _downloadingChannel == null && !_enablingLocal ? () => _downloadChannel(id) : null,
+            ),
+          ),
+        );
+      }
     }
     return widgets;
   }
@@ -967,11 +1260,14 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               label: context.l10n.providerDenoiseToggle,
               value: _flags['audio_denoise'] ?? false,
               onChanged: (v) async {
+                final epoch = ++_flagEpoch;
                 try {
                   final flags = await _api.setFlag('audio_denoise', v);
-                  if (mounted) setState(() => _flags = flags);
+                  if (mounted && epoch == _flagEpoch) setState(() => _flags = flags);
                 } catch (_) {
-                  if (mounted) OmiFeedback.error(context, context.l10n.providerSaveFailed);
+                  if (mounted && epoch == _flagEpoch) {
+                    OmiFeedback.error(context, context.l10n.providerSaveFailed);
+                  }
                 }
               },
             ),
@@ -1096,7 +1392,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
               items: [
                 DropdownMenuItem(
                   value: '',
-                  child: Text(context.l10n.clearSelection, overflow: TextOverflow.ellipsis),
+                  child: Text(context.l10n.providerModelUseDefault, overflow: TextOverflow.ellipsis),
                 ),
                 for (final m in candidates)
                   DropdownMenuItem(
@@ -1116,57 +1412,9 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     );
   }
 
-  /// One background queue for every on-device model this page needs. Shows the
-  /// pending list and, when idle, a single download action.
-  Widget _modelBootstrapSection() {
-    final includeVoiceWake = widget.onContinue != null;
-    final pending = _pendingModels(includeVoiceWake: includeVoiceWake);
-    return AnimatedBuilder(
-      animation: Listenable.merge([ModelBootstrap.instance.current, ModelBootstrap.instance.fraction]),
-      builder: (context, _) {
-        final current = ModelBootstrap.instance.current.value;
-        if (current == null && pending.isEmpty) return const SizedBox.shrink();
-        final percent = (ModelBootstrap.instance.fraction.value * 100).round();
-        return Padding(
-          padding: const EdgeInsets.only(bottom: OmiSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (current != null) ...[
-                Text(
-                  '${context.l10n.providerModelDownloading} $current  $percent%',
-                  style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
-                ),
-                const SizedBox(height: OmiSpacing.xxs),
-                LinearProgressIndicator(
-                  key: const ValueKey('provider_models_progress'),
-                  value: ModelBootstrap.instance.fraction.value,
-                  minHeight: 4,
-                ),
-              ] else ...[
-                Text(
-                  '${context.l10n.providerModelNotDownloaded}: '
-                  '${pending.map((id) => _channelOf(id)?.label ?? id).join('、')}',
-                  style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
-                ),
-                const SizedBox(height: OmiSpacing.xs),
-                OmiButton(
-                  key: const ValueKey('provider_models_download'),
-                  label: context.l10n.providerModelDownload,
-                  variant: OmiButtonVariant.secondary,
-                  expand: true,
-                  onPressed: () => _bootstrapModels(includeVoiceWake: includeVoiceWake),
-                ),
-              ],
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  /// Unified channel: one dropdown per routed service listing only activated
-  /// providers.
+  /// Advanced service routes: one dropdown per routed service listing only
+  /// activated providers, plus an explicit "clear" that turns the service off
+  /// without touching any model selection.
   Widget _unifiedChannelSection(api.ProviderSettings? draft) {
     if (draft == null) return const SizedBox.shrink();
     return Column(
@@ -1181,8 +1429,21 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     );
   }
 
+  /// Friendly name for a local channel; remote catalog labels and the advanced
+  /// service names stay untouched.
+  String _channelDisplayLabel(String id) {
+    if (id == 'local-llm') return context.l10n.providerGuideLocal;
+    if (id == 'local-tts' && kEmbeddedLocalBackend) return context.l10n.systemDefault;
+    if (id == 'local-embed' && kEmbeddedLocalBackend) return 'BGE';
+    return _channelOf(id)?.label ?? id;
+  }
+
   Widget _routeRow(api.ProviderSettings draft, String cap) {
-    final activeIds = _active[cap] ?? const <String>[];
+    final activeIds = (_active[cap] ?? const <String>[])
+        // A stale backend activation row must not offer local-llm when the
+        // currently picked model is not actually on disk (#107).
+        .where((id) => id != 'local-llm' || _modelReady.contains('local-llm'))
+        .toList();
     final current = draft.routing[cap]?.primary ?? '';
     final selected = activeIds.contains(current) ? current : '';
     return Padding(
@@ -1198,13 +1459,17 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
           else
             TranscriptionDropdown<String>(
               key: ValueKey('provider_route_$cap'),
-              value: selected.isEmpty ? null : selected,
-              hint: '—',
+              value: selected,
+              hint: context.l10n.providerNotEnabled,
               items: [
+                DropdownMenuItem(
+                  value: '',
+                  child: Text(context.l10n.providerNotEnabled, overflow: TextOverflow.ellipsis),
+                ),
                 for (final id in activeIds)
                   DropdownMenuItem(
                     value: id,
-                    child: Text(_channelOf(id)?.label ?? id, overflow: TextOverflow.ellipsis),
+                    child: Text(_channelDisplayLabel(id), overflow: TextOverflow.ellipsis),
                   ),
               ],
               onChanged: (v) {

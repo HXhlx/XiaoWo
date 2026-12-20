@@ -249,13 +249,36 @@ Future<bool> isLocalLlmModelDownloaded(String? id) async {
   }
 }
 
+/// Thrown when the caller cancelled an in-flight download through its
+/// [CancelToken]. Distinct from a failed download: nothing was activated and
+/// the caller asked for this outcome.
+class LocalLlmDownloadCancelled implements Exception {
+  const LocalLlmDownloadCancelled(this.id);
+
+  /// The registry id whose download stopped.
+  final String id;
+
+  @override
+  String toString() => 'on-device llm download cancelled: $id';
+}
+
+void _throwIfCancelled(String id, CancelToken? token) {
+  if (token != null && token.isCancelled) throw LocalLlmDownloadCancelled(id);
+}
+
+bool _cancelled(CancelToken? token, Object error) =>
+    (token?.isCancelled ?? false) || error is DownloadCancelledException;
+
 /// Downloads (or re-activates) the selected model and returns its size in
 /// bytes. This and [deleteLocalLlmModel] are the only entry points allowed to
-/// touch either engine's model directory.
+/// touch either engine's model directory. [cancelToken] stops the network
+/// phase; a cancelled download throws [LocalLlmDownloadCancelled] and leaves
+/// any existing install in place.
 Future<int> downloadLocalLlmModel(
   String id, {
   required void Function(double) onProgress,
   http.Client? client,
+  CancelToken? cancelToken,
 }) async {
   final model = localLlmModel(id);
   if (model == null) throw ArgumentError('unknown on-device llm model: $id');
@@ -263,6 +286,7 @@ Future<int> downloadLocalLlmModel(
     model,
     onProgress: onProgress,
     client: client,
+    cancelToken: cancelToken,
   );
 }
 
@@ -275,14 +299,16 @@ Future<int> downloadLocalLlmModelEntry(
   LocalLlmModel model, {
   required void Function(double) onProgress,
   http.Client? client,
+  CancelToken? cancelToken,
 }) async {
+  _throwIfCancelled(model.id, cancelToken);
   if (model.engine == LocalLlmEngine.edgeLlama) {
-    return _downloadEdge(model, onProgress);
+    return _downloadEdge(model, onProgress, cancelToken);
   }
   final owned = client == null;
   final c = client ?? http.Client();
   try {
-    return await _downloadCactus(model, onProgress, c);
+    return await _downloadCactus(model, onProgress, c, cancelToken);
   } finally {
     if (owned) c.close();
   }
@@ -291,21 +317,26 @@ Future<int> downloadLocalLlmModelEntry(
 Future<int> _downloadEdge(
   LocalLlmModel model,
   void Function(double) onProgress,
+  CancelToken? cancelToken,
 ) async {
   await ensureEdgeLlmInitialized();
   Object? lastErr;
   for (final url in model.mirrorUrls) {
+    // A cancelled round never touches the next mirror, even after a failure.
+    _throwIfCancelled(model.id, cancelToken);
     try {
-      await FlutterEdgeAi.installModel(
+      var builder = FlutterEdgeAi.installModel(
         modelType: ModelType.qwen35,
         fileType: ModelFileType.gguf,
-      )
-          .fromNetwork(url, filename: model.slug, expectedSize: model.sizeBytes)
-          .withProgress((p) => onProgress(p / 100))
-          .install();
+      ).fromNetwork(url, filename: model.slug, expectedSize: model.sizeBytes).withProgress((p) => onProgress(p / 100));
+      if (cancelToken != null) builder = builder.withCancelToken(cancelToken);
+      await builder.install();
+      // Late completion: the SDK finished after the reader cancelled.
+      _throwIfCancelled(model.id, cancelToken);
       await _rememberEdgeSource(model, url);
       return model.sizeBytes;
     } catch (e) {
+      if (_cancelled(cancelToken, e)) throw LocalLlmDownloadCancelled(model.id);
       lastErr = e;
     }
   }
@@ -316,8 +347,11 @@ Future<int> _downloadCactus(
   LocalLlmModel model,
   void Function(double) onProgress,
   http.Client client,
+  CancelToken? cancelToken,
 ) async {
   final target = await cactusModelDir(model.slug);
+  final parent = target.parent;
+  await _settleInterruptedDownload(target, model.slug);
   final tmp = await getTemporaryDirectory();
   final zip = File(
     '${tmp.path}/llm-${model.slug}-${DateTime.now().millisecondsSinceEpoch}.zip',
@@ -325,18 +359,47 @@ Future<int> _downloadCactus(
   Object? lastErr;
   try {
     for (final url in model.mirrorUrls) {
+      _throwIfCancelled(model.id, cancelToken);
+      Directory? staging;
       try {
-        await _fetchToFile(client, url, zip, model, onProgress);
+        await _fetchToFile(client, url, zip, model, onProgress, cancelToken);
+        _throwIfCancelled(model.id, cancelToken);
+        await parent.create(recursive: true);
+        final work = _downloadStaging(target, model.slug);
+        await _removeOwnTemp(work);
+        staging = await work.create(recursive: true);
+        await extractZipToDirectory(zip, staging);
+        // A valid-checksum archive that yields no file is not an install; never
+        // swap it over a working one.
+        if (!await _directoryHasFile(staging)) {
+          throw HttpException('archive for ${model.slug} contained no files');
+        }
+        // Extraction cannot be interrupted; a cancel or an extraction error
+        // never leaves a half directory at `target` and never replaces an
+        // existing install with an incomplete one.
+        _throwIfCancelled(model.id, cancelToken);
+        // Swap the finished staging dir in; the old install is only removed
+        // once the new one is complete and uncancelled.
+        final backup = _downloadBackup(target, model.slug);
+        await _removeOwnTemp(backup);
+        final hadTarget = await target.exists() && !await FileSystemEntity.isLink(target.path);
+        if (hadTarget) await target.rename(backup.path);
+        try {
+          await staging.rename(target.path);
+        } catch (_) {
+          if (hadTarget && !await target.exists() && await backup.exists()) await backup.rename(target.path);
+          rethrow;
+        }
+        staging = null;
+        if (hadTarget) await _removeOwnTemp(backup);
+        // Late cancel: the complete install stays, but the round is cancelled.
+        _throwIfCancelled(model.id, cancelToken);
         onProgress(1);
-        if (await target.exists()) await target.delete(recursive: true);
-        await target.create(recursive: true);
-        await extractZipToDirectory(zip, target);
         return model.sizeBytes;
       } catch (e) {
+        if (staging != null && await staging.exists()) await staging.delete(recursive: true);
+        if (_cancelled(cancelToken, e)) throw LocalLlmDownloadCancelled(model.id);
         lastErr = e;
-        // A half-extracted directory would look "downloaded" to the ready
-        // check; drop it so the next attempt starts clean.
-        if (await target.exists()) await target.delete(recursive: true);
       }
     }
   } finally {
@@ -345,17 +408,62 @@ Future<int> _downloadCactus(
   throw LlmException('on-device llm download failed for ${model.id}: $lastErr');
 }
 
+Future<bool> _directoryHasFile(Directory dir) async {
+  if (!await dir.exists()) return false;
+  if (await FileSystemEntity.isLink(dir.path)) return false;
+  await for (final entry in dir.list(recursive: true)) {
+    if (entry is File && await entry.length() > 0) return true;
+  }
+  return false;
+}
+
+/// Deterministic sibling working dirs owned by one model's download. Only the
+/// model's own slug names them: cleanup never scans or matches other models'
+/// directories and never follows symlinks.
+Directory _downloadStaging(Directory target, String slug) => Directory('${target.parent.path}/.xiaowo-$slug.staging');
+
+Directory _downloadBackup(Directory target, String slug) => Directory('${target.parent.path}/.xiaowo-$slug.old');
+
+Future<void> _removeOwnTemp(Directory dir) async {
+  if (!await dir.exists()) return;
+  if (await FileSystemEntity.isLink(dir.path)) return;
+  await dir.delete(recursive: true);
+}
+
+/// Before an explicit download of one model: recover a complete backup left by
+/// an interrupted swap, and drop this model's own stale staging/backup.
+Future<void> _settleInterruptedDownload(Directory target, String slug) async {
+  final staging = _downloadStaging(target, slug);
+  final backup = _downloadBackup(target, slug);
+  await _removeOwnTemp(staging);
+  final targetOk = await _directoryHasFile(target);
+  if (!targetOk && await _directoryHasFile(backup)) {
+    if (await target.exists() && !await FileSystemEntity.isLink(target.path)) {
+      await target.delete(recursive: true);
+    }
+    await backup.rename(target.path);
+    return;
+  }
+  if (targetOk) await _removeOwnTemp(backup);
+}
+
 /// Downloads [url] into [dest], reporting progress and checking the blob's
 /// sha256 against the registry. The hash is computed on the way down, so the
-/// artifact is not read twice.
+/// artifact is not read twice. With a [cancelToken] the request is abortable,
+/// so a cancel stops the stream instead of waiting for the whole blob.
 Future<void> _fetchToFile(
   http.Client client,
   String url,
   File dest,
   LocalLlmModel model,
   void Function(double) onProgress,
+  CancelToken? cancelToken,
 ) async {
-  final res = await client.send(http.Request('GET', Uri.parse(url)));
+  final uri = Uri.parse(url);
+  final request = cancelToken == null
+      ? http.Request('GET', uri)
+      : http.AbortableRequest('GET', uri, abortTrigger: cancelToken.whenCancelled);
+  final res = await client.send(request);
   if (res.statusCode != 200) {
     throw HttpException('${res.statusCode} from $url');
   }
@@ -463,7 +571,9 @@ Future<void> deleteLocalLlmModelEntry(LocalLlmModel model) async {
     return;
   }
   final dir = await cactusModelDir(model.slug);
-  if (await dir.exists()) await dir.delete(recursive: true);
+  await _removeOwnTemp(_downloadStaging(dir, model.slug));
+  await _removeOwnTemp(_downloadBackup(dir, model.slug));
+  if (await dir.exists() && !await FileSystemEntity.isLink(dir.path)) await dir.delete(recursive: true);
 }
 
 /// The 0.6B GGUF the retired llama.cpp surface downloaded is dead weight

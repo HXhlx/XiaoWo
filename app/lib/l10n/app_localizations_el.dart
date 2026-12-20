@@ -16497,10 +16497,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Κατεβάστε μοντέλα κατά περίπτωση ή προσθέστε ένα κλειδί για την υπηρεσία cloud σας.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Προηγμένες υπηρεσίες';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16513,10 +16513,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Ανάγνωση φωναχτά';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Ερωτήσεις και απαντήσεις και περιλήψεις';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16567,7 +16567,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get providerKwsToggle => 'Ανίχνευση λέξης αφύπνισης';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Ρύθμιση αργότερα και έναρξη εγγραφής';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16682,7 +16682,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Έξυπνη αναζήτηση';
 
   @override
   String get consentDataMessageLocal =>
@@ -16811,10 +16811,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get useHeadsetMicRecording => 'Εγγραφή με ακουστικά Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16923,4 +16919,74 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Έχετε την πιο πρόσφατη έκδοση';
+
+  @override
+  String get providerGuideTitle => 'Ενεργοποίηση ερωτήσεων και απαντήσεων και περιλήψεων';
+
+  @override
+  String get providerGuideIntro =>
+      'Η μεταγραφή μπορεί να ρυθμιστεί ξεχωριστά. Η αναγνώριση ομιλίας του συστήματος μπορεί να χρησιμοποιεί το διαδίκτυο.';
+
+  @override
+  String get providerGuideLocal => 'Χρήση αυτού του τηλεφώνου';
+
+  @override
+  String get providerGuideLocalHint => 'Δημιουργία βασικών σημείων, εργασιών και αποφάσεων σε αυτή τη συσκευή.';
+
+  @override
+  String get providerGuideCloud => 'Χρήση της δικής μου υπηρεσίας cloud';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Φέρτε το δικό σας κλειδί API. Το σχετικό κείμενο πηγαίνει στον πάροχο που επιλέγετε.';
+
+  @override
+  String get providerGuideExample => 'Μετά από μια συνάντηση, ρωτήστε το 小蜗 «Τι αποφασίσαμε»';
+
+  @override
+  String get providerGuideChange => 'Αλλαγή';
+
+  @override
+  String get providerGuideDownload => 'Λήψη και ενεργοποίηση';
+
+  @override
+  String get providerGuideCloudSetup => 'Ρύθμιση υπηρεσίας cloud';
+
+  @override
+  String get providerModelLight => 'Ελαφριά';
+
+  @override
+  String get providerModelStandard => 'Τυπική';
+
+  @override
+  String get providerModelMoreMemory => 'Χρησιμοποιεί περισσότερη μνήμη';
+
+  @override
+  String get providerModelEngine => 'Μηχανή συμπερασμάτων';
+
+  @override
+  String get providerModelUseDefault => 'Χρήση προεπιλεγμένου μοντέλου';
+
+  @override
+  String get providerNotEnabled => 'Αφήστε ανενεργό';
+
+  @override
+  String get providerUseLocal => 'Ενεργοποίηση ερωτήσεων και απαντήσεων και περιλήψεων στη συσκευή';
+
+  @override
+  String get providerOptionalDownloads => 'Προαιρετικές λήψεις';
+
+  @override
+  String get providerGuideReady => 'Οι ερωτήσεις και απαντήσεις και οι περιλήψεις είναι ενεργές';
+
+  @override
+  String get providerSetupHint => 'Χωρίς μοντέλο, οι ημερήσιες περιλήψεις δείχνουν μόνο τους τίτλους των ηχογραφήσεων.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Κάντε λήψη για αναζήτηση με νόημα. Διαφορετικά, η αναζήτηση χρησιμοποιεί λέξεις-κλειδιά.';
+
+  @override
+  String get providerSpeechModelHint =>
+      'Για να μετατρέψετε ηχογραφήσεις σε κείμενο, κατεβάστε ένα μοντέλο αναγνώρισης ομιλίας.';
 }

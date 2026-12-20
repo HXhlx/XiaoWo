@@ -16460,11 +16460,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Baixa models quan calgui o afegeix una clau per al teu servei al núvol.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Serveis avançats';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16477,10 +16476,10 @@ class AppLocalizationsCa extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Llegeix en veu alta';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Preguntes i respostes i resums';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16531,7 +16530,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get providerKwsToggle => 'Detecció de la paraula d\'activació';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Configura-ho més tard i comença a gravar';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16646,7 +16645,7 @@ class AppLocalizationsCa extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Cerca intel·ligent';
 
   @override
   String get consentDataMessageLocal =>
@@ -16774,10 +16773,6 @@ class AppLocalizationsCa extends AppLocalizations {
   String get useHeadsetMicRecording => 'Enregistra amb els auriculars Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16886,4 +16881,72 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Teniu la darrera versió';
+
+  @override
+  String get providerGuideTitle => 'Vols activar les preguntes i respostes i els resums?';
+
+  @override
+  String get providerGuideIntro =>
+      'La transcripció es pot configurar per separat. El reconeixement de veu del sistema pot fer servir internet.';
+
+  @override
+  String get providerGuideLocal => 'Fes servir aquest telèfon';
+
+  @override
+  String get providerGuideLocalHint => 'Genera punts clau, tasques i decisions en aquest dispositiu.';
+
+  @override
+  String get providerGuideCloud => 'Fes servir el meu servei al núvol';
+
+  @override
+  String get providerGuideCloudHint => 'Porta la teva pròpia clau API. El text rellevant va al proveïdor que triïs.';
+
+  @override
+  String get providerGuideExample => 'Després d\'una reunió, pregunta a 小蜗 «Què vam decidir?»';
+
+  @override
+  String get providerGuideChange => 'Canvia';
+
+  @override
+  String get providerGuideDownload => 'Baixa i activa';
+
+  @override
+  String get providerGuideCloudSetup => 'Configura el servei al núvol';
+
+  @override
+  String get providerModelLight => 'Lleugera';
+
+  @override
+  String get providerModelStandard => 'Estàndard';
+
+  @override
+  String get providerModelMoreMemory => 'Consumeix més memòria';
+
+  @override
+  String get providerModelEngine => 'Motor d\'inferència';
+
+  @override
+  String get providerModelUseDefault => 'Fes servir el model predeterminat';
+
+  @override
+  String get providerNotEnabled => 'Deixa-ho desactivat';
+
+  @override
+  String get providerUseLocal => 'Activa les preguntes i respostes i els resums al dispositiu';
+
+  @override
+  String get providerOptionalDownloads => 'Baixades opcionals';
+
+  @override
+  String get providerGuideReady => 'Les preguntes i respostes i els resums estan activats';
+
+  @override
+  String get providerSetupHint => 'Sense model, els resums diaris només mostren els títols de les gravacions.';
+
+  @override
+  String get providerSearchModelHint => 'Baixa-ho per cercar pel significat. Si no, la cerca fa servir paraules clau.';
+
+  @override
+  String get providerSpeechModelHint =>
+      'Per convertir gravacions en text, descarrega un model de reconeixement de veu.';
 }

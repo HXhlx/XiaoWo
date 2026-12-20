@@ -16274,11 +16274,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get providerCards => 'بطاقات المزوّدين';
 
   @override
-  String get providerCardsSubtitle =>
-      'تسرد كل بطاقة جميع الخدمات التي يوفّرها هذا المزوّد. يُختار أحدث نموذج افتراضيًا.';
+  String get providerCardsSubtitle => 'نزّل النماذج حسب الحاجة أو أضف مفتاحًا لخدمتك السحابية.';
 
   @override
-  String get providerUnifiedChannel => 'قناة موحّدة';
+  String get providerUnifiedChannel => 'الخدمات المتقدمة';
 
   @override
   String get providerUnifiedChannelSubtitle => 'اختر المزوّد لكل خدمة. تُعرض المزوّدون المفعّلون فقط.';
@@ -16290,10 +16289,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get providerCapabilityAsr => 'تحويل الكلام إلى نص';
 
   @override
-  String get providerCapabilityTts => 'تحويل النص إلى كلام';
+  String get providerCapabilityTts => 'القراءة بصوت عالٍ';
 
   @override
-  String get providerCapabilityLlm => 'نموذج لغوي';
+  String get providerCapabilityLlm => 'الأسئلة والأجوبة والملخصات';
 
   @override
   String get providerCapabilityRealtime => 'صوت فوري';
@@ -16344,7 +16343,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get providerKwsToggle => 'اكتشاف كلمة التنشيط';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'الإعداد لاحقًا والبدء بالتسجيل';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16459,7 +16458,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'البحث الذكي';
 
   @override
   String get consentDataMessageLocal =>
@@ -16587,10 +16586,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get useHeadsetMicRecording => 'التسجيل باستخدام سماعة البلوتوث';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16699,4 +16694,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'لديك أحدث إصدار';
+
+  @override
+  String get providerGuideTitle => 'هل تريد تشغيل الأسئلة والأجوبة والملخصات؟';
+
+  @override
+  String get providerGuideIntro =>
+      'يمكن إعداد تحويل الكلام إلى نص بشكل منفصل. قد يستخدم التعرّف على الكلام في النظام الإنترنت.';
+
+  @override
+  String get providerGuideLocal => 'استخدام هذا الهاتف';
+
+  @override
+  String get providerGuideLocalHint => 'إنشاء النقاط الرئيسية والمهام والقرارات على هذا الجهاز.';
+
+  @override
+  String get providerGuideCloud => 'استخدام خدمتي السحابية';
+
+  @override
+  String get providerGuideCloudHint => 'أحضر مفتاح API الخاص بك. يُرسل النص ذو الصلة إلى المزوّد الذي تختاره.';
+
+  @override
+  String get providerGuideExample => 'بعد الاجتماع، اسأل 小蜗 «ما الذي قررناه؟»';
+
+  @override
+  String get providerGuideChange => 'تغيير';
+
+  @override
+  String get providerGuideDownload => 'تنزيل وتشغيل';
+
+  @override
+  String get providerGuideCloudSetup => 'إعداد الخدمة السحابية';
+
+  @override
+  String get providerModelLight => 'الخفيف';
+
+  @override
+  String get providerModelStandard => 'القياسي';
+
+  @override
+  String get providerModelMoreMemory => 'يستهلك ذاكرة أكبر';
+
+  @override
+  String get providerModelEngine => 'محرك الاستدلال';
+
+  @override
+  String get providerModelUseDefault => 'استخدام النموذج الافتراضي';
+
+  @override
+  String get providerNotEnabled => 'عدم التفعيل';
+
+  @override
+  String get providerUseLocal => 'تفعيل الأسئلة والأجوبة والملخصات على الجهاز';
+
+  @override
+  String get providerOptionalDownloads => 'تنزيلات اختيارية';
+
+  @override
+  String get providerGuideReady => 'الأسئلة والأجوبة والملخصات مفعّلة';
+
+  @override
+  String get providerSetupHint => 'بدون نموذج، تعرض الملخصات اليومية عناوين التسجيلات فقط.';
+
+  @override
+  String get providerSearchModelHint => 'نزّل للبحث بالمعنى. وإلا فسيستخدم البحث الكلمات المفتاحية.';
+
+  @override
+  String get providerSpeechModelHint => 'لتحويل التسجيلات إلى نص، نزّل نموذج التعرّف على الكلام.';
 }

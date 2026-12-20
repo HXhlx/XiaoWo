@@ -16368,11 +16368,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Laadige mudeleid vastavalt vajadusele alla või lisage oma pilveteenuse võti.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Täpsemad teenused';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16385,10 +16384,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Valjusti lugemine';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Küsimused ja vastused ja kokkuvõtted';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16439,7 +16438,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get providerKwsToggle => 'Äratussõna tuvastamine';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Seadista hiljem ja alusta salvestamist';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16554,7 +16553,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Nutikas otsing';
 
   @override
   String get consentDataMessageLocal =>
@@ -16682,10 +16681,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get useHeadsetMicRecording => 'Salvesta Bluetooth-kõrvaklappidega';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16794,4 +16789,71 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Sul on uusim versioon';
+
+  @override
+  String get providerGuideTitle => 'Kas lülitada sisse küsimused ja vastused ning kokkuvõtted?';
+
+  @override
+  String get providerGuideIntro =>
+      'Kõne tekstiks muutmise saab eraldi seadistada. Süsteemi kõnetuvastus võib kasutada internetti.';
+
+  @override
+  String get providerGuideLocal => 'Kasuta seda telefoni';
+
+  @override
+  String get providerGuideLocalHint => 'Loo põhipunktid, ülesanded ja otsused selles seadmes.';
+
+  @override
+  String get providerGuideCloud => 'Kasuta minu pilveteenust';
+
+  @override
+  String get providerGuideCloudHint => 'Lisa oma API-võti. Asjakohane tekst läheb valitud teenusepakkujale.';
+
+  @override
+  String get providerGuideExample => 'Pärast kohtumist küsi 小蜗-lt „Mida me otsustasime?“';
+
+  @override
+  String get providerGuideChange => 'Muuda';
+
+  @override
+  String get providerGuideDownload => 'Laadi alla ja luba';
+
+  @override
+  String get providerGuideCloudSetup => 'Seadista pilveteenus';
+
+  @override
+  String get providerModelLight => 'Kerge';
+
+  @override
+  String get providerModelStandard => 'Standardne';
+
+  @override
+  String get providerModelMoreMemory => 'Vajab rohkem mälu';
+
+  @override
+  String get providerModelEngine => 'Järeldusmootor';
+
+  @override
+  String get providerModelUseDefault => 'Kasuta vaikemudelit';
+
+  @override
+  String get providerNotEnabled => 'Jäta välja lülitatuks';
+
+  @override
+  String get providerUseLocal => 'Luba küsimused ja vastused ning kokkuvõtted seadmes';
+
+  @override
+  String get providerOptionalDownloads => 'Valikulised allalaadimised';
+
+  @override
+  String get providerGuideReady => 'Küsimused ja vastused ning kokkuvõtted on sisse lülitatud';
+
+  @override
+  String get providerSetupHint => 'Ilma mudelita näitavad päevakokkuvõtted ainult salvestuste pealkirju.';
+
+  @override
+  String get providerSearchModelHint => 'Laadi alla, et otsida tähenduse järgi. Muul juhul kasutab otsing märksõnu.';
+
+  @override
+  String get providerSpeechModelHint => 'Salvestiste tekstiks muutmiseks laadige alla kõnetuvastusmudel.';
 }

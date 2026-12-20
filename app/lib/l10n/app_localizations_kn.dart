@@ -16427,11 +16427,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'ಅಗತ್ಯವಿದ್ದಾಗ ಮಾಡೆಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಕ್ಲೌಡ್ ಸೇವೆಗೆ ಕೀ ಸೇರಿಸಿ.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'ಸುಧಾರಿತ ಸೇವೆಗಳು';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16444,10 +16443,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'ಗಟ್ಟಿಯಾಗಿ ಓದಿ';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಸಾರಾಂಶಗಳು';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16498,7 +16497,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get providerKwsToggle => 'ವೇಕ್ ವರ್ಡ್ ಪತ್ತೆ';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'ನಂತರ ಸೆಟ್ ಅಪ್ ಮಾಡಿ ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16613,7 +16612,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'ಸ್ಮಾರ್ಟ್ ಹುಡುಕಾಟ';
 
   @override
   String get consentDataMessageLocal =>
@@ -16741,10 +16740,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get useHeadsetMicRecording => 'ಬ್ಲೂಟೂತ್ ಹೆಡ್‌ಸೆಟ್‌ನಿಂದ ರೆಕಾರ್ಡ್ ಮಾಡಿ';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16853,4 +16848,73 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'ನೀವು ಅತ್ಯಂತ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಬಳಸುತ್ತಿದ್ದೀರಿ';
+
+  @override
+  String get providerGuideTitle => 'ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಸಾರಾಂಶಗಳನ್ನು ಆನ್ ಮಾಡಬೇಕೇ?';
+
+  @override
+  String get providerGuideIntro =>
+      'ಮಾತನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸುವುದನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಹೊಂದಿಸಬಹುದು. ಸಿಸ್ಟಂನ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಇಂಟರ್ನೆಟ್ ಬಳಸಬಹುದು.';
+
+  @override
+  String get providerGuideLocal => 'ಈ ಫೋನ್ ಬಳಸಿ';
+
+  @override
+  String get providerGuideLocalHint => 'ಈ ಸಾಧನದಲ್ಲೇ ಪ್ರಮುಖ ಅಂಶಗಳು, ಕಾರ್ಯಗಳು ಮತ್ತು ನಿರ್ಧಾರಗಳನ್ನು ರಚಿಸಿ.';
+
+  @override
+  String get providerGuideCloud => 'ನನ್ನ ಕ್ಲೌಡ್ ಸೇವೆ ಬಳಸಿ';
+
+  @override
+  String get providerGuideCloudHint => 'ನಿಮ್ಮದೇ API ಕೀ ತರಲಾಗಿ. ಸಂಬಂಧಿತ ಪಠ್ಯ ನೀವು ಆಯ್ಕೆ ಮಾಡುವ ಪೂರೈಕೆದಾರರಿಗೆ ಹೋಗುತ್ತದೆ.';
+
+  @override
+  String get providerGuideExample => 'ಸಭೆಯ ನಂತರ 小蜗 ಅನ್ನು ಕೇಳಿ “ನಾವು ಏನು ನಿರ್ಧರಿಸಿದೆವು?”';
+
+  @override
+  String get providerGuideChange => 'ಬದಲಾಯಿಸಿ';
+
+  @override
+  String get providerGuideDownload => 'ಡೌನ್ಲೋಡ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ';
+
+  @override
+  String get providerGuideCloudSetup => 'ಕ್ಲೌಡ್ ಸೇವೆ ಸೆಟ್ ಅಪ್ ಮಾಡಿ';
+
+  @override
+  String get providerModelLight => 'ಲಘು';
+
+  @override
+  String get providerModelStandard => 'ಪ್ರಮಾಣಿತ';
+
+  @override
+  String get providerModelMoreMemory => 'ಹೆಚ್ಚು ಮೆಮೊರಿ ಬಳಸುತ್ತದೆ';
+
+  @override
+  String get providerModelEngine => 'ಇನ್ಫರೆನ್ಸ್ ಎಂಜಿನ್';
+
+  @override
+  String get providerModelUseDefault => 'ಡಿಫಾಲ್ಟ್ ಮಾಡೆಲ್ ಬಳಸಿ';
+
+  @override
+  String get providerNotEnabled => 'ಆಫ್ ಆಗಿರಲಿ';
+
+  @override
+  String get providerUseLocal => 'ಸಾಧನದಲ್ಲಿ ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಸಾರಾಂಶಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ';
+
+  @override
+  String get providerOptionalDownloads => 'ಐಚ್ಛಿಕ ಡೌನ್ಲೋಡ್ಗಳು';
+
+  @override
+  String get providerGuideReady => 'ಪ್ರಶ್ನೋತ್ತರ ಮತ್ತು ಸಾರಾಂಶಗಳು ಆನ್ ಆಗಿವೆ';
+
+  @override
+  String get providerSetupHint =>
+      'ಮಾಡೆಲ್ ಇಲ್ಲದಿದ್ದರೆ ದೈನಂದಿನ ಸಾರಾಂಶಗಳು ರೆಕಾರ್ಡಿಂಗ್ಗಳ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸುತ್ತವೆ.';
+
+  @override
+  String get providerSearchModelHint => 'ಅರ್ಥದಿಂದ ಹುಡುಕಲು ಡೌನ್ಲೋಡ್ ಮಾಡಿ. ಇಲ್ಲದಿದ್ದರೆ ಹುಡುಕಾಟ ಕೀವರ್ಡ್ಗಳನ್ನು ಬಳಸುತ್ತದೆ.';
+
+  @override
+  String get providerSpeechModelHint =>
+      'ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಪಠ್ಯಕ್ಕೆ ಪರಿವರ್ತಿಸಲು ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.';
 }

@@ -16513,10 +16513,10 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Mag-download ng mga modelo kung kailangan o magdagdag ng key para sa iyong cloud service.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Mga Advanced na Serbisyo';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16529,10 +16529,10 @@ class AppLocalizationsTl extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Basahin Nang Malakas';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Tanong at Sagot at Mga Buod';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16583,7 +16583,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get providerKwsToggle => 'Pagtuklas ng wake word';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Mag-set Up Mamaya at Magsimulang Mag-record';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16698,7 +16698,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Matalinong Paghahanap';
 
   @override
   String get consentDataMessageLocal =>
@@ -16827,10 +16827,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get useHeadsetMicRecording => 'Mag-record gamit ang Bluetooth headset';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16939,4 +16935,75 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Ikaw ang naka pinakabagong bersyon';
+
+  @override
+  String get providerGuideTitle => 'I-on ang Tanong at Sagot at mga buod?';
+
+  @override
+  String get providerGuideIntro =>
+      'Maaaring i-set up nang hiwalay ang transkripsiyon. Maaaring gumamit ng internet ang system speech recognition.';
+
+  @override
+  String get providerGuideLocal => 'Gamitin ang Teleponong Ito';
+
+  @override
+  String get providerGuideLocalHint => 'Gumawa ng mahahalagang punto, gawain, at desisyon sa device na ito.';
+
+  @override
+  String get providerGuideCloud => 'Gamitin ang Aking Cloud Service';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Magdala ng sarili mong API key. Ang kaugnay na teksto ay mapupunta sa provider na pipiliin mo.';
+
+  @override
+  String get providerGuideExample => 'Pagkatapos ng pulong, tanungin si 小蜗 “Ano ang napagpasyahan natin?”';
+
+  @override
+  String get providerGuideChange => 'Baguhin';
+
+  @override
+  String get providerGuideDownload => 'I-download at I-enable';
+
+  @override
+  String get providerGuideCloudSetup => 'I-set Up ang Cloud Service';
+
+  @override
+  String get providerModelLight => 'Magaan';
+
+  @override
+  String get providerModelStandard => 'Standard';
+
+  @override
+  String get providerModelMoreMemory => 'Gumagamit ng mas maraming memory';
+
+  @override
+  String get providerModelEngine => 'Makina ng Panghinuha';
+
+  @override
+  String get providerModelUseDefault => 'Gamitin ang Default na Modelo';
+
+  @override
+  String get providerNotEnabled => 'Iwanang Naka-off';
+
+  @override
+  String get providerUseLocal => 'I-enable ang Tanong at Sagot at Mga Buod sa Device';
+
+  @override
+  String get providerOptionalDownloads => 'Mga Opsyonal na Download';
+
+  @override
+  String get providerGuideReady => 'Naka-on ang tanong at sagot at mga buod';
+
+  @override
+  String get providerSetupHint =>
+      'Kung walang modelo, ang mga pang-araw-araw na buod ay nagpapakita lamang ng mga pamagat ng recording.';
+
+  @override
+  String get providerSearchModelHint =>
+      'I-download upang maghanap ayon sa kahulugan. Kung hindi, gumagamit ng keyword ang paghahanap.';
+
+  @override
+  String get providerSpeechModelHint =>
+      'Mag-download ng modelo ng pagkilala sa pagsasalita para gawing text ang mga recording.';
 }

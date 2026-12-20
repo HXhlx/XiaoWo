@@ -16451,10 +16451,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Descărcați modelele când este nevoie sau adăugați o cheie pentru serviciul dvs. în cloud.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Servicii avansate';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16467,10 +16467,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Citire cu voce tare';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Întrebări și răspunsuri și rezumate';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16521,7 +16521,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get providerKwsToggle => 'Detectarea cuvântului de trezire';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Configurează mai târziu și începe înregistrarea';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16636,7 +16636,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Căutare inteligentă';
 
   @override
   String get consentDataMessageLocal =>
@@ -16764,10 +16764,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get useHeadsetMicRecording => 'Înregistrează cu cască Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16876,4 +16872,73 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Ai cea mai recentă versiune';
+
+  @override
+  String get providerGuideTitle => 'Activați întrebările și răspunsurile și rezumatele?';
+
+  @override
+  String get providerGuideIntro =>
+      'Transcrierea poate fi configurată separat. Recunoașterea vocală a sistemului poate folosi internetul.';
+
+  @override
+  String get providerGuideLocal => 'Folosește acest telefon';
+
+  @override
+  String get providerGuideLocalHint => 'Generează puncte-cheie, sarcini și decizii pe acest dispozitiv.';
+
+  @override
+  String get providerGuideCloud => 'Folosește serviciul meu în cloud';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Adu-ți propria cheie API. Textul relevant ajunge la furnizorul pe care îl alegi.';
+
+  @override
+  String get providerGuideExample => 'După o ședință, întreabă-l pe 小蜗 „Ce am decis?”';
+
+  @override
+  String get providerGuideChange => 'Schimbă';
+
+  @override
+  String get providerGuideDownload => 'Descarcă și activează';
+
+  @override
+  String get providerGuideCloudSetup => 'Configurează serviciul în cloud';
+
+  @override
+  String get providerModelLight => 'Ușor';
+
+  @override
+  String get providerModelStandard => 'Standard';
+
+  @override
+  String get providerModelMoreMemory => 'Folosește mai multă memorie';
+
+  @override
+  String get providerModelEngine => 'Motor de inferență';
+
+  @override
+  String get providerModelUseDefault => 'Folosește modelul implicit';
+
+  @override
+  String get providerNotEnabled => 'Lasă dezactivat';
+
+  @override
+  String get providerUseLocal => 'Activează întrebările și răspunsurile și rezumatele pe dispozitiv';
+
+  @override
+  String get providerOptionalDownloads => 'Descărcări opționale';
+
+  @override
+  String get providerGuideReady => 'Întrebările și răspunsurile și rezumatele sunt activate';
+
+  @override
+  String get providerSetupHint => 'Fără un model, rezumatele zilnice arată doar titlurile înregistrărilor.';
+
+  @override
+  String get providerSearchModelHint => 'Descarcă pentru a căuta după sens. Altfel, căutarea folosește cuvinte-cheie.';
+
+  @override
+  String get providerSpeechModelHint =>
+      'Pentru a transforma înregistrările în text, descărcați un model de recunoaștere vocală.';
 }

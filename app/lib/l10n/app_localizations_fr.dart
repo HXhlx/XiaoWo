@@ -16520,10 +16520,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Chaque carte liste tous les services de ce fournisseur. Le modèle le plus récent est sélectionné par défaut.';
+      'Téléchargez des modèles selon vos besoins ou ajoutez une clé pour votre service cloud.';
 
   @override
-  String get providerUnifiedChannel => 'Canal unifié';
+  String get providerUnifiedChannel => 'Services avancés';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16536,10 +16536,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get providerCapabilityAsr => 'Parole vers texte';
 
   @override
-  String get providerCapabilityTts => 'Texte vers parole';
+  String get providerCapabilityTts => 'Lecture à voix haute';
 
   @override
-  String get providerCapabilityLlm => 'Modèle de langage';
+  String get providerCapabilityLlm => 'Questions-réponses et résumés';
 
   @override
   String get providerCapabilityRealtime => 'Voix en temps réel';
@@ -16590,7 +16590,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get providerKwsToggle => 'Détection du mot de réveil';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Configurer plus tard et commencer l’enregistrement';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16705,7 +16705,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Fonctionne sur cet appareil. Les modèles se téléchargent à la demande.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Recherche intelligente';
 
   @override
   String get consentDataMessageLocal =>
@@ -16833,10 +16833,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get useHeadsetMicRecording => 'Enregistrer avec un casque Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16945,4 +16941,74 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Vous avez la dernière version';
+
+  @override
+  String get providerGuideTitle => 'Activer les questions-réponses et les résumés ?';
+
+  @override
+  String get providerGuideIntro =>
+      'La transcription peut être configurée séparément. La reconnaissance vocale du système peut utiliser Internet.';
+
+  @override
+  String get providerGuideLocal => 'Utiliser ce téléphone';
+
+  @override
+  String get providerGuideLocalHint => 'Générer les points clés, les tâches et les décisions sur cet appareil.';
+
+  @override
+  String get providerGuideCloud => 'Utiliser mon service cloud';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Utilisez votre propre clé API. Le texte pertinent est envoyé au fournisseur que vous choisissez.';
+
+  @override
+  String get providerGuideExample => 'Après une réunion, demandez à 小蜗 « Qu’avons-nous décidé ? »';
+
+  @override
+  String get providerGuideChange => 'Modifier';
+
+  @override
+  String get providerGuideDownload => 'Télécharger et activer';
+
+  @override
+  String get providerGuideCloudSetup => 'Configurer le service cloud';
+
+  @override
+  String get providerModelLight => 'Légère';
+
+  @override
+  String get providerModelStandard => 'Standard';
+
+  @override
+  String get providerModelMoreMemory => 'Utilise plus de mémoire';
+
+  @override
+  String get providerModelEngine => 'Moteur d’inférence';
+
+  @override
+  String get providerModelUseDefault => 'Utiliser le modèle par défaut';
+
+  @override
+  String get providerNotEnabled => 'Laisser désactivé';
+
+  @override
+  String get providerUseLocal => 'Activer les questions-réponses et les résumés sur l’appareil';
+
+  @override
+  String get providerOptionalDownloads => 'Téléchargements facultatifs';
+
+  @override
+  String get providerGuideReady => 'Les questions-réponses et les résumés sont activés';
+
+  @override
+  String get providerSetupHint => 'Sans modèle, les résumés quotidiens n’affichent que les titres des enregistrements.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Téléchargez pour rechercher par sens. Sinon, la recherche utilise des mots-clés.';
+
+  @override
+  String get providerSpeechModelHint =>
+      'Pour convertir des enregistrements en texte, téléchargez un modèle de reconnaissance vocale.';
 }

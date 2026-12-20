@@ -12,6 +12,7 @@ import 'package:omi/backend/http/api/conversations.dart';
 import 'package:omi/backend/http/api/search.dart';
 import 'package:omi/backend/http/api/users.dart';
 import 'package:omi/backend/preferences.dart';
+import 'package:omi/l10n/app_localizations.dart';
 import 'package:omi/backend/schema/action_item.dart';
 import 'package:omi/backend/schema/conversation.dart';
 import 'package:omi/backend/schema/daily_summary.dart';
@@ -27,9 +28,10 @@ import 'package:omi/pages/conversations/widgets/daily_summaries_list.dart';
 import 'package:omi/pages/memories/page.dart';
 import 'package:omi/pages/settings/daily_summary_detail_page.dart';
 import 'package:omi/pages/settings/widgets/people_list.dart';
-import 'package:omi/local_backend/on_device_models.dart'
-    show isOnDeviceModelDownloaded, downloadOnDeviceModel, kOnDeviceModelSizeBytes;
 import 'package:omi/backend/http/api/provider_settings.dart' show ProviderApi;
+import 'package:omi/local_backend/model_bootstrap.dart';
+import 'package:omi/local_backend/on_device_models.dart' show kOnDeviceModelSizeBytes;
+import 'package:omi/pages/settings/provider_llm_picker.dart' show providerDownloadSize;
 import 'package:omi/pages/conversations/day_conversations_page.dart';
 import 'package:omi/pages/conversations/conversations_with_tasks_page.dart';
 import 'package:omi/providers/conversation_provider.dart';
@@ -250,10 +252,21 @@ const String _recentSearchesKey = 'globalSearchRecentQueries';
 const int _recentSearchesMax = 6;
 
 class GlobalSearchPage extends StatefulWidget {
-  const GlobalSearchPage({super.key, this.initialQuery, required this.source});
+  const GlobalSearchPage({
+    super.key,
+    this.initialQuery,
+    required this.source,
+    this.bootstrap,
+    this.apiClient,
+  });
 
   final String? initialQuery;
   final GlobalSearchSource source;
+
+  /// Test seams for the semantic-search hint; production uses the shared
+  /// queue and the live provider API.
+  final ModelBootstrap? bootstrap;
+  final ProviderApi? apiClient;
 
   @override
   State<GlobalSearchPage> createState() => _GlobalSearchPageState();
@@ -790,7 +803,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
     if (r.isEmpty && r.partial) {
       return Column(
         children: [
-          const _SemanticSearchHint(),
+          _SemanticSearchHint(bootstrap: widget.bootstrap, apiClient: widget.apiClient),
           Expanded(child: OmiErrorState(message: l10n.searchPartialFailure, onRetry: _run)),
         ],
       );
@@ -801,7 +814,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
       // a nonempty result list.
       return Column(
         children: [
-          const _SemanticSearchHint(),
+          _SemanticSearchHint(bootstrap: widget.bootstrap, apiClient: widget.apiClient),
           Expanded(child: OmiEmptyState(icon: Icons.search_off_rounded, title: l10n.noResultsFound)),
         ],
       );
@@ -813,7 +826,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
       children: [
         if (_searching) const LinearProgressIndicator(minHeight: 1),
         if (r.partial) OmiPartialNotice(onRetry: _run),
-        const _SemanticSearchHint(),
+        _SemanticSearchHint(bootstrap: widget.bootstrap, apiClient: widget.apiClient),
         if (r.recaps.isNotEmpty) ...[
           _SectionLabel(l10n.recaps),
           for (final recap in r.recaps)
@@ -1005,14 +1018,24 @@ class _SearchTile extends StatelessWidget {
 }
 
 class _SemanticSearchHint extends StatefulWidget {
-  const _SemanticSearchHint();
+  const _SemanticSearchHint({this.bootstrap, this.apiClient});
+
+  final ModelBootstrap? bootstrap;
+  final ProviderApi? apiClient;
 
   @override
   State<_SemanticSearchHint> createState() => _SemanticSearchHintState();
 }
 
 class _SemanticSearchHintState extends State<_SemanticSearchHint> {
+  late final ModelBootstrap _bootstrap = widget.bootstrap ?? ModelBootstrap.instance;
+  ProviderApi get _api => widget.apiClient ?? const ProviderApi();
+
   bool _missing = false;
+  bool _needsRepair = false;
+  bool _checkFailed = false;
+
+  int get _modelBytes => kOnDeviceModelSizeBytes['local-embed'] ?? 0;
 
   @override
   void initState() {
@@ -1021,49 +1044,87 @@ class _SemanticSearchHintState extends State<_SemanticSearchHint> {
   }
 
   Future<void> _check() async {
-    final ready = await isOnDeviceModelDownloaded('local-embed').catchError((_) => true);
+    var ready = false;
+    try {
+      ready = await _bootstrap.isReady('local-embed');
+    } catch (_) {
+      ready = false;
+    }
+    var active = false;
+    var activeCheckFailed = false;
+    if (ready) {
+      // Read-only probe: entering or rebuilding search never writes settings
+      // or starts a download. A read error is shown as an error and retried
+      // read-only; only a confirmed missing activation may repair on the
+      // explicit retry action below.
+      try {
+        final activeMap = await _api.getActive();
+        active = (activeMap['embed'] ?? const <String>[]).contains('local-embed');
+      } catch (_) {
+        activeCheckFailed = true;
+      }
+    }
+    if (!mounted) return;
     // _missing is the inverse of ready. The old guard compared `ready` to
     // `_missing` directly, so a model absent on first load (ready=false,
     // _missing=false) never flipped _missing to true and the hint never
     // rendered -- the download button was unreachable (B7 D-B7-3).
-    final missing = !ready;
-    if (mounted && missing != _missing) setState(() => _missing = missing);
+    final missing = !ready || !active;
+    final needsRepair = ready && !active && !activeCheckFailed;
+    final checkFailed = ready && activeCheckFailed;
+    if (missing != _missing || needsRepair != _needsRepair || checkFailed != _checkFailed) {
+      setState(() {
+        _missing = missing;
+        _needsRepair = needsRepair;
+        _checkFailed = checkFailed;
+      });
+    }
   }
 
   bool _downloading = false;
+  bool _failed = false;
   double _fraction = 0;
+
+  String _message(AppLocalizations l10n) {
+    if (_checkFailed) return l10n.checkConnectionTryAgain;
+    if (_failed) return l10n.providerModelDownloadFailed;
+    if (_needsRepair) return l10n.providerModelDownloaded;
+    return l10n.providerSearchModelHint;
+  }
+
+  String? _sizeLine(AppLocalizations l10n) {
+    if (_checkFailed || _failed || _needsRepair) return null;
+    return l10n.onDeviceDownloadSize(providerDownloadSize(_modelBytes));
+  }
 
   Future<void> _openDownload() async {
     if (_downloading) return;
     setState(() {
       _downloading = true;
+      _failed = false;
       _fraction = 0;
     });
+    var succeeded = false;
     try {
-      final bytes = await downloadOnDeviceModel(
-        'local-embed',
+      // The shared queue skips the network when the bytes are already on disk
+      // and still reports activation, so a failed report recovers on retry.
+      await _bootstrap.ensure(
+        const ['local-embed'],
+        apiClient: _api,
         onProgress: (p) {
-          if (mounted) setState(() => _fraction = p.fraction);
+          if (mounted) setState(() => _fraction = p);
         },
       );
-      // The backend only routes local-embed once it records the model as
-      // downloaded. Without this the search chain stays on the doomed path
-      // until the app restarts. Mirrors ModelBootstrap. A failed report is
-      // retried on the next search: the bytes are already on disk.
-      await const ProviderApi()
-          .reportModelDownloaded(
-            'local-embed',
-            bytes > 0 ? bytes : (kOnDeviceModelSizeBytes['local-embed'] ?? 0),
-          )
-          .catchError((_) => false);
+      succeeded = true;
     } catch (e) {
-      // Surface why (mirror refused, no space, ...) rather than a bare failure.
-      if (mounted) OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+      if (mounted) {
+        setState(() => _failed = true);
+        OmiFeedback.error(context, context.l10n.providerModelDownloadFailed);
+      }
     }
-    if (mounted) {
-      setState(() => _downloading = false);
-      await _check();
-    }
+    if (!mounted) return;
+    setState(() => _downloading = false);
+    if (succeeded) await _check();
   }
 
   @override
@@ -1082,32 +1143,73 @@ class _SemanticSearchHintState extends State<_SemanticSearchHint> {
             borderRadius: OmiRadius.mdAll,
             border: Border.all(color: OmiColors.border),
           ),
-          child: Row(
-            children: [
-              Icon(Icons.download_for_offline_outlined, size: 18, color: OmiColors.textSecondary),
-              const SizedBox(width: OmiSpacing.sm),
-              Expanded(
-                child: Text(
-                  l10n.searchSemanticModelMissing,
-                  style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
-                ),
-              ),
-              const SizedBox(width: OmiSpacing.sm),
-              if (_downloading)
-                SizedBox(
-                  width: 96,
-                  child: LinearProgressIndicator(
-                    value: _fraction > 0 ? _fraction : null,
-                    minHeight: 4,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxWidth < 360 || MediaQuery.textScalerOf(context).scale(1) > 1.3;
+              final message = _message(l10n);
+              final sizeLine = _sizeLine(l10n);
+              final details = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    message,
+                    style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
                   ),
-                )
-              else
-                OmiButton.secondary(
-                  key: const Key('search_semantic_hint_download'),
-                  label: l10n.download,
-                  onPressed: _openDownload,
-                ),
-            ],
+                  if (sizeLine != null) ...[
+                    const SizedBox(height: OmiSpacing.xxs),
+                    Text(
+                      sizeLine,
+                      style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+                    ),
+                  ],
+                ],
+              );
+              final retryAction = _checkFailed || _failed || _needsRepair;
+              final action = _downloading
+                  ? LinearProgressIndicator(
+                      key: const Key('search_semantic_hint_progress'),
+                      value: _fraction > 0 ? _fraction : null,
+                      minHeight: 4,
+                    )
+                  : OmiButton.secondary(
+                      key: const Key('search_semantic_hint_download'),
+                      label: retryAction ? l10n.retry : l10n.download,
+                      expand: compact,
+                      onPressed: _checkFailed ? _check : _openDownload,
+                    );
+              final icon = Icon(
+                _checkFailed ? Icons.cloud_off_outlined : Icons.download_for_offline_outlined,
+                size: 18,
+                color: OmiColors.textSecondary,
+              );
+              if (compact) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        icon,
+                        const SizedBox(width: OmiSpacing.sm),
+                        Expanded(child: details),
+                      ],
+                    ),
+                    const SizedBox(height: OmiSpacing.sm),
+                    if (_downloading) SizedBox(height: 4, child: action) else action,
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  icon,
+                  const SizedBox(width: OmiSpacing.sm),
+                  Expanded(child: details),
+                  const SizedBox(width: OmiSpacing.sm),
+                  if (_downloading) SizedBox(width: 96, height: 4, child: action) else action,
+                ],
+              );
+            },
           ),
         ),
       ),

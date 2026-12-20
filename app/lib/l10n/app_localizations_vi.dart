@@ -16375,11 +16375,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Tải mô hình khi cần hoặc thêm khóa cho dịch vụ đám mây của bạn.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Dịch vụ nâng cao';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16392,10 +16391,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Đọc to';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Hỏi đáp và tóm tắt';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16446,7 +16445,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get providerKwsToggle => 'Nhận diện từ đánh thức';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Thiết lập sau và bắt đầu ghi âm';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16561,7 +16560,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Tìm kiếm thông minh';
 
   @override
   String get consentDataMessageLocal =>
@@ -16689,10 +16688,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get useHeadsetMicRecording => 'Ghi âm bằng tai nghe Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16801,4 +16796,72 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Bạn đang dùng phiên bản mới nhất';
+
+  @override
+  String get providerGuideTitle => 'Bật hỏi đáp và tóm tắt?';
+
+  @override
+  String get providerGuideIntro =>
+      'Có thể thiết lập chuyển giọng nói thành văn bản riêng. Nhận dạng giọng nói của hệ thống có thể dùng internet.';
+
+  @override
+  String get providerGuideLocal => 'Dùng điện thoại này';
+
+  @override
+  String get providerGuideLocalHint => 'Tạo điểm chính, việc cần làm và quyết định ngay trên thiết bị này.';
+
+  @override
+  String get providerGuideCloud => 'Dùng dịch vụ đám mây của tôi';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Dùng khóa API của riêng bạn. Văn bản liên quan sẽ được gửi đến nhà cung cấp bạn chọn.';
+
+  @override
+  String get providerGuideExample => 'Sau cuộc họp, hãy hỏi 小蜗 “Chúng ta đã quyết định gì?”';
+
+  @override
+  String get providerGuideChange => 'Thay đổi';
+
+  @override
+  String get providerGuideDownload => 'Tải xuống và bật';
+
+  @override
+  String get providerGuideCloudSetup => 'Thiết lập dịch vụ đám mây';
+
+  @override
+  String get providerModelLight => 'Bản nhẹ';
+
+  @override
+  String get providerModelStandard => 'Bản tiêu chuẩn';
+
+  @override
+  String get providerModelMoreMemory => 'Dùng nhiều bộ nhớ hơn';
+
+  @override
+  String get providerModelEngine => 'Công cụ suy luận';
+
+  @override
+  String get providerModelUseDefault => 'Dùng mô hình mặc định';
+
+  @override
+  String get providerNotEnabled => 'Không bật';
+
+  @override
+  String get providerUseLocal => 'Bật hỏi đáp và tóm tắt trên thiết bị';
+
+  @override
+  String get providerOptionalDownloads => 'Tải xuống tùy chọn';
+
+  @override
+  String get providerGuideReady => 'Đã bật hỏi đáp và tóm tắt';
+
+  @override
+  String get providerSetupHint => 'Khi chưa có mô hình, phần tóm tắt hằng ngày chỉ hiển thị tiêu đề bản ghi.';
+
+  @override
+  String get providerSearchModelHint => 'Tải xuống để tìm kiếm theo ý nghĩa. Nếu không, tìm kiếm sẽ dùng từ khóa.';
+
+  @override
+  String get providerSpeechModelHint => 'Để chuyển bản ghi thành văn bản, hãy tải xuống mô hình nhận dạng giọng nói.';
 }

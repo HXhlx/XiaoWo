@@ -16390,11 +16390,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Modelleri gerektiğinde indirin veya bulut hizmetiniz için bir anahtar ekleyin.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Gelişmiş hizmetler';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16407,10 +16406,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Sesli okuma';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Soru-cevap ve özetler';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16461,7 +16460,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get providerKwsToggle => 'Uyanma kelimesi algılama';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Daha sonra ayarla ve kayda başla';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16576,7 +16575,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Akıllı arama';
 
   @override
   String get consentDataMessageLocal =>
@@ -16705,10 +16704,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get useHeadsetMicRecording => 'Bluetooth kulaklıkla kaydet';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16817,4 +16812,73 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'En son sürümü kullanıyorsunuz';
+
+  @override
+  String get providerGuideTitle => 'Soru-cevap ve özetler açılsın mı?';
+
+  @override
+  String get providerGuideIntro =>
+      'Transkripsiyon ayrı olarak ayarlanabilir. Sistemin konuşma tanıması interneti kullanabilir.';
+
+  @override
+  String get providerGuideLocal => 'Bu telefonu kullan';
+
+  @override
+  String get providerGuideLocalHint => 'Ana noktaları, görevleri ve kararları bu cihazda oluştur.';
+
+  @override
+  String get providerGuideCloud => 'Kendi bulut hizmetimi kullan';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Kendi API anahtarınızı getirin. İlgili metin seçtiğiniz sağlayıcıya gönderilir.';
+
+  @override
+  String get providerGuideExample => 'Bir toplantıdan sonra 小蜗\'a sorun: “Ne karar verdik?”';
+
+  @override
+  String get providerGuideChange => 'Değiştir';
+
+  @override
+  String get providerGuideDownload => 'İndir ve etkinleştir';
+
+  @override
+  String get providerGuideCloudSetup => 'Bulut hizmetini ayarla';
+
+  @override
+  String get providerModelLight => 'Hafif';
+
+  @override
+  String get providerModelStandard => 'Standart';
+
+  @override
+  String get providerModelMoreMemory => 'Daha fazla bellek kullanır';
+
+  @override
+  String get providerModelEngine => 'Çıkarım motoru';
+
+  @override
+  String get providerModelUseDefault => 'Varsayılan modeli kullan';
+
+  @override
+  String get providerNotEnabled => 'Kapalı bırak';
+
+  @override
+  String get providerUseLocal => 'Soru-cevap ve özetleri cihazda etkinleştir';
+
+  @override
+  String get providerOptionalDownloads => 'İsteğe bağlı indirmeler';
+
+  @override
+  String get providerGuideReady => 'Soru-cevap ve özetler açık';
+
+  @override
+  String get providerSetupHint => 'Model olmadan günlük özetler yalnızca kayıt başlıklarını gösterir.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Anlama göre aramak için indirin. Aksi halde arama anahtar kelimeleri kullanır.';
+
+  @override
+  String get providerSpeechModelHint => 'Kayıtları metne dönüştürmek için bir konuşma tanıma modeli indirin.';
 }

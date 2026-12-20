@@ -16402,11 +16402,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Preuzmite modele po potrebi ili dodajte ključ za svoju cloud uslugu.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Napredne usluge';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16419,10 +16418,10 @@ class AppLocalizationsBs extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Čitanje naglas';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Pitanja i odgovori i sažeci';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16473,7 +16472,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get providerKwsToggle => 'Prepoznavanje budne riječi';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Podesi kasnije i počni snimati';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16588,7 +16587,7 @@ class AppLocalizationsBs extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Pametna pretraga';
 
   @override
   String get consentDataMessageLocal =>
@@ -16717,10 +16716,6 @@ class AppLocalizationsBs extends AppLocalizations {
   String get useHeadsetMicRecording => 'Snimanje putem Bluetooth slušalica';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16829,4 +16824,72 @@ class AppLocalizationsBs extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Imate najnoviju verziju';
+
+  @override
+  String get providerGuideTitle => 'Želite li uključiti pitanja i odgovore i sažetke?';
+
+  @override
+  String get providerGuideIntro =>
+      'Pretvaranje govora u tekst može se podesiti zasebno. Sistemsko prepoznavanje govora može koristiti internet.';
+
+  @override
+  String get providerGuideLocal => 'Koristi ovaj telefon';
+
+  @override
+  String get providerGuideLocalHint => 'Generiši ključne tačke, zadatke i odluke na ovom uređaju.';
+
+  @override
+  String get providerGuideCloud => 'Koristi moju cloud uslugu';
+
+  @override
+  String get providerGuideCloudHint => 'Koristite svoj API ključ. Relevantan tekst ide provajderu kojeg odaberete.';
+
+  @override
+  String get providerGuideExample => 'Nakon sastanka pitajte 小蜗 „Šta smo odlučili?“';
+
+  @override
+  String get providerGuideChange => 'Promijeni';
+
+  @override
+  String get providerGuideDownload => 'Preuzmi i omogući';
+
+  @override
+  String get providerGuideCloudSetup => 'Podesi cloud uslugu';
+
+  @override
+  String get providerModelLight => 'Lagana';
+
+  @override
+  String get providerModelStandard => 'Standardna';
+
+  @override
+  String get providerModelMoreMemory => 'Troši više memorije';
+
+  @override
+  String get providerModelEngine => 'Motor za zaključivanje';
+
+  @override
+  String get providerModelUseDefault => 'Koristi zadani model';
+
+  @override
+  String get providerNotEnabled => 'Ostavi isključeno';
+
+  @override
+  String get providerUseLocal => 'Omogući pitanja i odgovore i sažetke na uređaju';
+
+  @override
+  String get providerOptionalDownloads => 'Opcionalno preuzimanje';
+
+  @override
+  String get providerGuideReady => 'Pitanja i odgovori i sažeci su uključeni';
+
+  @override
+  String get providerSetupHint => 'Bez modela dnevni sažeci prikazuju samo naslove snimaka.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Preuzmite da biste pretraživali po značenju. U suprotnom pretraga koristi ključne riječi.';
+
+  @override
+  String get providerSpeechModelHint => 'Za pretvaranje snimaka u tekst preuzmite model za prepoznavanje govora.';
 }
