@@ -13,20 +13,9 @@ import 'package:omi/pages/settings/provider_llm_picker.dart' show providerDownlo
 import 'package:omi/ui/ui.dart';
 import 'package:omi/utils/l10n_extensions.dart';
 
-/// The one explicit "download the speech model" entry for a device that can
-/// record but has no usable ASR route.
-///
-/// The local fork downloads nothing by itself, and the live `/v4/listen` and
-/// `/v2/sync-local-files` routes skip the system recognizer, so a fresh install
-/// with no model and no cloud key would record words that never become text.
-/// This shows only in the `localFork && kEmbeddedLocalBackend` build, only when
-/// the saved ASR chain still names `local-sensevoice` and nothing on it is
-/// usable, and it never writes or downloads until the reader taps.
-///
-/// One tap queues the single SenseVoice model through [ModelBootstrap]: bytes
-/// already on disk skip the network and only re-register (the card then offers
-/// a repair, not a download), a failure is retried from the same button, and a
-/// result that lands after the page closed changes nothing here.
+/// Live and batch transcription skip the system recognizer.
+/// When the configured route has no usable provider, this widget offers SenseVoice.
+/// A tap starts the download or registers files already on disk.
 class SpeechModelOffer extends StatefulWidget {
   const SpeechModelOffer({super.key, this.enabled, this.bootstrap, this.apiClient, this.padding = EdgeInsets.zero});
 
