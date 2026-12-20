@@ -16083,10 +16083,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerCards => '供应商卡片';
 
   @override
-  String get providerCardsSubtitle => '每张卡片列出该供应商支持的全部服务，默认选择最新的模型。';
+  String get providerCardsSubtitle => '按需下载本机模型，或为云服务设置密钥。';
 
   @override
-  String get providerUnifiedChannel => '统一通道';
+  String get providerUnifiedChannel => '高级服务设置';
 
   @override
   String get providerUnifiedChannelSubtitle => '为每种服务选择供应商。这里只列出已激活的供应商。';
@@ -16098,10 +16098,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerCapabilityAsr => '语音转文字';
 
   @override
-  String get providerCapabilityTts => '文字转语音';
+  String get providerCapabilityTts => '语音朗读';
 
   @override
-  String get providerCapabilityLlm => '语言模型';
+  String get providerCapabilityLlm => '问答与总结';
 
   @override
   String get providerCapabilityRealtime => '实时语音';
@@ -16152,7 +16152,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerKwsToggle => '唤醒词检测';
 
   @override
-  String get localOnboardingProvidersSkip => '稍后设置';
+  String get localOnboardingProvidersSkip => '稍后设置，先录音';
 
   @override
   String get ownerVoiceprintTitle => '主人声纹';
@@ -16264,7 +16264,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get providerLocalCardSubtitle => '本机运行，模型按需下载。';
 
   @override
-  String get providerCapabilityEmbed => '嵌入';
+  String get providerCapabilityEmbed => '智能搜索';
 
   @override
   String get consentDataMessageLocal => '小蜗在您的设备上运行。对话、录音与个人信息默认保存在本设备。只有在「供应商卡片」中为某项服务启用云端供应商后，该服务处理的数据才会发送给该供应商。';
@@ -16390,9 +16390,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get useHeadsetMicRecording => '用蓝牙耳麦录音';
 
   @override
-  String get searchSemanticModelMissing => '没装语义搜索模型，聊天只能按关键词搜。请在「供应商卡片」下载「嵌入模型」。';
-
-  @override
   String get sensitiveConsentSectionTitle => '敏感信息授权管理';
 
   @override
@@ -16498,4 +16495,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateUpToDate => '已经是最新版本';
+
+  @override
+  String get providerGuideTitle => '要开启问答与总结吗？';
+
+  @override
+  String get providerGuideIntro => '录音转文字可单独设置。系统语音识别可能联网。';
+
+  @override
+  String get providerGuideLocal => '用这台手机';
+
+  @override
+  String get providerGuideLocalHint => '在本机生成要点、待办和决定。';
+
+  @override
+  String get providerGuideCloud => '用自己的云服务';
+
+  @override
+  String get providerGuideCloudHint => '需要自己的 API 密钥。相关文本会发给你选择的服务商。';
+
+  @override
+  String get providerGuideExample => '录完会，可以问小蜗“刚才定了哪些事？”';
+
+  @override
+  String get providerGuideChange => '更换';
+
+  @override
+  String get providerGuideDownload => '下载并启用';
+
+  @override
+  String get providerGuideCloudSetup => '设置云服务';
+
+  @override
+  String get providerModelLight => '轻量版';
+
+  @override
+  String get providerModelStandard => '标准版';
+
+  @override
+  String get providerModelMoreMemory => '需要更多内存';
+
+  @override
+  String get providerModelEngine => '推理引擎';
+
+  @override
+  String get providerModelUseDefault => '使用默认模型';
+
+  @override
+  String get providerNotEnabled => '暂不启用';
+
+  @override
+  String get providerUseLocal => '启用本机问答与总结';
+
+  @override
+  String get providerOptionalDownloads => '按需下载';
+
+  @override
+  String get providerGuideReady => '问答与总结已启用';
+
+  @override
+  String get providerSetupHint => '未启用时，每日总结只列出录音标题。';
+
+  @override
+  String get providerSearchModelHint => '下载后可以按意思搜索，否则只按关键词搜索。';
+
+  @override
+  String get providerSpeechModelHint => '要把录音转成文字，请下载语音模型。';
 }

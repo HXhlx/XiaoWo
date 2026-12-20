@@ -16368,10 +16368,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'প্রয়োজন অনুযায়ী মডেল ডাউনলোড করুন বা আপনার ক্লাউড পরিষেবার জন্য একটি কী যোগ করুন।';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'উন্নত পরিষেবা';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16384,10 +16384,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'জোরে পড়ে শোনান';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'প্রশ্নোত্তর ও সারসংক্ষেপ';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16438,7 +16438,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get providerKwsToggle => 'ওয়েক ওয়ার্ড শনাক্তকরণ';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'পরে সেট আপ করে রেকর্ডিং শুরু করুন';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16553,7 +16553,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'স্মার্ট সার্চ';
 
   @override
   String get consentDataMessageLocal =>
@@ -16681,10 +16681,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get useHeadsetMicRecording => 'ব্লুটুথ হেডসেট দিয়ে রেকর্ড করুন';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16793,4 +16789,72 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'আপনি সর্বশেষ সংস্করণ ব্যবহার করছেন';
+
+  @override
+  String get providerGuideTitle => 'প্রশ্নোত্তর ও সারসংক্ষেপ চালু করবেন?';
+
+  @override
+  String get providerGuideIntro =>
+      'লেখায় রূপান্তর আলাদাভাবে সেট করা যায়। সিস্টেমের বাক্‌স্বীকৃতি ইন্টারনেট ব্যবহার করতে পারে।';
+
+  @override
+  String get providerGuideLocal => 'এই ফোনটি ব্যবহার করুন';
+
+  @override
+  String get providerGuideLocalHint => 'এই ডিভাইসেই মূল বিষয়, কাজ ও সিদ্ধান্ত তৈরি করুন।';
+
+  @override
+  String get providerGuideCloud => 'আমার ক্লাউড পরিষেবা ব্যবহার করুন';
+
+  @override
+  String get providerGuideCloudHint =>
+      'নিজের API কী ব্যবহার করুন। সংশ্লিষ্ট লেখা আপনার বেছে নেওয়া সরবরাহকারীর কাছে যাবে।';
+
+  @override
+  String get providerGuideExample => 'মিটিং শেষে 小蜗-কে জিজ্ঞাসা করুন “আমরা কী সিদ্ধান্ত নিয়েছি?”';
+
+  @override
+  String get providerGuideChange => 'পরিবর্তন';
+
+  @override
+  String get providerGuideDownload => 'ডাউনলোড ও চালু করুন';
+
+  @override
+  String get providerGuideCloudSetup => 'ক্লাউড পরিষেবা সেট আপ করুন';
+
+  @override
+  String get providerModelLight => 'লাইট';
+
+  @override
+  String get providerModelStandard => 'স্ট্যান্ডার্ড';
+
+  @override
+  String get providerModelMoreMemory => 'বেশি মেমরি লাগে';
+
+  @override
+  String get providerModelEngine => 'ইনফারেন্স ইঞ্জিন';
+
+  @override
+  String get providerModelUseDefault => 'ডিফল্ট মডেল ব্যবহার করুন';
+
+  @override
+  String get providerNotEnabled => 'চালু না রাখুন';
+
+  @override
+  String get providerUseLocal => 'ডিভাইসেই প্রশ্নোত্তর ও সারসংক্ষেপ চালু করুন';
+
+  @override
+  String get providerOptionalDownloads => 'ঐচ্ছিক ডাউনলোড';
+
+  @override
+  String get providerGuideReady => 'প্রশ্নোত্তর ও সারসংক্ষেপ চালু আছে';
+
+  @override
+  String get providerSetupHint => 'মডেল না থাকলে দৈনিক সারসংক্ষেপে শুধু রেকর্ডিংয়ের শিরোনাম দেখায়।';
+
+  @override
+  String get providerSearchModelHint => 'অর্থ অনুযায়ী খুঁজতে ডাউনলোড করুন। নইলে খোঁজায় কীওয়ার্ড ব্যবহৃত হয়।';
+
+  @override
+  String get providerSpeechModelHint => 'রেকর্ডিংকে লেখায় রূপান্তর করতে একটি বাক্‌স্বীকৃতি মডেল ডাউনলোড করুন।';
 }

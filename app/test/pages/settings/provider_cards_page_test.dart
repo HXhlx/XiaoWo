@@ -8,6 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/backend/http/api/provider_settings.dart';
 import 'package:omi/l10n/app_localizations.dart';
+import 'package:omi/local_backend/embedded_backend.dart' show kEmbeddedLocalBackend;
+import 'package:omi/local_backend/local_llm_models.dart' as llm;
+import 'package:omi/local_backend/model_bootstrap.dart';
 import 'package:omi/local_backend/on_device_models.dart' as models;
 import 'package:omi/pages/settings/provider_cards_page.dart';
 import 'package:omi/ui/ui.dart';
@@ -41,6 +44,100 @@ Map<String, Object?> _channel(
       'requiresModel': requiresModel,
       'discoverable': false,
     };
+
+/// Minimal in-memory backend for the real guide host (local-llm + one cloud
+/// provider). Writes are recorded; setKey marks the provider active.
+({ProviderApi api, List<Map<String, dynamic>> saved, List<String> active}) _guideBackend() {
+  var document = <String, dynamic>{
+    'version': 1,
+    'accounts': [
+      {'id': 'local-llm'},
+    ],
+    'routing': {
+      'llm': {'primary': '', 'fallbacks': <String>[]},
+    },
+  };
+  final saved = <Map<String, dynamic>>[];
+  final active = <String>[];
+  final api = ProviderApi(send: (method, path, body) async {
+    http.Response json(Object data) => http.Response.bytes(
+          utf8.encode(jsonEncode(data)),
+          200,
+          headers: const {'content-type': 'application/json; charset=utf-8'},
+        );
+    if (method == 'PUT' && path == 'v1/provider/settings') {
+      final decoded = jsonDecode(body) as Map<String, dynamic>;
+      saved.add(decoded);
+      document = decoded;
+      return json(decoded);
+    }
+    if (method == 'PUT' && path == 'v1/provider/model') {
+      return json({'status': 'ok', 'activated': true});
+    }
+    if (method == 'PUT' && path == 'v1/provider/key') {
+      final decoded = jsonDecode(body) as Map<String, dynamic>;
+      final id = decoded['id'] as String? ?? '';
+      if (id.isNotEmpty && !active.contains(id)) active.add(id);
+      return json({'status': 'ok', 'activated': id.isNotEmpty});
+    }
+    final response = switch (path) {
+      'v1/provider/catalog' => {
+          'channels': [
+            _channel(
+              'local-llm',
+              '本地 LLM (端侧)',
+              capabilities: ['llm'],
+              requiresModel: true,
+              staticModels: {
+                'llm': [
+                  'edge-llama-qwen3.5-0.8b-q4_k_m',
+                  'cactus-qwen3.5-0.8b-int4',
+                  'edge-llama-qwen3.5-2b-q4_k_m',
+                  'cactus-qwen3.5-2b-int4',
+                ]
+              },
+            ),
+            _channel(
+              'minimax',
+              'MiniMax',
+              capabilities: ['llm'],
+              requiresKey: true,
+              staticModels: {
+                'llm': ['MiniMax-M3']
+              },
+            ),
+          ]
+        },
+      'v1/provider/settings' => document,
+      'v1/provider/active' => {'llm': List<String>.of(active)},
+      'v1/provider/flags' => <String, dynamic>{},
+      _ => <String, dynamic>{},
+    };
+    return json(response);
+  });
+  return (api: api, saved: saved, active: active);
+}
+
+Future<void> _openGuide(WidgetTester tester, ProviderApi api, ModelBootstrap bootstrap,
+    {VoidCallback? onContinue, VoidCallback? onSkip}) async {
+  await tester.pumpWidget(MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: Scaffold(
+      body: ProviderCardsView(
+        embedded: true,
+        apiClient: api,
+        bootstrap: bootstrap,
+        onContinue: onContinue ?? () {},
+        onSkip: onSkip ?? () {},
+      ),
+    ),
+  ));
+  for (var i = 0; i < 300 && find.byKey(const ValueKey('provider_guide')).evaluate().isEmpty; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+    await tester.pump();
+  }
+}
 
 void main() {
   testWidgets('local models collapse into one card with every local engine listed', (tester) async {
@@ -195,14 +292,27 @@ void main() {
 
     expect(find.byKey(const ValueKey('provider_local_asr')), findsOneWidget);
     expect(find.byKey(const ValueKey('provider_local_tts')), findsOneWidget);
-    expect(find.byKey(const ValueKey('provider_local_llm')), findsOneWidget);
+    expect(find.byKey(const ValueKey('provider_local_llm')), findsNothing);
+    expect(find.byKey(const ValueKey('provider_local_model_local-llm_llm')), findsOneWidget);
     expect(find.byKey(const ValueKey('provider_local_embed')), findsOneWidget);
+    // Embedded builds name the system voice and the short BGE label; other
+    // builds keep the catalog labels untouched.
+    if (kEmbeddedLocalBackend) {
+      expect(find.text('System Default'), findsWidgets);
+      expect(find.text('本地 TTS (speaches)'), findsNothing);
+      expect(find.text('BGE'), findsWidgets);
+      expect(find.text('本地嵌入 (bge)'), findsNothing);
+    } else {
+      expect(find.text('本地 TTS (speaches)'), findsWidgets);
+      expect(find.text('本地嵌入 (bge)'), findsWidgets);
+      expect(find.text('BGE'), findsNothing);
+    }
 
-    // Local utilities live in the same card; the KWS switch waits for its
-    // model download.
+    // Local utilities live in the same card; each missing model has its own
+    // download entry and the KWS switch still waits for its model.
     expect(find.text('本地唤醒词 (KWS)'), findsOneWidget);
     expect(find.text('说话人分离'), findsOneWidget);
-    expect(find.byKey(const ValueKey('provider_model_download_local-kws')), findsNothing);
+    expect(find.byKey(const ValueKey('provider_model_download_local-kws')), findsOneWidget);
     expect(find.byKey(const ValueKey('provider_flag_kws')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('provider_local_asr')));
@@ -212,7 +322,10 @@ void main() {
 
     await tester.tap(find.text('本地 ASR (SenseVoice)').last);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('provider_model_download_local-sensevoice')), findsNothing);
+    // A missing model on the selected local engine offers its own download.
+    expect(find.byKey(const ValueKey('provider_model_download_local-sensevoice')), findsOneWidget);
+    // The direct download button shows the known size before the tap.
+    expect(find.text('Download · 240 MB'), findsWidgets);
 
     // Picking an ASR engine persists the route immediately (D-B6-7): the PUT
     // reaches the fake without pressing Save. Before the fix only the button
@@ -227,7 +340,7 @@ void main() {
     // The local engine dropdown can be cleared back to "no local engine".
     await tester.tap(find.byKey(const ValueKey('provider_local_tts')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Clear selection').last);
+    await tester.tap(find.text('Leave Off').last);
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('MiniMax'));
@@ -338,15 +451,20 @@ void main() {
       await tester.pump();
     }
 
-    // The picked model is on disk, so nothing is pending.
+    // The picked model is on disk and active, so nothing is pending and the
+    // enable action is hidden.
     expect(find.byKey(const ValueKey('provider_models_download')), findsNothing);
+    expect(find.byKey(const ValueKey('provider_local_llm_enable')), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('provider_local_header')));
     await tester.pumpAndSettle();
 
-    // The card carries the model dropdown with all four entries.
+    // The card carries the one friendly model entry; the raw ids and the raw
+    // catalog label stay out of the settings UI.
+    expect(find.text('本地 LLM (端侧)'), findsNothing);
     final dropdown = find.byKey(const ValueKey('provider_local_model_local-llm_llm'));
     expect(dropdown, findsOneWidget);
+    expect(find.text('cactus-qwen3.5-0.8b-int4'), findsNothing);
     // A catalog entry without a downloader is not a choice: whisper's
     // 'base' and 'small' are never fetched, so the local card must not
     // offer them.
@@ -356,20 +474,28 @@ void main() {
     );
     await tester.tap(dropdown);
     await tester.pumpAndSettle();
-    for (final id in [
-      'edge-llama-qwen3.5-0.8b-q4_k_m',
-      'cactus-qwen3.5-0.8b-int4',
-      'edge-llama-qwen3.5-2b-q4_k_m',
-      'cactus-qwen3.5-2b-int4',
+    for (final key in [
+      'provider_llm_default',
+      'provider_llm_light',
+      'provider_llm_standard',
+      'provider_llm_edge',
+      'provider_llm_cactus',
+      'provider_llm_confirm',
     ]) {
-      expect(find.text(id), findsWidgets, reason: 'the dropdown lists $id');
+      expect(find.byKey(ValueKey(key)), findsOneWidget, reason: '$key is offered');
     }
 
-    // Picking another model drops the old download: the card is not ready
-    // any more, so its model is queued for download again.
-    await tester.tap(find.text('edge-llama-qwen3.5-2b-q4_k_m').last);
+    // Picking another model drops the old download: the entry is not ready
+    // any more and offers the explicit download-and-enable step instead of a
+    // silent queue.
+    await tester.tap(find.byKey(const ValueKey('provider_llm_standard')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('provider_models_download')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('provider_llm_edge')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('provider_llm_confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('provider_models_download')), findsNothing);
+    expect(find.byKey(const ValueKey('provider_local_llm_enable')), findsOneWidget);
 
     // The pick persists with the save.
     await tester.ensureVisible(find.byKey(const ValueKey('provider_cards_save')));
@@ -478,7 +604,11 @@ void main() {
     await openLocalCard();
     await tester.tap(find.byKey(const ValueKey('provider_local_model_local-llm_llm')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('edge-llama-qwen3.5-2b-q4_k_m').last);
+    await tester.tap(find.byKey(const ValueKey('provider_llm_standard')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('provider_llm_edge')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('provider_llm_confirm')));
     // No bottom Save tap: the pick itself must have written the document.
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
     await tester.pumpAndSettle();
@@ -498,5 +628,75 @@ void main() {
       reread.account('local-llm')!.selectedModels['llm'],
       'edge-llama-qwen3.5-2b-q4_k_m',
     );
+  });
+
+  testWidgets('an SDK cancellation the reader did not request is a failure, not enabled', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
+    await tester.binding.setSurfaceSize(const Size(1200, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final backend = _guideBackend();
+    final model = llm.kLocalLlmModels.first.id;
+    final bootstrap = ModelBootstrap(
+      ready: (id, m) async => false,
+      download: (id, m, onProgress) async => throw llm.LocalLlmDownloadCancelled(model),
+    );
+    await _openGuide(tester, backend.api, bootstrap);
+    expect(find.byKey(const ValueKey('provider_guide')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('provider_cards_continue')));
+    for (var i = 0; i < 200 && find.text('Try Again').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+
+    expect(find.text('Try Again'), findsOneWidget, reason: 'the failure is retryable');
+    expect(find.text('Q&A and summaries are on'), findsNothing);
+    expect(find.byKey(const ValueKey('provider_cards_skip')), findsOneWidget);
+    expect(backend.saved, isEmpty, reason: 'a failed download never writes the route');
+  });
+
+  testWidgets('cloud enable stores the key once and a second edit reuses it', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await SharedPreferencesUtil.init();
+    await tester.binding.setSurfaceSize(const Size(1200, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final backend = _guideBackend();
+    final bootstrap = ModelBootstrap(
+      ready: (id, m) async => true,
+      download: (id, m, onProgress) async => 100,
+    );
+    await _openGuide(tester, backend.api, bootstrap);
+    expect(find.byKey(const ValueKey('provider_guide')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('provider_guide_cloud')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('provider_cards_continue')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('provider_guide_cloud_key')), 'secret-key');
+    await tester.tap(find.byKey(const ValueKey('provider_guide_cloud_model')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('MiniMax-M3').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('provider_guide_cloud_confirm')));
+    for (var i = 0; i < 200 && backend.saved.isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+
+    expect(backend.saved, hasLength(1));
+    expect(backend.active, contains('minimax'));
+    expect(backend.saved.single.toString().contains('secret-key'), isFalse);
+    final accounts = (backend.saved.single['accounts'] as List).cast<Map<String, dynamic>>();
+    final minimax = accounts.firstWhere((a) => a['id'] == 'minimax');
+    expect((minimax['selectedModels'] as Map)['llm'], 'MiniMax-M3');
+
+    // Editing again reuses the stored credential: no key field, model kept.
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('provider_guide_cloud')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('provider_guide_cloud_key')), findsNothing);
+    expect(find.text('Activated'), findsOneWidget);
+    expect(find.text('MiniMax-M3'), findsWidgets);
   });
 }

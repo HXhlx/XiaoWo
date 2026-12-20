@@ -16423,11 +16423,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Download modellen wanneer nodig of voeg een sleutel toe voor je cloudservice.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Geavanceerde services';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16440,10 +16439,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Hardop voorlezen';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Vragen en antwoorden en samenvattingen';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16494,7 +16493,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get providerKwsToggle => 'Detectie van het activatiewoord';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Later instellen en beginnen met opnemen';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16609,7 +16608,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Slim zoeken';
 
   @override
   String get consentDataMessageLocal =>
@@ -16737,10 +16736,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get useHeadsetMicRecording => 'Opnemen met Bluetooth-headset';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16849,4 +16844,72 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'U hebt de nieuwste versie';
+
+  @override
+  String get providerGuideTitle => 'Vragen en antwoorden en samenvattingen inschakelen?';
+
+  @override
+  String get providerGuideIntro =>
+      'Transcriptie kan afzonderlijk worden ingesteld. Spraakherkenning van het systeem kan internet gebruiken.';
+
+  @override
+  String get providerGuideLocal => 'Deze telefoon gebruiken';
+
+  @override
+  String get providerGuideLocalHint => 'Genereer kernpunten, taken en beslissingen op dit apparaat.';
+
+  @override
+  String get providerGuideCloud => 'Mijn cloudservice gebruiken';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Gebruik uw eigen API-sleutel. Relevante tekst gaat naar de provider die u kiest.';
+
+  @override
+  String get providerGuideExample => 'Vraag 小蜗 na een vergadering: „Wat hebben we besloten?”';
+
+  @override
+  String get providerGuideChange => 'Wijzigen';
+
+  @override
+  String get providerGuideDownload => 'Downloaden en inschakelen';
+
+  @override
+  String get providerGuideCloudSetup => 'Cloudservice instellen';
+
+  @override
+  String get providerModelLight => 'Licht';
+
+  @override
+  String get providerModelStandard => 'Standaard';
+
+  @override
+  String get providerModelMoreMemory => 'Gebruikt meer geheugen';
+
+  @override
+  String get providerModelEngine => 'Inferentie-engine';
+
+  @override
+  String get providerModelUseDefault => 'Standaardmodel gebruiken';
+
+  @override
+  String get providerNotEnabled => 'Uitgeschakeld laten';
+
+  @override
+  String get providerUseLocal => 'Vragen en antwoorden en samenvattingen op het apparaat inschakelen';
+
+  @override
+  String get providerOptionalDownloads => 'Optionele downloads';
+
+  @override
+  String get providerGuideReady => 'Vragen en antwoorden en samenvattingen zijn ingeschakeld';
+
+  @override
+  String get providerSetupHint => 'Zonder model tonen dagelijkse samenvattingen alleen de titels van opnames.';
+
+  @override
+  String get providerSearchModelHint => 'Download om op betekenis te zoeken. Anders gebruikt zoeken trefwoorden.';
+
+  @override
+  String get providerSpeechModelHint => 'Download een spraakherkenningsmodel om opnames naar tekst om te zetten.';
 }

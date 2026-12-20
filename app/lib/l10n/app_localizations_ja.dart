@@ -16112,10 +16112,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerCards => 'プロバイダーカード';
 
   @override
-  String get providerCardsSubtitle => '各カードにはこのプロバイダーが提供するすべてのサービスが表示され、最新のモデルが既定で選ばれます。';
+  String get providerCardsSubtitle => '必要なモデルをダウンロードするか、クラウドサービスのキーを追加してください。';
 
   @override
-  String get providerUnifiedChannel => '統合チャネル';
+  String get providerUnifiedChannel => '詳細サービス設定';
 
   @override
   String get providerUnifiedChannelSubtitle => 'サービスごとに使用するプロバイダーを選択します。有効なプロバイダーのみ表示されます。';
@@ -16127,10 +16127,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerCapabilityAsr => '音声認識';
 
   @override
-  String get providerCapabilityTts => '音声合成';
+  String get providerCapabilityTts => '音読';
 
   @override
-  String get providerCapabilityLlm => '言語モデル';
+  String get providerCapabilityLlm => '質問と回答と要約';
 
   @override
   String get providerCapabilityRealtime => 'リアルタイム音声';
@@ -16181,7 +16181,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerKwsToggle => 'ウェイクワード検出';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'あとで設定して録音を始める';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16296,7 +16296,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get providerLocalCardSubtitle => 'この端末で動作します。モデルは必要時にダウンロードされます。';
 
   @override
-  String get providerCapabilityEmbed => '埋め込み';
+  String get providerCapabilityEmbed => 'スマート検索';
 
   @override
   String get consentDataMessageLocal =>
@@ -16423,10 +16423,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get useHeadsetMicRecording => 'Bluetoothヘッドセットで録音';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16535,4 +16531,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get updateUpToDate => '最新バージョンです';
+
+  @override
+  String get providerGuideTitle => '質問と回答、要約をオンにしますか？';
+
+  @override
+  String get providerGuideIntro => '文字起こしは個別に設定できます。システムの音声認識はインターネットを使用する場合があります。';
+
+  @override
+  String get providerGuideLocal => 'このスマートフォンを使う';
+
+  @override
+  String get providerGuideLocalHint => '要点、タスク、決定事項をこの端末で生成します。';
+
+  @override
+  String get providerGuideCloud => '自分のクラウドサービスを使う';
+
+  @override
+  String get providerGuideCloudHint => 'ご自身の API キーが必要です。関連するテキストは、選択したプロバイダーに送信されます。';
+
+  @override
+  String get providerGuideExample => '会議のあとに 小蜗 に「何を決めましたか？」と聞けます。';
+
+  @override
+  String get providerGuideChange => '変更';
+
+  @override
+  String get providerGuideDownload => 'ダウンロードして有効にする';
+
+  @override
+  String get providerGuideCloudSetup => 'クラウドサービスを設定';
+
+  @override
+  String get providerModelLight => '軽量版';
+
+  @override
+  String get providerModelStandard => '標準版';
+
+  @override
+  String get providerModelMoreMemory => 'より多くのメモリを使用します';
+
+  @override
+  String get providerModelEngine => '推論エンジン';
+
+  @override
+  String get providerModelUseDefault => 'デフォルトモデルを使う';
+
+  @override
+  String get providerNotEnabled => '今は有効にしない';
+
+  @override
+  String get providerUseLocal => '端末で質問と回答、要約を有効にする';
+
+  @override
+  String get providerOptionalDownloads => '必要なものをダウンロード';
+
+  @override
+  String get providerGuideReady => '質問と回答、要約がオンになりました';
+
+  @override
+  String get providerSetupHint => 'モデルがない場合、毎日の要約には録音のタイトルだけが表示されます。';
+
+  @override
+  String get providerSearchModelHint => 'ダウンロードすると意味で検索できます。ない場合はキーワードで検索します。';
+
+  @override
+  String get providerSpeechModelHint => '録音を文字にするには、音声認識モデルをダウンロードしてください。';
 }

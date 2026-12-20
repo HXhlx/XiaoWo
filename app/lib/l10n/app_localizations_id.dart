@@ -16389,11 +16389,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Unduh model sesuai kebutuhan atau tambahkan kunci untuk layanan cloud Anda.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Layanan Lanjutan';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16406,10 +16405,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Bacakan dengan Suara';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Tanya Jawab dan Ringkasan';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16460,7 +16459,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get providerKwsToggle => 'Deteksi kata bangun';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Atur Nanti dan Mulai Merekam';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16575,7 +16574,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Pencarian Cerdas';
 
   @override
   String get consentDataMessageLocal =>
@@ -16704,10 +16703,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get useHeadsetMicRecording => 'Rekam dengan headset Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16816,4 +16811,73 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Anda menggunakan versi terbaru';
+
+  @override
+  String get providerGuideTitle => 'Aktifkan tanya jawab dan ringkasan?';
+
+  @override
+  String get providerGuideIntro =>
+      'Transkripsi dapat diatur secara terpisah. Pengenalan suara sistem mungkin menggunakan internet.';
+
+  @override
+  String get providerGuideLocal => 'Gunakan Ponsel Ini';
+
+  @override
+  String get providerGuideLocalHint => 'Buat poin penting, tugas, dan keputusan di perangkat ini.';
+
+  @override
+  String get providerGuideCloud => 'Gunakan Layanan Cloud Saya';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Bawa kunci API Anda sendiri. Teks yang relevan dikirim ke penyedia yang Anda pilih.';
+
+  @override
+  String get providerGuideExample => 'Setelah rapat, tanyakan kepada 小蜗 “Apa yang kita putuskan?”';
+
+  @override
+  String get providerGuideChange => 'Ubah';
+
+  @override
+  String get providerGuideDownload => 'Unduh dan Aktifkan';
+
+  @override
+  String get providerGuideCloudSetup => 'Siapkan Layanan Cloud';
+
+  @override
+  String get providerModelLight => 'Ringan';
+
+  @override
+  String get providerModelStandard => 'Standar';
+
+  @override
+  String get providerModelMoreMemory => 'Memakai lebih banyak memori';
+
+  @override
+  String get providerModelEngine => 'Mesin Inferensi';
+
+  @override
+  String get providerModelUseDefault => 'Gunakan Model Default';
+
+  @override
+  String get providerNotEnabled => 'Biarkan Nonaktif';
+
+  @override
+  String get providerUseLocal => 'Aktifkan Tanya Jawab dan Ringkasan di Perangkat';
+
+  @override
+  String get providerOptionalDownloads => 'Unduhan Opsional';
+
+  @override
+  String get providerGuideReady => 'Tanya jawab dan ringkasan aktif';
+
+  @override
+  String get providerSetupHint => 'Tanpa model, ringkasan harian hanya menampilkan judul rekaman.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Unduh untuk mencari berdasarkan makna. Jika tidak, pencarian memakai kata kunci.';
+
+  @override
+  String get providerSpeechModelHint => 'Untuk mengubah rekaman menjadi teks, unduh model pengenalan suara.';
 }

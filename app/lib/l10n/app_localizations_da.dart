@@ -16370,11 +16370,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Download modeller efter behov, eller tilføj en nøgle til din cloudtjeneste.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Avancerede tjenester';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16387,10 +16386,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Læs højt';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Spørgsmål og svar og resuméer';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16441,7 +16440,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get providerKwsToggle => 'Registrering af vækkeord';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Opsæt senere og begynd at optage';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16556,7 +16555,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Smart søgning';
 
   @override
   String get consentDataMessageLocal =>
@@ -16684,10 +16683,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get useHeadsetMicRecording => 'Optag med Bluetooth-headset';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16796,4 +16791,71 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Du har den nyeste version';
+
+  @override
+  String get providerGuideTitle => 'Vil du slå spørgsmål og svar og resuméer til?';
+
+  @override
+  String get providerGuideIntro =>
+      'Transskribering kan indstilles separat. Systemets talegenkendelse kan bruge internettet.';
+
+  @override
+  String get providerGuideLocal => 'Brug denne telefon';
+
+  @override
+  String get providerGuideLocalHint => 'Generer hovedpunkter, opgaver og beslutninger på denne enhed.';
+
+  @override
+  String get providerGuideCloud => 'Brug min cloudtjeneste';
+
+  @override
+  String get providerGuideCloudHint => 'Medbring din egen API-nøgle. Relevant tekst sendes til den udbyder, du vælger.';
+
+  @override
+  String get providerGuideExample => 'Efter et møde kan du spørge 小蜗 „Hvad besluttede vi?“';
+
+  @override
+  String get providerGuideChange => 'Skift';
+
+  @override
+  String get providerGuideDownload => 'Download og aktivér';
+
+  @override
+  String get providerGuideCloudSetup => 'Opsæt cloudtjeneste';
+
+  @override
+  String get providerModelLight => 'Let';
+
+  @override
+  String get providerModelStandard => 'Standard';
+
+  @override
+  String get providerModelMoreMemory => 'Bruger mere hukommelse';
+
+  @override
+  String get providerModelEngine => 'Inferensmotor';
+
+  @override
+  String get providerModelUseDefault => 'Brug standardmodel';
+
+  @override
+  String get providerNotEnabled => 'Lad være slået fra';
+
+  @override
+  String get providerUseLocal => 'Aktivér spørgsmål og svar og resuméer på enheden';
+
+  @override
+  String get providerOptionalDownloads => 'Valgfrie downloads';
+
+  @override
+  String get providerGuideReady => 'Spørgsmål og svar og resuméer er slået til';
+
+  @override
+  String get providerSetupHint => 'Uden en model viser daglige resuméer kun optagelsernes titler.';
+
+  @override
+  String get providerSearchModelHint => 'Download for at søge efter betydning. Ellers bruger søgningen nøgleord.';
+
+  @override
+  String get providerSpeechModelHint => 'Hent en talegenkendelsesmodel for at omdanne optagelser til tekst.';
 }

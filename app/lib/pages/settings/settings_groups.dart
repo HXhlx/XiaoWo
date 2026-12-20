@@ -15,6 +15,7 @@ import 'package:omi/env/local_fork.dart' as env;
 import 'package:omi/models/stt_provider.dart';
 import 'package:omi/pages/settings/data_export.dart';
 import 'package:omi/pages/settings/settings_destinations.dart';
+import 'package:omi/pages/settings/speech_model_offer.dart';
 import 'package:omi/pages/settings/settings_search_index.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/appearance_provider.dart';
@@ -240,16 +241,31 @@ class _RecordingGroupPageState extends State<RecordingGroupPage> with _GroupRows
             ),
             row(SettingsDestination.providerCards, icon: FontAwesomeIcons.towerBroadcast, title: l10n.providerCards),
             // LOCAL ADAPT (local fork, Android): phone mic journals into the batch lane.
+            // Persistent phone-mic recording writes to that lane, whose backend
+            // route skips the system recognizer: the speech-model offer rides in
+            // the same group child, so hiding it leaves no gap or divider. The
+            // switch, pump and permissions are untouched.
             if (env.showsLocalRecordingToggles(
               localFork: env.localFork,
               isAndroid: PlatformService.isAndroid,
             ))
-              OmiSettingsRow.toggle(
-                key: const ValueKey('settings_row_phoneMicBatch'),
-                leading: const FaIcon(FontAwesomeIcons.microphone),
-                title: l10n.phoneMicRecording,
-                value: _prefs.phoneMicBatchEnabled,
-                onChanged: _setPhoneMicBatch,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  OmiSettingsRow.toggle(
+                    key: const ValueKey('settings_row_phoneMicBatch'),
+                    leading: const FaIcon(FontAwesomeIcons.microphone),
+                    title: l10n.phoneMicRecording,
+                    value: _prefs.phoneMicBatchEnabled,
+                    onChanged: _setPhoneMicBatch,
+                  ),
+                  if (_prefs.phoneMicBatchEnabled)
+                    const SpeechModelOffer(
+                      key: Key('settings_phone_mic_speech_model_offer'),
+                      padding: EdgeInsets.fromLTRB(OmiSpacing.md, 0, OmiSpacing.md, OmiSpacing.md),
+                    ),
+                ],
               ),
             // LOCAL ADAPT (local fork, Android): record through a Bluetooth headset's
             // microphone by default when one is connected (2026-12-09 owner decision).

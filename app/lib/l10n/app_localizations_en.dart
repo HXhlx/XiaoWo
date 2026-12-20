@@ -16354,11 +16354,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Download models as needed or add a key for your cloud service.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Advanced Services';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16371,10 +16370,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Read Aloud';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Q&A and Summaries';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16425,7 +16424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerKwsToggle => 'Wake word detection';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Set Up Later and Start Recording';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16540,7 +16539,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Smart Search';
 
   @override
   String get consentDataMessageLocal =>
@@ -16668,10 +16667,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useHeadsetMicRecording => 'Record with Bluetooth headset';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16780,4 +16775,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'You\'re on the latest version';
+
+  @override
+  String get providerGuideTitle => 'Turn on Q&A and summaries?';
+
+  @override
+  String get providerGuideIntro =>
+      'You can set up transcription separately. System speech recognition may use the internet.';
+
+  @override
+  String get providerGuideLocal => 'Use This Phone';
+
+  @override
+  String get providerGuideLocalHint => 'Generate key points, tasks, and decisions on this device.';
+
+  @override
+  String get providerGuideCloud => 'Use My Cloud Service';
+
+  @override
+  String get providerGuideCloudHint => 'Bring your own API key. Relevant text goes to the provider you choose.';
+
+  @override
+  String get providerGuideExample => 'After a meeting, ask 小蜗 “What did we decide?”';
+
+  @override
+  String get providerGuideChange => 'Change';
+
+  @override
+  String get providerGuideDownload => 'Download and Enable';
+
+  @override
+  String get providerGuideCloudSetup => 'Set Up Cloud Service';
+
+  @override
+  String get providerModelLight => 'Light';
+
+  @override
+  String get providerModelStandard => 'Standard';
+
+  @override
+  String get providerModelMoreMemory => 'Uses more memory';
+
+  @override
+  String get providerModelEngine => 'Inference Engine';
+
+  @override
+  String get providerModelUseDefault => 'Use Default Model';
+
+  @override
+  String get providerNotEnabled => 'Leave Off';
+
+  @override
+  String get providerUseLocal => 'Enable On-Device Q&A and Summaries';
+
+  @override
+  String get providerOptionalDownloads => 'Optional Downloads';
+
+  @override
+  String get providerGuideReady => 'Q&A and summaries are on';
+
+  @override
+  String get providerSetupHint => 'Without a model, daily recaps show only recording titles.';
+
+  @override
+  String get providerSearchModelHint => 'Download to search by meaning. Otherwise, search uses keywords.';
+
+  @override
+  String get providerSpeechModelHint => 'Download a speech model to turn recordings into text.';
 }

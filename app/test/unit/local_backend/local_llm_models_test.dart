@@ -2,12 +2,14 @@
 // test reaches into `src/` to keep the two lists in lockstep.
 // ignore_for_file: implementation_imports
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter_edge_ai/flutter_edge_ai.dart' show CancelToken;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -41,6 +43,58 @@ Uint8List _zip(Map<String, List<int>> members) {
     archive.addFile(ArchiveFile(entry.key, entry.value.length, entry.value));
   }
   return Uint8List.fromList(ZipEncoder().encode(archive));
+}
+
+/// Local fake for an abortable download: sends one chunk, then finishes only
+/// after the request's `abortTrigger` (or [gate]) fires. No network involved.
+class _StallClient extends http.BaseClient {
+  final List<Uri> sends = [];
+  final Completer<void> gate = Completer<void>();
+  final Completer<void> firstChunk = Completer<void>();
+  bool sawAbortTrigger = false;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    sends.add(request.url);
+    final aborted = request is http.Abortable ? request.abortTrigger : null;
+    sawAbortTrigger = aborted != null;
+    final controller = StreamController<List<int>>();
+    var closed = false;
+    void finish() {
+      if (closed) return;
+      closed = true;
+      controller.close();
+    }
+
+    aborted?.then((_) {
+      if (closed) return;
+      closed = true;
+      controller.addError(http.RequestAbortedException(request.url));
+      controller.close();
+    });
+    controller.onListen = () {
+      controller.add([1, 2, 3]);
+      if (!firstChunk.isCompleted) firstChunk.complete();
+      gate.future.then((_) {
+        if (closed) return;
+        controller.add([4]);
+        finish();
+      });
+    };
+    return http.StreamedResponse(controller.stream, 200, contentLength: 4);
+  }
+}
+
+class _SendClient extends http.BaseClient {
+  _SendClient(this.handler);
+  final Future<http.StreamedResponse> Function(http.BaseRequest request) handler;
+  final List<Uri> sends = [];
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    sends.add(request.url);
+    return handler(request);
+  }
 }
 
 void main() {
@@ -285,5 +339,225 @@ void main() {
     expect(payloadBytes, greaterThan(3072));
     expect(fits(bufferBytes(4)), isFalse);
     expect(fits(bufferBytes(CactusLlmBackend.responseBufferMultiplier)), isTrue);
+  });
+
+  group('cancellation', () {
+    LocalLlmModel modelWith(String slug, List<String> mirrors, List<int> body) => LocalLlmModel(
+          id: 'cactus-$slug',
+          engine: LocalLlmEngine.cactus,
+          contextSize: kLocalLlmContextSmall,
+          sizeBytes: body.length,
+          sha256: sha256.convert(body).toString(),
+          slug: slug,
+          mirrorUrls: mirrors,
+        );
+
+    test('a token cancelled before the first byte sends no request', () async {
+      final model = modelWith('cancel-pre', ['https://example.invalid/a.zip', 'https://example.invalid/b.zip'], [1, 2]);
+      final client = _StallClient();
+      final token = CancelToken()..cancel('test');
+      await expectLater(
+        downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client, cancelToken: token),
+        throwsA(isA<LocalLlmDownloadCancelled>()),
+      );
+      expect(client.sends, isEmpty);
+      expect((await cactusModelDir('cancel-pre')).existsSync(), isFalse);
+    });
+
+    test('cancelling mid-stream aborts the request and never tries the next mirror', () async {
+      final model = modelWith(
+        'cancel-mid',
+        ['https://example.invalid/first.zip', 'https://example.invalid/second.zip'],
+        [1, 2, 3, 4],
+      );
+      final client = _StallClient();
+      final token = CancelToken();
+      final progress = <double>[];
+      final future = downloadLocalLlmModelEntry(
+        model,
+        onProgress: progress.add,
+        client: client,
+        cancelToken: token,
+      );
+      await client.firstChunk.future;
+      token.cancel('user');
+      await expectLater(future.timeout(const Duration(seconds: 5)), throwsA(isA<LocalLlmDownloadCancelled>()));
+      expect(client.sawAbortTrigger, isTrue, reason: 'the request must be abortable');
+      expect(client.sends.map((u) => u.toString()), ['https://example.invalid/first.zip']);
+      expect(progress, isNot(contains(1)));
+      expect((await cactusModelDir('cancel-mid')).existsSync(), isFalse);
+      // The partial zip is cleaned up; only extracted weights would remain.
+      expect(
+        root.listSync().where((e) => e.path.contains('llm-cancel-mid-')),
+        isEmpty,
+      );
+    });
+
+    test('cancelling mid-stream keeps an existing install intact', () async {
+      final model = modelWith('cancel-keep', ['https://example.invalid/first.zip'], [1, 2, 3, 4]);
+      final dir = await cactusModelDir('cancel-keep');
+      await dir.create(recursive: true);
+      final kept = File('${dir.path}/layer_0.weights');
+      await kept.writeAsBytes([9, 9, 9]);
+      final client = _StallClient();
+      final token = CancelToken();
+      final future = downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client, cancelToken: token);
+      await client.firstChunk.future;
+      token.cancel('user');
+      await expectLater(future.timeout(const Duration(seconds: 5)), throwsA(isA<LocalLlmDownloadCancelled>()));
+      expect(kept.existsSync(), isTrue);
+      expect(kept.readAsBytesSync(), [9, 9, 9]);
+    });
+
+    test('an extraction failure leaves the existing install and no leftovers', () async {
+      // Valid checksum over bytes that are not a zip: fetch succeeds, extract
+      // throws. The old files must survive and no staging dir may remain.
+      final model = modelWith('cancel-extract-fail', ['https://example.invalid/bad.zip'], [1, 2, 3, 4]);
+      final dir = await cactusModelDir('cancel-extract-fail');
+      await dir.create(recursive: true);
+      final kept = File('${dir.path}/layer_0.weights');
+      await kept.writeAsBytes([9, 9, 9]);
+      final client = MockClient((request) async => http.Response.bytes([1, 2, 3, 4], 200));
+      await expectLater(
+        downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client),
+        throwsA(isA<LlmException>()),
+      );
+      expect(kept.readAsBytesSync(), [9, 9, 9]);
+      final parent = dir.parent;
+      expect(
+          parent.listSync().where((e) => e.path.split('/').last.startsWith('.xiaowo-cancel-extract-fail.')), isEmpty);
+    });
+
+    test('a successful download swaps a complete staging dir over the old install', () async {
+      final zip = _zip({
+        'layer_0.weights': [5, 6, 7],
+      });
+      final model = modelWith('cancel-swap', ['https://example.invalid/ok.zip'], zip);
+      final dir = await cactusModelDir('cancel-swap');
+      await dir.create(recursive: true);
+      final old = File('${dir.path}/old_only.bin');
+      await old.writeAsBytes([9]);
+      final client = MockClient((request) async => http.Response.bytes(zip, 200));
+
+      final bytes = await downloadLocalLlmModelEntry(
+        model,
+        onProgress: (_) {},
+        client: client,
+        cancelToken: CancelToken(),
+      );
+      expect(bytes, model.sizeBytes);
+      expect(File('${dir.path}/layer_0.weights').readAsBytesSync(), [5, 6, 7]);
+      expect(old.existsSync(), isFalse);
+      final parent = dir.parent;
+      expect(parent.listSync().where((e) => e.path.split('/').last.startsWith('.xiaowo-cancel-swap.')), isEmpty);
+    });
+
+    test('a cancel mid-stream leaves an existing install and no staging leftovers', () async {
+      final model = modelWith('cancel-keep-clean', ['https://example.invalid/first.zip'], [1, 2, 3, 4]);
+      final dir = await cactusModelDir('cancel-keep-clean');
+      await dir.create(recursive: true);
+      final kept = File('${dir.path}/layer_0.weights');
+      await kept.writeAsBytes([8, 8]);
+      final client = _StallClient();
+      final token = CancelToken();
+      final future = downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client, cancelToken: token);
+      await client.firstChunk.future;
+      token.cancel('user');
+      await expectLater(future.timeout(const Duration(seconds: 5)), throwsA(isA<LocalLlmDownloadCancelled>()));
+      expect(kept.readAsBytesSync(), [8, 8]);
+      expect(
+          dir.parent.listSync().where((e) => e.path.split('/').last.startsWith('.xiaowo-cancel-keep-clean.')), isEmpty);
+    });
+
+    test('an interrupted swap recovers the complete backup before downloading', () async {
+      final model = modelWith('cancel-recover', ['https://example.invalid/x.zip'], [1, 2]);
+      final target = await cactusModelDir('cancel-recover');
+      final backup = Directory('${target.parent.path}/.xiaowo-cancel-recover.old');
+      await backup.create(recursive: true);
+      await File('${backup.path}/layer_0.weights').writeAsBytes([7, 7]);
+      final staging = Directory('${target.parent.path}/.xiaowo-cancel-recover.staging');
+      await staging.create(recursive: true);
+      await File('${staging.path}/junk.bin').writeAsBytes([1]);
+      final client = MockClient((request) async => http.Response('boom', 500));
+
+      await expectLater(
+        downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client),
+        throwsA(isA<LlmException>()),
+      );
+      // The original complete install wins over the interrupted attempt.
+      expect(File('${target.path}/layer_0.weights').readAsBytesSync(), [7, 7]);
+      expect(staging.existsSync(), isFalse);
+      expect(backup.existsSync(), isFalse);
+    });
+
+    test('managed cleanup never touches another model directory', () async {
+      final model = modelWith('cancel-scope', ['https://example.invalid/x.zip'], [1]);
+      final root = (await cactusModelDir('cancel-scope')).parent;
+      final other = Directory('${root.path}/other-model');
+      await other.create(recursive: true);
+      final kept = File('${other.path}/layer_0.weights');
+      await kept.writeAsBytes([4, 4]);
+      final client = MockClient((request) async => http.Response('boom', 500));
+      await expectLater(
+        downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client),
+        throwsA(isA<LlmException>()),
+      );
+      expect(kept.readAsBytesSync(), [4, 4]);
+    });
+
+    test('an explicit delete removes the model and its managed working dirs', () async {
+      final model = modelWith('cancel-delete', ['https://example.invalid/x.zip'], [1]);
+      final target = await cactusModelDir('cancel-delete');
+      await target.create(recursive: true);
+      await File('${target.path}/layer_0.weights').writeAsBytes([1]);
+      final staging = Directory('${target.parent.path}/.xiaowo-cancel-delete.staging');
+      await staging.create(recursive: true);
+      await File('${staging.path}/junk.bin').writeAsBytes([1]);
+      final backup = Directory('${target.parent.path}/.xiaowo-cancel-delete.old');
+      await backup.create(recursive: true);
+      await File('${backup.path}/old.bin').writeAsBytes([1]);
+
+      await deleteLocalLlmModelEntry(model);
+      expect(target.existsSync(), isFalse);
+      expect(staging.existsSync(), isFalse);
+      expect(backup.existsSync(), isFalse);
+    });
+
+    test('a cancelled mirror failure never falls through to the next mirror', () async {
+      final model = modelWith(
+        'cancel-mirror-fail',
+        ['https://example.invalid/first.zip', 'https://example.invalid/second.zip'],
+        [1, 2],
+      );
+      final token = CancelToken();
+      final client = _SendClient((request) async {
+        token.cancel('user');
+        return http.StreamedResponse(const Stream<List<int>>.empty(), 500);
+      });
+      await expectLater(
+        downloadLocalLlmModelEntry(model, onProgress: (_) {}, client: client, cancelToken: token),
+        throwsA(isA<LocalLlmDownloadCancelled>()),
+      );
+      expect(client.sends.map((u) => u.toString()), ['https://example.invalid/first.zip']);
+    });
+
+    test('an uncancelled token downloads and extracts like the tokenless path', () async {
+      final zip = _zip({
+        'layer_0.weights': [1, 2, 3, 4],
+      });
+      final model = modelWith('cancel-ok', ['https://example.invalid/ok.zip'], zip);
+      final client = MockClient((request) async => http.Response.bytes(zip, 200));
+      final progress = <double>[];
+      final bytes = await downloadLocalLlmModelEntry(
+        model,
+        onProgress: progress.add,
+        client: client,
+        cancelToken: CancelToken(),
+      );
+      expect(bytes, model.sizeBytes);
+      expect(progress.last, 1);
+      final dir = await cactusModelDir('cancel-ok');
+      expect(File('${dir.path}/layer_0.weights').readAsBytesSync(), [1, 2, 3, 4]);
+    });
   });
 }

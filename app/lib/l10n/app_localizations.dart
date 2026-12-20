@@ -28770,13 +28770,13 @@ abstract class AppLocalizations {
   /// Provider cards page intro
   ///
   /// In en, this message translates to:
-  /// **'Each card lists every service this provider offers. The newest model is chosen by default.'**
+  /// **'Download models as needed or add a key for your cloud service.'**
   String get providerCardsSubtitle;
 
   /// Section title: pick one provider per service
   ///
   /// In en, this message translates to:
-  /// **'Unified channel'**
+  /// **'Advanced Services'**
   String get providerUnifiedChannel;
 
   /// Unified channel section intro
@@ -28800,13 +28800,13 @@ abstract class AppLocalizations {
   /// Provider capability label
   ///
   /// In en, this message translates to:
-  /// **'Text to speech'**
+  /// **'Read Aloud'**
   String get providerCapabilityTts;
 
   /// Provider capability label
   ///
   /// In en, this message translates to:
-  /// **'Language model'**
+  /// **'Q&A and Summaries'**
   String get providerCapabilityLlm;
 
   /// Provider capability label
@@ -28908,7 +28908,7 @@ abstract class AppLocalizations {
   /// No description provided for @localOnboardingProvidersSkip.
   ///
   /// In en, this message translates to:
-  /// **'Not now'**
+  /// **'Set Up Later and Start Recording'**
   String get localOnboardingProvidersSkip;
 
   /// No description provided for @ownerVoiceprintTitle.
@@ -29124,7 +29124,7 @@ abstract class AppLocalizations {
   /// Provider capability label
   ///
   /// In en, this message translates to:
-  /// **'Embedding'**
+  /// **'Smart Search'**
   String get providerCapabilityEmbed;
 
   /// Local-fork onboarding: data stays on device unless the user activates a cloud provider
@@ -29210,12 +29210,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record with Bluetooth headset'**
   String get useHeadsetMicRecording;
-
-  /// Shown when chat search falls back to keywords because the local-embed model is not installed
-  ///
-  /// In en, this message translates to:
-  /// **'Semantic search needs the on-device embedding model. Download it in Provider Cards.'**
-  String get searchSemanticModelMissing;
 
   /// Settings section title for sensitive personal information consent management
   ///
@@ -29402,6 +29396,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re on the latest version'**
   String get updateUpToDate;
+
+  /// No description provided for @providerGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Q&A and summaries?'**
+  String get providerGuideTitle;
+
+  /// No description provided for @providerGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set up transcription separately. System speech recognition may use the internet.'**
+  String get providerGuideIntro;
+
+  /// No description provided for @providerGuideLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Use This Phone'**
+  String get providerGuideLocal;
+
+  /// No description provided for @providerGuideLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate key points, tasks, and decisions on this device.'**
+  String get providerGuideLocalHint;
+
+  /// No description provided for @providerGuideCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Use My Cloud Service'**
+  String get providerGuideCloud;
+
+  /// No description provided for @providerGuideCloudHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your own API key. Relevant text goes to the provider you choose.'**
+  String get providerGuideCloudHint;
+
+  /// No description provided for @providerGuideExample.
+  ///
+  /// In en, this message translates to:
+  /// **'After a meeting, ask 小蜗 “What did we decide?”'**
+  String get providerGuideExample;
+
+  /// No description provided for @providerGuideChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get providerGuideChange;
+
+  /// No description provided for @providerGuideDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download and Enable'**
+  String get providerGuideDownload;
+
+  /// No description provided for @providerGuideCloudSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up Cloud Service'**
+  String get providerGuideCloudSetup;
+
+  /// No description provided for @providerModelLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get providerModelLight;
+
+  /// No description provided for @providerModelStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get providerModelStandard;
+
+  /// No description provided for @providerModelMoreMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses more memory'**
+  String get providerModelMoreMemory;
+
+  /// No description provided for @providerModelEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Inference Engine'**
+  String get providerModelEngine;
+
+  /// No description provided for @providerModelUseDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Default Model'**
+  String get providerModelUseDefault;
+
+  /// No description provided for @providerNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Off'**
+  String get providerNotEnabled;
+
+  /// No description provided for @providerUseLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable On-Device Q&A and Summaries'**
+  String get providerUseLocal;
+
+  /// No description provided for @providerOptionalDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional Downloads'**
+  String get providerOptionalDownloads;
+
+  /// No description provided for @providerGuideReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Q&A and summaries are on'**
+  String get providerGuideReady;
+
+  /// No description provided for @providerSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a model, daily recaps show only recording titles.'**
+  String get providerSetupHint;
+
+  /// No description provided for @providerSearchModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download to search by meaning. Otherwise, search uses keywords.'**
+  String get providerSearchModelHint;
+
+  /// No description provided for @providerSpeechModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a speech model to turn recordings into text.'**
+  String get providerSpeechModelHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

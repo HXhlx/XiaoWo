@@ -16416,10 +16416,10 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Lejupielādējiet modeļus pēc vajadzības vai pievienojiet atslēgu savam mākoņpakalpojumam.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Paplašinātie pakalpojumi';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16432,10 +16432,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Lasīšana skaļi';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Jautājumi un atbildes un kopsavilkumi';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16486,7 +16486,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get providerKwsToggle => 'Modināšanas vārda atpazīšana';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Iestatīt vēlāk un sākt ierakstīšanu';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16601,7 +16601,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Viedā meklēšana';
 
   @override
   String get consentDataMessageLocal =>
@@ -16729,10 +16729,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get useHeadsetMicRecording => 'Ierakstīt ar Bluetooth austiņām';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16841,4 +16837,73 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Jums ir jaunākā versija';
+
+  @override
+  String get providerGuideTitle => 'Vai ieslēgt jautājumus un atbildes un kopsavilkumus?';
+
+  @override
+  String get providerGuideIntro =>
+      'Runas pārveidošanu tekstā var iestatīt atsevišķi. Sistēmas runas atpazīšana var izmantot internetu.';
+
+  @override
+  String get providerGuideLocal => 'Izmantot šo tālruni';
+
+  @override
+  String get providerGuideLocalHint => 'Ģenerēt galvenos punktus, uzdevumus un lēmumus šajā ierīcē.';
+
+  @override
+  String get providerGuideCloud => 'Izmantot manu mākoņpakalpojumu';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Ievadiet savu API atslēgu. Attiecīgais teksts tiek nosūtīts jūsu izvēlētajam pakalpojumu sniedzējam.';
+
+  @override
+  String get providerGuideExample => 'Pēc sanāksmes pajautājiet 小蜗 „Ko mēs izlēmām?“';
+
+  @override
+  String get providerGuideChange => 'Mainīt';
+
+  @override
+  String get providerGuideDownload => 'Lejupielādēt un iespējot';
+
+  @override
+  String get providerGuideCloudSetup => 'Iestatīt mākoņpakalpojumu';
+
+  @override
+  String get providerModelLight => 'Vieglā';
+
+  @override
+  String get providerModelStandard => 'Standarta';
+
+  @override
+  String get providerModelMoreMemory => 'Patērē vairāk atmiņas';
+
+  @override
+  String get providerModelEngine => 'Secinājumu dzinējs';
+
+  @override
+  String get providerModelUseDefault => 'Izmantot noklusējuma modeli';
+
+  @override
+  String get providerNotEnabled => 'Atstāt izslēgtu';
+
+  @override
+  String get providerUseLocal => 'Iespējot jautājumus un atbildes un kopsavilkumus ierīcē';
+
+  @override
+  String get providerOptionalDownloads => 'Izvēles lejupielādes';
+
+  @override
+  String get providerGuideReady => 'Jautājumi un atbildes un kopsavilkumi ir iespējoti';
+
+  @override
+  String get providerSetupHint => 'Bez modeļa dienas kopsavilkumi rāda tikai ierakstu nosaukumus.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Lejupielādējiet, lai meklētu pēc nozīmes. Citādi meklēšana izmanto atslēgvārdus.';
+
+  @override
+  String get providerSpeechModelHint => 'Lai pārvērstu ierakstus tekstā, lejupielādējiet runas atpazīšanas modeli.';
 }

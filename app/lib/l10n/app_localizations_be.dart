@@ -16419,10 +16419,10 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Спампуйце мадэлі па меры неабходнасці або дадайце ключ для сваёй хмарнай службы.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Пашыраныя сэрвісы';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16435,10 +16435,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Чытанне ўголас';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Пытанні і адказы і зводкі';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16489,7 +16489,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get providerKwsToggle => 'Выяўленне ключавога слова';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Наладзіць пазней і пачаць запіс';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16604,7 +16604,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Разумны пошук';
 
   @override
   String get consentDataMessageLocal =>
@@ -16733,10 +16733,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get useHeadsetMicRecording => 'Запіс праз гарнітуру Bluetooth';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16845,4 +16841,71 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'У вас апошняя версія';
+
+  @override
+  String get providerGuideTitle => 'Уключыць пытанні і адказы і зводкі?';
+
+  @override
+  String get providerGuideIntro =>
+      'Пераўтварэнне гаворкі ў тэкст можна наладзіць асобна. Сістэмнае распазнаванне гаворкі можа выкарыстоўваць інтэрнэт.';
+
+  @override
+  String get providerGuideLocal => 'Выкарыстаць гэты тэлефон';
+
+  @override
+  String get providerGuideLocalHint => 'Ствараць ключавыя моманты, задачы і рашэнні на гэтай прыладзе.';
+
+  @override
+  String get providerGuideCloud => 'Выкарыстаць мой хмарны сэрвіс';
+
+  @override
+  String get providerGuideCloudHint => 'Ужывіце свой ключ API. Адпаведны тэкст пойдзе пастаўшчыку, якога вы абярэце.';
+
+  @override
+  String get providerGuideExample => 'Пасля сустрэчы спытайце ў 小蜗 «Што мы вырашылі?»';
+
+  @override
+  String get providerGuideChange => 'Змяніць';
+
+  @override
+  String get providerGuideDownload => 'Спампаваць і ўключыць';
+
+  @override
+  String get providerGuideCloudSetup => 'Наладзіць хмарны сэрвіс';
+
+  @override
+  String get providerModelLight => 'Лёгкая';
+
+  @override
+  String get providerModelStandard => 'Стандартная';
+
+  @override
+  String get providerModelMoreMemory => 'Патрабуе больш памяці';
+
+  @override
+  String get providerModelEngine => 'Рухавік вываду';
+
+  @override
+  String get providerModelUseDefault => 'Выкарыстаць прадвызначаную мадэль';
+
+  @override
+  String get providerNotEnabled => 'Не ўключаць';
+
+  @override
+  String get providerUseLocal => 'Уключыць пытанні і адказы і зводкі на прыладзе';
+
+  @override
+  String get providerOptionalDownloads => 'Дадатковыя спампоўкі';
+
+  @override
+  String get providerGuideReady => 'Пытанні і адказы і зводкі ўключаны';
+
+  @override
+  String get providerSetupHint => 'Без мадэлі штодзённыя зводкі паказваюць толькі назвы запісаў.';
+
+  @override
+  String get providerSearchModelHint => 'Спампуйце, каб шукаць па сэнсе. Інакш пошук ідзе па ключавых словах.';
+
+  @override
+  String get providerSpeechModelHint => 'Каб пераўтварыць запісы ў тэкст, спампуйце мадэль распазнавання гаворкі.';
 }

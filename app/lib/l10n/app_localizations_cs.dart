@@ -16376,11 +16376,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Stahujte modely podle potřeby nebo přidejte klíč ke své cloudové službě.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Pokročilé služby';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16393,10 +16392,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Předčítání nahlas';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Otázky a odpovědi a shrnutí';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16447,7 +16446,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get providerKwsToggle => 'Rozpoznání budícího slova';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Nastavit později a začít nahrávat';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16562,7 +16561,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Chytré hledání';
 
   @override
   String get consentDataMessageLocal =>
@@ -16690,10 +16689,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get useHeadsetMicRecording => 'Nahrávat přes Bluetooth headset';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16802,4 +16797,72 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Máte nejnovější verzi';
+
+  @override
+  String get providerGuideTitle => 'Zapnout otázky a odpovědi a shrnutí?';
+
+  @override
+  String get providerGuideIntro =>
+      'Přepis řeči na text lze nastavit samostatně. Systémové rozpoznávání řeči může používat internet.';
+
+  @override
+  String get providerGuideLocal => 'Použít tento telefon';
+
+  @override
+  String get providerGuideLocalHint => 'Generovat klíčové body, úkoly a rozhodnutí v tomto zařízení.';
+
+  @override
+  String get providerGuideCloud => 'Použít moji cloudovou službu';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Přineste si vlastní klíč API. Příslušný text odešle poskytovateli, kterého zvolíte.';
+
+  @override
+  String get providerGuideExample => 'Po schůzce se zeptejte 小蜗 „Co jsme rozhodli?“';
+
+  @override
+  String get providerGuideChange => 'Změnit';
+
+  @override
+  String get providerGuideDownload => 'Stáhnout a zapnout';
+
+  @override
+  String get providerGuideCloudSetup => 'Nastavit cloudovou službu';
+
+  @override
+  String get providerModelLight => 'Lehká';
+
+  @override
+  String get providerModelStandard => 'Standardní';
+
+  @override
+  String get providerModelMoreMemory => 'Spotřebuje více paměti';
+
+  @override
+  String get providerModelEngine => 'Inferenční engine';
+
+  @override
+  String get providerModelUseDefault => 'Použít výchozí model';
+
+  @override
+  String get providerNotEnabled => 'Nechat vypnuto';
+
+  @override
+  String get providerUseLocal => 'Zapnout otázky a odpovědi a shrnutí v zařízení';
+
+  @override
+  String get providerOptionalDownloads => 'Volitelná stažení';
+
+  @override
+  String get providerGuideReady => 'Otázky a odpovědi a shrnutí jsou zapnuté';
+
+  @override
+  String get providerSetupHint => 'Bez modelu denní shrnutí zobrazují jen názvy nahrávek.';
+
+  @override
+  String get providerSearchModelHint => 'Stáhněte pro hledání podle významu. Jinak hledání používá klíčová slova.';
+
+  @override
+  String get providerSpeechModelHint => 'Pro převod nahrávek na text si stáhněte model rozpoznávání řeči.';
 }

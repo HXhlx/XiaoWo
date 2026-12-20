@@ -16436,11 +16436,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'Изтегляйте модели според нуждите или добавете ключ за вашата облачна услуга.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Разширени услуги';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16453,10 +16452,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Четене на глас';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Въпроси и отговори и резюмета';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16507,7 +16506,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get providerKwsToggle => 'Разпознаване на будеща дума';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Настройка по-късно и започване на запис';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16622,7 +16621,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Умно търсене';
 
   @override
   String get consentDataMessageLocal =>
@@ -16750,10 +16749,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get useHeadsetMicRecording => 'Запис чрез Bluetooth слушалки';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16862,4 +16857,72 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Имате най-новата версия';
+
+  @override
+  String get providerGuideTitle => 'Да включим ли въпроси и отговори и резюмета?';
+
+  @override
+  String get providerGuideIntro =>
+      'Превръщането на реч в текст може да се настрои отделно. Системното разпознаване на реч може да използва интернет.';
+
+  @override
+  String get providerGuideLocal => 'Използване на този телефон';
+
+  @override
+  String get providerGuideLocalHint => 'Генериране на ключови точки, задачи и решения на това устройство.';
+
+  @override
+  String get providerGuideCloud => 'Използване на моята облачна услуга';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Използвайте свой API ключ. Съответният текст се изпраща на избрания от вас доставчик.';
+
+  @override
+  String get providerGuideExample => 'След среща попитайте 小蜗 „Какво решихме?“';
+
+  @override
+  String get providerGuideChange => 'Промяна';
+
+  @override
+  String get providerGuideDownload => 'Изтегляне и включване';
+
+  @override
+  String get providerGuideCloudSetup => 'Настройка на облачна услуга';
+
+  @override
+  String get providerModelLight => 'Лека';
+
+  @override
+  String get providerModelStandard => 'Стандартна';
+
+  @override
+  String get providerModelMoreMemory => 'Използва повече памет';
+
+  @override
+  String get providerModelEngine => 'Машина за изводи';
+
+  @override
+  String get providerModelUseDefault => 'Използване на модела по подразбиране';
+
+  @override
+  String get providerNotEnabled => 'Без включване';
+
+  @override
+  String get providerUseLocal => 'Включване на въпроси и отговори и резюмета на устройството';
+
+  @override
+  String get providerOptionalDownloads => 'Допълнителни изтегляния';
+
+  @override
+  String get providerGuideReady => 'Въпросите и отговорите и резюметата са включени';
+
+  @override
+  String get providerSetupHint => 'Без модел дневните резюмета показват само заглавията на записите.';
+
+  @override
+  String get providerSearchModelHint => 'Изтеглете, за да търсите по смисъл. Иначе търсенето използва ключови думи.';
+
+  @override
+  String get providerSpeechModelHint => 'За да превърнете записите в текст, изтеглете модел за разпознаване на реч.';
 }

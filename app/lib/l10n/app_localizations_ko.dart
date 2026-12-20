@@ -16120,10 +16120,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerCards => '공급자 카드';
 
   @override
-  String get providerCardsSubtitle => '각 카드에는 이 공급자가 제공하는 모든 서비스가 표시되며 최신 모델이 기본으로 선택됩니다.';
+  String get providerCardsSubtitle => '필요한 모델을 다운로드하거나 클라우드 서비스 키를 추가하세요.';
 
   @override
-  String get providerUnifiedChannel => '통합 채널';
+  String get providerUnifiedChannel => '고급 서비스';
 
   @override
   String get providerUnifiedChannelSubtitle => '서비스별로 사용할 공급자를 선택하세요. 활성화된 공급자만 표시됩니다.';
@@ -16135,10 +16135,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerCapabilityAsr => '음성 인식';
 
   @override
-  String get providerCapabilityTts => '음성 합성';
+  String get providerCapabilityTts => '소리 내어 읽기';
 
   @override
-  String get providerCapabilityLlm => '언어 모델';
+  String get providerCapabilityLlm => '질문과 답변 및 요약';
 
   @override
   String get providerCapabilityRealtime => '실시간 음성';
@@ -16189,7 +16189,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerKwsToggle => '웨이크 워드 감지';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => '나중에 설정하고 녹음 시작';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16304,7 +16304,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get providerLocalCardSubtitle => '이 기기에서 실행됩니다. 모델은 필요할 때 다운로드됩니다.';
 
   @override
-  String get providerCapabilityEmbed => '임베딩';
+  String get providerCapabilityEmbed => '스마트 검색';
 
   @override
   String get consentDataMessageLocal =>
@@ -16431,10 +16431,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get useHeadsetMicRecording => '블루투스 헤드셋으로 녹음';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16543,4 +16539,70 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get updateUpToDate => '최신 버전입니다';
+
+  @override
+  String get providerGuideTitle => '질문과 답변, 요약을 켤까요?';
+
+  @override
+  String get providerGuideIntro => '녹음을 글로 바꾸는 기능은 따로 설정할 수 있어요. 시스템 음성 인식은 인터넷을 사용할 수 있어요.';
+
+  @override
+  String get providerGuideLocal => '이 휴대폰 사용';
+
+  @override
+  String get providerGuideLocalHint => '이 기기에서 핵심 내용, 할 일, 결정 사항을 생성해요.';
+
+  @override
+  String get providerGuideCloud => '내 클라우드 서비스 사용';
+
+  @override
+  String get providerGuideCloudHint => '내 API 키를 사용해요. 관련 텍스트는 선택한 서비스 제공업체로 전송돼요.';
+
+  @override
+  String get providerGuideExample => '회의가 끝나면 小蜗에게 “무엇을 정했나요?”라고 물어보세요.';
+
+  @override
+  String get providerGuideChange => '변경';
+
+  @override
+  String get providerGuideDownload => '다운로드 및 사용';
+
+  @override
+  String get providerGuideCloudSetup => '클라우드 서비스 설정';
+
+  @override
+  String get providerModelLight => '라이트';
+
+  @override
+  String get providerModelStandard => '표준';
+
+  @override
+  String get providerModelMoreMemory => '메모리를 더 많이 사용해요';
+
+  @override
+  String get providerModelEngine => '추론 엔진';
+
+  @override
+  String get providerModelUseDefault => '기본 모델 사용';
+
+  @override
+  String get providerNotEnabled => '끄기';
+
+  @override
+  String get providerUseLocal => '기기에서 질문과 답변, 요약 사용';
+
+  @override
+  String get providerOptionalDownloads => '선택적 다운로드';
+
+  @override
+  String get providerGuideReady => '질문과 답변, 요약이 켜졌어요';
+
+  @override
+  String get providerSetupHint => '모델이 없으면 일일 요약에는 녹음 제목만 표시돼요.';
+
+  @override
+  String get providerSearchModelHint => '다운로드하면 의미로 검색할 수 있어요. 없으면 키워드로 검색해요.';
+
+  @override
+  String get providerSpeechModelHint => '녹음을 글로 바꾸려면 음성 인식 모델을 다운로드하세요.';
 }

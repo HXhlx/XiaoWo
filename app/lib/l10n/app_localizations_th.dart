@@ -16289,11 +16289,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get providerCards => 'Provider cards';
 
   @override
-  String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+  String get providerCardsSubtitle => 'ดาวน์โหลดโมเดลตามต้องการหรือเพิ่มคีย์สำหรับบริการคลาวด์ของคุณ';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'บริการขั้นสูง';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16306,10 +16305,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'อ่านออกเสียง';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'ถามตอบและสรุป';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16360,7 +16359,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get providerKwsToggle => 'การตรวจจับคำปลุก';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'ตั้งค่าภายหลังและเริ่มบันทึก';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16475,7 +16474,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'ค้นหาอัจฉริยะ';
 
   @override
   String get consentDataMessageLocal =>
@@ -16602,10 +16601,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get useHeadsetMicRecording => 'บันทึกด้วยหูฟังบลูทูธ';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16714,4 +16709,71 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'คุณใช้เวอร์ชันล่าสุดแล้ว';
+
+  @override
+  String get providerGuideTitle => 'เปิดใช้ถามตอบและสรุปไหม';
+
+  @override
+  String get providerGuideIntro =>
+      'การถอดเสียงเป็นข้อความสามารถตั้งค่าแยกต่างหากได้ การรู้จำเสียงของระบบอาจใช้อินเทอร์เน็ต';
+
+  @override
+  String get providerGuideLocal => 'ใช้โทรศัพท์เครื่องนี้';
+
+  @override
+  String get providerGuideLocalHint => 'สร้างประเด็นสำคัญ งาน และการตัดสินใจบนอุปกรณ์นี้';
+
+  @override
+  String get providerGuideCloud => 'ใช้บริการคลาวด์ของฉัน';
+
+  @override
+  String get providerGuideCloudHint => 'ใช้คีย์ API ของคุณเอง ข้อความที่เกี่ยวข้องจะส่งไปยังผู้ให้บริการที่คุณเลือก';
+
+  @override
+  String get providerGuideExample => 'หลังประชุมเสร็จ ถาม 小蜗 ว่า “เราตัดสินใจอะไรไว้?”';
+
+  @override
+  String get providerGuideChange => 'เปลี่ยน';
+
+  @override
+  String get providerGuideDownload => 'ดาวน์โหลดและเปิดใช้';
+
+  @override
+  String get providerGuideCloudSetup => 'ตั้งค่าบริการคลาวด์';
+
+  @override
+  String get providerModelLight => 'รุ่นเบา';
+
+  @override
+  String get providerModelStandard => 'รุ่นมาตรฐาน';
+
+  @override
+  String get providerModelMoreMemory => 'ใช้หน่วยความจำมากขึ้น';
+
+  @override
+  String get providerModelEngine => 'เอนจินการอนุมาน';
+
+  @override
+  String get providerModelUseDefault => 'ใช้โมเดลเริ่มต้น';
+
+  @override
+  String get providerNotEnabled => 'ยังไม่เปิดใช้';
+
+  @override
+  String get providerUseLocal => 'เปิดใช้ถามตอบและสรุปบนอุปกรณ์';
+
+  @override
+  String get providerOptionalDownloads => 'ดาวน์โหลดเพิ่มเติม';
+
+  @override
+  String get providerGuideReady => 'เปิดใช้ถามตอบและสรุปแล้ว';
+
+  @override
+  String get providerSetupHint => 'หากไม่มีโมเดล สรุปประจำวันจะแสดงเฉพาะชื่อการบันทึก';
+
+  @override
+  String get providerSearchModelHint => 'ดาวน์โหลดเพื่อค้นหาตามความหมาย มิฉะนั้นการค้นหาจะใช้คำสำคัญ';
+
+  @override
+  String get providerSpeechModelHint => 'หากต้องการเปลี่ยนเสียงบันทึกเป็นข้อความ โปรดดาวน์โหลดโมเดลรู้จำเสียง';
 }

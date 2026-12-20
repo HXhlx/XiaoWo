@@ -271,9 +271,18 @@ class ProviderApi {
   }
 
   /// Reports a completed on-device model download (size in bytes) so the
-  /// `requiresModel` card activates.
-  Future<bool> reportModelDownloaded(String id, int sizeBytes) async {
-    final res = await _call('PUT', 'v1/provider/model', jsonEncode({'id': id, 'sizeBytes': sizeBytes}));
+  /// `requiresModel` card activates. [model] names the exact model when the
+  /// card offers a choice (the local LLM card); omitting it keeps the
+  /// backend's catalog default.
+  Future<bool> reportModelDownloaded(String id, int sizeBytes, {String? model}) async {
+    final res = await _call(
+        'PUT',
+        'v1/provider/model',
+        jsonEncode({
+          'id': id,
+          'sizeBytes': sizeBytes,
+          if (model != null && model.isNotEmpty) 'model': model,
+        }));
     if (res.statusCode != 200) throw ProviderApiException(res.statusCode);
     final row = jsonDecode(res.body) as Map<String, dynamic>;
     _changed();

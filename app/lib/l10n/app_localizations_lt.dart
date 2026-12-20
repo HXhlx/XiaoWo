@@ -16408,10 +16408,10 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'Atsisiųskite modelius pagal poreikį arba pridėkite savo debesijos paslaugos raktą.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'Išplėstinės paslaugos';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16424,10 +16424,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'Skaitymas balsu';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'Klausimai ir atsakymai bei santraukos';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16478,7 +16478,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get providerKwsToggle => 'Pažadinimo žodžio atpažinimas';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'Nustatyti vėliau ir pradėti įrašymą';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16593,7 +16593,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'Išmanioji paieška';
 
   @override
   String get consentDataMessageLocal =>
@@ -16722,10 +16722,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get useHeadsetMicRecording => 'Įrašyti naudojant Bluetooth ausines';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16834,4 +16830,73 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'Naudojate naujausią versiją';
+
+  @override
+  String get providerGuideTitle => 'Įjungti klausimus ir atsakymus bei santraukas?';
+
+  @override
+  String get providerGuideIntro =>
+      'Kalbos keitimą tekstu galima nustatyti atskirai. Sistemos kalbos atpažinimas gali naudotis internetu.';
+
+  @override
+  String get providerGuideLocal => 'Naudoti šį telefoną';
+
+  @override
+  String get providerGuideLocalHint => 'Generuoti pagrindinius punktus, užduotis ir sprendimus šiame įrenginyje.';
+
+  @override
+  String get providerGuideCloud => 'Naudoti mano debesijos paslaugą';
+
+  @override
+  String get providerGuideCloudHint =>
+      'Pateikite savo API raktą. Susijęs tekstas siunčiamas jūsų pasirinktam teikėjui.';
+
+  @override
+  String get providerGuideExample => 'Po susitikimo paklauskite 小蜗 „Ką nusprendėme?“';
+
+  @override
+  String get providerGuideChange => 'Pakeisti';
+
+  @override
+  String get providerGuideDownload => 'Atsisiųsti ir įjungti';
+
+  @override
+  String get providerGuideCloudSetup => 'Nustatyti debesijos paslaugą';
+
+  @override
+  String get providerModelLight => 'Lengva';
+
+  @override
+  String get providerModelStandard => 'Standartinė';
+
+  @override
+  String get providerModelMoreMemory => 'Naudoja daugiau atminties';
+
+  @override
+  String get providerModelEngine => 'Išvedimo variklis';
+
+  @override
+  String get providerModelUseDefault => 'Naudoti numatytąjį modelį';
+
+  @override
+  String get providerNotEnabled => 'Palikti išjungtą';
+
+  @override
+  String get providerUseLocal => 'Įjungti klausimus ir atsakymus bei santraukas įrenginyje';
+
+  @override
+  String get providerOptionalDownloads => 'Pasirenkami atsisiuntimai';
+
+  @override
+  String get providerGuideReady => 'Klausimai ir atsakymai bei santraukos įjungti';
+
+  @override
+  String get providerSetupHint => 'Be modelio dienos santraukos rodo tik įrašų pavadinimus.';
+
+  @override
+  String get providerSearchModelHint =>
+      'Atsisiųskite, kad galėtumėte ieškoti pagal prasmę. Kitu atveju paieška naudoja raktinius žodžius.';
+
+  @override
+  String get providerSpeechModelHint => 'Norėdami įrašus paversti tekstu, atsisiųskite kalbos atpažinimo modelį.';
 }

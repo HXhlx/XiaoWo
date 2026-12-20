@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import 'package:omi/backend/preferences.dart';
 import 'package:omi/pages/capture/connect.dart';
+import 'package:omi/pages/settings/speech_model_offer.dart';
 import 'package:omi/pages/voice_profile/activation_capture.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/conversations_v3_provider.dart';
@@ -328,6 +329,13 @@ class _TeachVoiceViewState extends State<TeachVoiceView> {
             listening: _phase == _Phase.listening,
             source: l10n.firstMemoryListeningDevice,
           ),
+        // Only a real recording that is listening can be waiting on a missing
+        // speech model: not the demo or a fake capture, and not while a
+        // device, microphone or busy state still blocks the talk.
+        if (_phase == _Phase.listening && widget.capture == null && !DemoActivationCapture.enabled) ...[
+          const SizedBox(height: OmiSpacing.md),
+          const SpeechModelOffer(key: Key('first_memory_speech_model_offer')),
+        ],
       ],
       [
         const SizedBox(height: OmiSpacing.md),

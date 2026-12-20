@@ -20222,11 +20222,11 @@
     "@providerCards": {
         "description": "Settings row and page title for the provider cards page"
     },
-    "providerCardsSubtitle": "Each card lists every service this provider offers. The newest model is chosen by default.",
+    "providerCardsSubtitle": "Download models as needed or add a key for your cloud service.",
     "@providerCardsSubtitle": {
         "description": "Provider cards page intro"
     },
-    "providerUnifiedChannel": "Unified channel",
+    "providerUnifiedChannel": "Advanced Services",
     "@providerUnifiedChannel": {
         "description": "Section title: pick one provider per service"
     },
@@ -20242,11 +20242,11 @@
     "@providerCapabilityAsr": {
         "description": "Provider capability label"
     },
-    "providerCapabilityTts": "Text to speech",
+    "providerCapabilityTts": "Read Aloud",
     "@providerCapabilityTts": {
         "description": "Provider capability label"
     },
-    "providerCapabilityLlm": "Language model",
+    "providerCapabilityLlm": "Q&A and Summaries",
     "@providerCapabilityLlm": {
         "description": "Provider capability label"
     },
@@ -20299,7 +20299,7 @@
     "@providerKwsToggle": {
         "description": "Switch on the local-kws provider card. The keyword spotter is not wired into recording yet"
     },
-    "localOnboardingProvidersSkip": "Not now",
+    "localOnboardingProvidersSkip": "Set Up Later and Start Recording",
     "ownerVoiceprintTitle": "Owner voiceprint",
     "ownerVoiceprintIntro": "Read three short sentences. Audio stays on this device and is deleted after the voiceprint is computed.",
     "ownerVoiceprintPrompt1": "XiaoWo assistant, what day is it today?",
@@ -20367,7 +20367,7 @@
     "@providerLocalCardSubtitle": {
         "description": "Local models card intro"
     },
-    "providerCapabilityEmbed": "Embedding",
+    "providerCapabilityEmbed": "Smart Search",
     "@providerCapabilityEmbed": {
         "description": "Provider capability label"
     },
@@ -20425,10 +20425,6 @@
     "whisperBackupModelLabel": "Whisper backup model",
     "whisperBackupModelHint": "Pick a size other than tiny to transcribe with whisper instead.",
     "useHeadsetMicRecording": "Record with Bluetooth headset",
-    "searchSemanticModelMissing": "Semantic search needs the on-device embedding model. Download it in Provider Cards.",
-    "@searchSemanticModelMissing": {
-        "description": "Shown when chat search falls back to keywords because the local-embed model is not installed"
-    },
     "sensitiveConsentSectionTitle": "Sensitive Information Consent",
     "@sensitiveConsentSectionTitle": {
         "description": "Settings section title for sensitive personal information consent management"
@@ -20572,5 +20568,27 @@
     "updateUpToDate": "You're on the latest version",
     "@updateUpToDate": {
         "description": "Shown after a manual update check when the app is already the newest build."
-    }
+    },
+    "providerGuideTitle": "Turn on Q&A and summaries?",
+    "providerGuideIntro": "You can set up transcription separately. System speech recognition may use the internet.",
+    "providerGuideLocal": "Use This Phone",
+    "providerGuideLocalHint": "Generate key points, tasks, and decisions on this device.",
+    "providerGuideCloud": "Use My Cloud Service",
+    "providerGuideCloudHint": "Bring your own API key. Relevant text goes to the provider you choose.",
+    "providerGuideExample": "After a meeting, ask 小蜗 “What did we decide?”",
+    "providerGuideChange": "Change",
+    "providerGuideDownload": "Download and Enable",
+    "providerGuideCloudSetup": "Set Up Cloud Service",
+    "providerModelLight": "Light",
+    "providerModelStandard": "Standard",
+    "providerModelMoreMemory": "Uses more memory",
+    "providerModelEngine": "Inference Engine",
+    "providerModelUseDefault": "Use Default Model",
+    "providerNotEnabled": "Leave Off",
+    "providerUseLocal": "Enable On-Device Q&A and Summaries",
+    "providerOptionalDownloads": "Optional Downloads",
+    "providerGuideReady": "Q&A and summaries are on",
+    "providerSetupHint": "Without a model, daily recaps show only recording titles.",
+    "providerSearchModelHint": "Download to search by meaning. Otherwise, search uses keywords.",
+    "providerSpeechModelHint": "Download a speech model to turn recordings into text."
 }

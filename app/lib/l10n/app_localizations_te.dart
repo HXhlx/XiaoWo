@@ -16438,10 +16438,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get providerCardsSubtitle =>
-      'Each card lists every service this provider offers. The newest model is chosen by default.';
+      'అవసరమైనప్పుడు మోడల్‌లను డౌన్‌లోడ్ చేయండి లేదా మీ క్లౌడ్ సేవ కోసం కీని జోడించండి.';
 
   @override
-  String get providerUnifiedChannel => 'Unified channel';
+  String get providerUnifiedChannel => 'అధునాతన సేవలు';
 
   @override
   String get providerUnifiedChannelSubtitle =>
@@ -16454,10 +16454,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get providerCapabilityAsr => 'Speech to text';
 
   @override
-  String get providerCapabilityTts => 'Text to speech';
+  String get providerCapabilityTts => 'బిగ్గరగా చదవండి';
 
   @override
-  String get providerCapabilityLlm => 'Language model';
+  String get providerCapabilityLlm => 'ప్రశ్నోత్తరాలు మరియు సారాంశాలు';
 
   @override
   String get providerCapabilityRealtime => 'Realtime voice';
@@ -16508,7 +16508,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get providerKwsToggle => 'వేక్ వర్డ్ గుర్తింపు';
 
   @override
-  String get localOnboardingProvidersSkip => 'Not now';
+  String get localOnboardingProvidersSkip => 'తర్వాత సెట్ చేసి రికార్డింగ్ ప్రారంభించండి';
 
   @override
   String get ownerVoiceprintTitle => 'Owner voiceprint';
@@ -16623,7 +16623,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get providerLocalCardSubtitle => 'Runs on this device. Models download on demand.';
 
   @override
-  String get providerCapabilityEmbed => 'Embedding';
+  String get providerCapabilityEmbed => 'స్మార్ట్ శోధన';
 
   @override
   String get consentDataMessageLocal =>
@@ -16751,10 +16751,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get useHeadsetMicRecording => 'బ్లూటూత్ హెడ్‌సెట్‌తో రికార్డ్ చేయి';
 
   @override
-  String get searchSemanticModelMissing =>
-      'Semantic search needs the on-device embedding model. Download it in Provider Cards.';
-
-  @override
   String get sensitiveConsentSectionTitle => 'Sensitive Information Consent';
 
   @override
@@ -16863,4 +16859,72 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get updateUpToDate => 'మీరు తాజా వెర్షన్‌ను ఉపయోగిస్తున్నారు';
+
+  @override
+  String get providerGuideTitle => 'ప్రశ్నోత్తరాలు మరియు సారాంశాలను ఆన్ చేయాలా?';
+
+  @override
+  String get providerGuideIntro =>
+      'మాటను వచనంగా మార్చడాన్ని విడిగా సెట్ చేయవచ్చు. సిస్టమ్ వాక్ గుర్తింపు ఇంటర్నెట్‌ను ఉపయోగించవచ్చు.';
+
+  @override
+  String get providerGuideLocal => 'ఈ ఫోన్‌ను ఉపయోగించండి';
+
+  @override
+  String get providerGuideLocalHint => 'ఈ పరికరంలోనే ముఖ్య అంశాలు, పనులు మరియు నిర్ణయాలు సృష్టించండి.';
+
+  @override
+  String get providerGuideCloud => 'నా క్లౌడ్ సేవను ఉపయోగించండి';
+
+  @override
+  String get providerGuideCloudHint => 'మీ స్వంత API కీని తీసుకురండి. సంబంధిత వచనం మీరు ఎంచుకునే ప్రదాతకు వెళ్తుంది.';
+
+  @override
+  String get providerGuideExample => 'సమావేశం తర్వాత 小蜗ని అడగండి “మనం ఏమి నిర్ణయించుకున్నాం?”';
+
+  @override
+  String get providerGuideChange => 'మార్చండి';
+
+  @override
+  String get providerGuideDownload => 'డౌన్‌లోడ్ చేసి ఆన్ చేయండి';
+
+  @override
+  String get providerGuideCloudSetup => 'క్లౌడ్ సేవను సెట్ చేయండి';
+
+  @override
+  String get providerModelLight => 'లైట్';
+
+  @override
+  String get providerModelStandard => 'స్టాండర్డ్';
+
+  @override
+  String get providerModelMoreMemory => 'ఎక్కువ మెమరీని ఉపయోగిస్తుంది';
+
+  @override
+  String get providerModelEngine => 'ఇన్ఫరెన్స్ ఇంజిన్';
+
+  @override
+  String get providerModelUseDefault => 'డిఫాల్ట్ మోడల్‌ను ఉపయోగించండి';
+
+  @override
+  String get providerNotEnabled => 'ఆఫ్‌లో ఉంచండి';
+
+  @override
+  String get providerUseLocal => 'పరికరంలో ప్రశ్నోత్తరాలు మరియు సారాంశాలను ఆన్ చేయండి';
+
+  @override
+  String get providerOptionalDownloads => 'ఐచ్ఛిక డౌన్‌లోడ్‌లు';
+
+  @override
+  String get providerGuideReady => 'ప్రశ్నోత్తరాలు మరియు సారాంశాలు ఆన్‌లో ఉన్నాయి';
+
+  @override
+  String get providerSetupHint => 'మోడల్ లేకుండా రోజువారీ సారాంశాలు రికార్డింగ్‌ల శీర్షికలను మాత్రమే చూపుతాయి.';
+
+  @override
+  String get providerSearchModelHint =>
+      'అర్థం ఆధారంగా వెతకడానికి డౌన్‌లోడ్ చేయండి. లేకపోతే శోధన కీవర్డ్‌లను ఉపయోగిస్తుంది.';
+
+  @override
+  String get providerSpeechModelHint => 'రికార్డింగ్‌లను వచనంగా మార్చడానికి వాక్ గుర్తింపు మాడల్‌ను డౌన్‌లోడ్ చేయండి.';
 }

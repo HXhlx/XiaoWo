@@ -19,6 +19,7 @@ import 'package:omi/pages/conversation_capturing/widgets/speaker_suggestion_chip
 import 'package:omi/pages/conversation_detail/widgets/name_speaker_sheet.dart';
 import 'package:omi/pages/episodes/live_preview_transcript.dart';
 import 'package:omi/pages/on_device/on_phone_banner.dart';
+import 'package:omi/pages/settings/speech_model_offer.dart';
 import 'package:omi/pages/settings/transcription_settings_page.dart';
 import 'package:omi/providers/capture_provider.dart';
 import 'package:omi/providers/connectivity_provider.dart';
@@ -206,6 +207,20 @@ class _LiveTranscriptViewState extends State<LiveTranscriptView> {
             provider.segments.isEmpty &&
             provider.localSttFailure == null &&
             !showOnPhoneBanner(transcribingOnPhone: provider.transcribingOnPhone, usage: usage);
+        // Why the view is blank, and whether the only missing thing can be the
+        // speech model: the waiting state alone offers the download.
+        final emptyState = _liveCaptureEmptyState(
+          provider,
+          connectivity: connectivity,
+          usage: usage,
+          photoChannelActive: photoChannelActive,
+          transcriptionInterrupted: transcriptionInterrupted,
+        );
+        final waitingForTranscript = widget.held == null &&
+            provider.segments.isEmpty &&
+            provider.photos.isEmpty &&
+            !_showsLivePreview(provider) &&
+            emptyState.waiting;
         final view = Column(
           children: [
             const CaptureRecoveryStatus(),
@@ -238,17 +253,22 @@ class _LiveTranscriptViewState extends State<LiveTranscriptView> {
                         )
                       : provider.segments.isEmpty && provider.photos.isEmpty
                           ? Center(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(OmiSpacing.xxl, 50, OmiSpacing.xxl, 0),
-                                child: Text(
-                                  textAlign: TextAlign.center,
-                                  style: OmiType.subhead.copyWith(color: OmiColors.textSecondary),
-                                  _liveCaptureEmptyStateText(
-                                    provider,
-                                    connectivity: connectivity,
-                                    usage: usage,
-                                    photoChannelActive: photoChannelActive,
-                                    transcriptionInterrupted: transcriptionInterrupted,
+                              child: SingleChildScrollView(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(OmiSpacing.xxl, 50, OmiSpacing.xxl, 0),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        textAlign: TextAlign.center,
+                                        style: OmiType.subhead.copyWith(color: OmiColors.textSecondary),
+                                        emptyState.text,
+                                      ),
+                                      if (waitingForTranscript) ...[
+                                        const SizedBox(height: OmiSpacing.md),
+                                        const SpeechModelOffer(key: Key('live_transcript_speech_model_offer')),
+                                      ],
+                                    ],
                                   ),
                                 ),
                               ),
@@ -811,26 +831,35 @@ class _LiveTranscriptViewState extends State<LiveTranscriptView> {
   /// get the truthful unavailable line here instead of copy that promises a
   /// transcript while none can appear (#14473). An offline device is waiting
   /// on the network, and `interrupted` means the transcription socket dropped
-  /// and is reconnecting.
-  String _liveCaptureEmptyStateText(
+  /// and is reconnecting. [waiting] is true only for the last case, when a
+  /// missing speech model is the one thing that can still be offered.
+  ({String text, bool waiting}) _liveCaptureEmptyState(
     CaptureProvider provider, {
     required ConnectivityProvider connectivity,
     required UsageProvider usage,
     required bool photoChannelActive,
     required bool transcriptionInterrupted,
   }) {
-    if (!provider.pendantCaptureVerified) return '';
-    if (provider.localSttFailure != null) return context.l10n.transcriptionUnavailableRecordingSaved;
+    if (!provider.pendantCaptureVerified) return (text: '', waiting: false);
+    if (provider.localSttFailure != null) {
+      return (text: context.l10n.transcriptionUnavailableRecordingSaved, waiting: false);
+    }
     if (usage.isOutOfCredits && !provider.transcribingOnPhoneAtCap && !provider.transcribingOnPhone) {
-      return context.l10n.transcriptionUnavailableRecordingSaved;
+      return (text: context.l10n.transcriptionUnavailableRecordingSaved, waiting: false);
     }
     if (provider.terminalTranscriptionFailure != null) {
-      return context.l10n.transcriptionUnavailableRecordingContinues;
+      return (text: context.l10n.transcriptionUnavailableRecordingContinues, waiting: false);
     }
-    if (!connectivity.isConnected) return context.l10n.recordingOfflineTranscriptWillCatchUp;
-    if (transcriptionInterrupted) return context.l10n.transcriptionPausedReconnecting;
-    if (!photoChannelActive) return context.l10n.listeningTranscriptWillAppear;
-    return context.l10n.waitingForTranscriptOrPhotos;
+    if (!connectivity.isConnected) {
+      return (text: context.l10n.recordingOfflineTranscriptWillCatchUp, waiting: false);
+    }
+    if (transcriptionInterrupted) {
+      return (text: context.l10n.transcriptionPausedReconnecting, waiting: false);
+    }
+    return (
+      text: photoChannelActive ? context.l10n.waitingForTranscriptOrPhotos : context.l10n.listeningTranscriptWillAppear,
+      waiting: true,
+    );
   }
 
   /// Where the final transcript ends on the episode page: "Transcribed up to 9:28 AM", then one

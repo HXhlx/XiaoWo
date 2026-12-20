@@ -21,7 +21,8 @@ to it.
 Embedded deployments run inference in-process through on-device surfaces —
 whisper.cpp (`local-stt`/`local-whisper`), sherpa-onnx SenseVoice
 (`local-sensevoice`), system speech TTS (`local-tts`) and sherpa-onnx Melo
-(`local-tts-sherpa`), llama.cpp (`local-llm`), bge embeddings via
+(`local-tts-sherpa`), four Qwen3.5 0.8B/2B models through Edge AI's llama.cpp
+backend (the default) or Cactus on Android arm64 (`local-llm`), bge embeddings via
 onnxruntime_v2 (`local-embed`), plus the two `/v4/listen` processors:
 sherpa-onnx speaker diarization (`local-diar`) and streaming GTCRN denoise
 (`local-denoise`). All are injected through `LocalBackendServer.start`.
