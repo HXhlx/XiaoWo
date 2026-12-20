@@ -247,8 +247,10 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> with WidgetsB
         return l10n.onboardingMicrophoneRequired;
       case 'mic_busy':
         return l10n.voiceProfileRecordingInProgress;
+      case OwnerVoiceprintController.errorRecordingFailed:
+        return l10n.couldNotStartRecording;
       default:
-        return l10n.somethingWentWrongTryAgain;
+        return l10n.processingFailed;
     }
   }
 
@@ -278,7 +280,7 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> with WidgetsB
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      OmiFeedback.error(context, context.l10n.somethingWentWrongTryAgain);
+      OmiFeedback.error(context, context.l10n.memoryReviewSaveFailed);
       return;
     }
     if (mounted) await widget.onDone();
@@ -440,7 +442,9 @@ class _OwnerVoiceprintStepState extends State<OwnerVoiceprintStep> with WidgetsB
           const SizedBox(height: OmiSpacing.lg),
           OmiButton(
             key: const ValueKey('voiceprint_finish'),
-            label: l10n.ownerVoiceprintFinish,
+            label: _controller.error == OwnerVoiceprintController.errorComputeFailed
+                ? l10n.retry
+                : l10n.ownerVoiceprintFinish,
             expand: true,
             onPressed: saved < OwnerVoiceprintController.promptCount || _saving ? null : _finish,
           ),

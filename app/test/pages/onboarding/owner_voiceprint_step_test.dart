@@ -551,6 +551,19 @@ void main() {
     expect(find.byKey(const ValueKey('voiceprint_prompt_0')), findsOneWidget);
   });
 
+  testWidgets('a failed start names the cause without a generic message', (tester) async {
+    final controller = OwnerVoiceprintController(
+      startMic: (_) async => throw StateError('hardware not ready'),
+      stopMic: () {},
+    );
+    await _pumpStateEn(tester, _readyStep(controller: controller));
+    await tester.tap(find.byKey(const ValueKey('voiceprint_record')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const ValueKey('voiceprint_error'))).data, "Couldn't start recording.");
+    expect(find.byKey(const ValueKey('voiceprint_prompt_0')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const ValueKey('voiceprint_take_progress'))).data, 'Recorded 0 of 3');
+  });
+
   testWidgets('recording shows real whole-second progress and a usable take advances', (tester) async {
     void Function(Uint8List)? feed;
     await _pumpStateEn(
@@ -699,12 +712,34 @@ void main() {
   });
 
   testWidgets('a failed embedding keeps the takes and leaves finish retryable', (tester) async {
+    final root = Directory.systemTemp.createTempSync('voiceprint_step_retry_test');
+    final previousPaths = PathProviderPlatform.instance;
+    PathProviderPlatform.instance = _SupportPath(root.path);
+    addTearDown(() async {
+      await deleteOwnerVoiceprint();
+      PathProviderPlatform.instance = previousPaths;
+      root.deleteSync(recursive: true);
+    });
     void Function(Uint8List)? feed;
+    var done = 0;
+    var computes = 0;
     final controller = _controllerWithFeed(
       (onPcm) => feed = onPcm,
-      compute: (_) async => throw StateError('model weights unavailable at /secret/path'),
+      compute: (_) async {
+        computes++;
+        if (computes == 1) throw StateError('model weights unavailable at /secret/path');
+        return _fakeVoiceprint();
+      },
     );
-    await _pumpStateEn(tester, _readyStep(controller: controller));
+    await _pumpStateEn(
+      tester,
+      _readyStep(
+        controller: controller,
+        onDone: () async {
+          done++;
+        },
+      ),
+    );
     for (var i = 0; i < 3; i++) {
       await tester.tap(find.byKey(const ValueKey('voiceprint_record')));
       await tester.pump();
@@ -714,11 +749,23 @@ void main() {
     }
     await tester.tap(find.byKey(const ValueKey('voiceprint_finish')));
     await tester.pumpAndSettle();
-    expect(tester.widget<Text>(find.byKey(const ValueKey('voiceprint_error'))).data,
-        'Something went wrong! Please try again later.');
+    expect(tester.widget<Text>(find.byKey(const ValueKey('voiceprint_error'))).data, 'Processing Failed');
+    expect(tester.widget<OmiButton>(find.byKey(const ValueKey('voiceprint_finish'))).label, 'Try Again');
     expect(tester.widget<OmiButton>(find.byKey(const ValueKey('voiceprint_finish'))).onPressed, isNotNull,
         reason: 'a failed compute must leave the finish action retryable');
     expect(tester.widget<Text>(find.byKey(const ValueKey('voiceprint_take_progress'))).data, 'Recorded 3 of 3');
+    expect(controller.samples, hasLength(3), reason: 'the three takes survive a failed compute');
+
+    final retry = tester.widget<OmiButton>(find.byKey(const ValueKey('voiceprint_finish'))).onPressed!;
+    await tester.runAsync(() async {
+      await retry();
+    });
+    await tester.pump();
+    expect(computes, 2, reason: 'the retry recomputes');
+    expect(done, 1, reason: 'a successful retry completes the step');
+    expect(controller.error, isNull);
+    expect(tester.widget<OmiButton>(find.byKey(const ValueKey('voiceprint_finish'))).label, 'Finish');
+    expect(SharedPreferencesUtil().ownerVoiceprintRecorded, isTrue);
   });
 
   testWidgets('the production step asks for consent before it touches the microphone', (tester) async {
