@@ -584,11 +584,20 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
     });
   }
 
+  /// Persists a route decision now (D-B6-7), so leaving the page or a system
+  /// back cannot silently discard it. A pick promotes [channelId] and keeps the
+  /// old primary and backups; an empty pick removes the whole chain. The saved
+  /// document is written back only while it is still the current draft, so a
+  /// newer edit is never overwritten.
   Future<void> _setRoute(String cap, String channelId) async {
     final draft = _draft;
     if (draft == null) return;
     final routes = Map<String, api.RouteChain>.of(draft.routing);
-    routes[cap] = promoteRoute(draft.routing[cap], channelId);
+    if (channelId.isEmpty) {
+      routes.remove(cap);
+    } else {
+      routes[cap] = promoteRoute(draft.routing[cap], channelId);
+    }
     final nextDraft = api.ProviderSettings(
       version: draft.version,
       accounts: draft.accounts,
@@ -598,10 +607,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       _draftRevision++;
       _draft = nextDraft;
     });
-    // A route change is itself the user's decision: persist it now so leaving
-    // the page (or a system back) cannot silently discard it the way it did
-    // before the D-B6-7 fix. The saved document is written back only while it
-    // is still the current draft, so a newer edit is never overwritten.
     try {
       final saved = await _api.saveSettings(nextDraft);
       if (!mounted || !identical(_draft, nextDraft)) return;
@@ -610,31 +615,6 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
       // Keep the in-memory choice; the bottom Save button is still the
       // fallback to persist it. Do not drop the page over a transient save
       // failure.
-      if (!mounted) return;
-      OmiFeedback.error(context, context.l10n.providerSaveFailed);
-    }
-  }
-
-  Future<void> _clearRoute(String cap) async {
-    final draft = _draft;
-    if (draft == null) return;
-    final routes = Map<String, api.RouteChain>.of(draft.routing)..remove(cap);
-    final nextDraft = api.ProviderSettings(
-      version: draft.version,
-      accounts: draft.accounts,
-      routing: routes,
-    );
-    setState(() {
-      _draftRevision++;
-      _draft = nextDraft;
-    });
-    // Clearing a route is a decision of its own (D-B6-7): persist it now like
-    // a route pick, without rewriting a newer draft that landed meanwhile.
-    try {
-      final saved = await _api.saveSettings(nextDraft);
-      if (!mounted || !identical(_draft, nextDraft)) return;
-      setState(() => _draft = saved);
-    } catch (_) {
       if (!mounted) return;
       OmiFeedback.error(context, context.l10n.providerSaveFailed);
     }
@@ -947,7 +927,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
             onChanged: (v) {
               if (v == null) return;
               if (v.isEmpty) {
-                unawaited(_clearRoute(cap));
+                unawaited(_setRoute(cap, ''));
               } else {
                 _selectLocalEngine(cap, v);
               }
@@ -982,90 +962,18 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
   Widget _localLlmRow(api.ProviderSettings draft) {
     final channel = _channelOf('local-llm');
     if (channel == null || !channel.capabilities.contains('llm')) return const SizedBox.shrink();
-    final account = draft.account('local-llm');
-    final selected = account?.selectedModels['llm'] ?? '';
-    final model = llm.localLlmModelOrFallback(selected);
+    final selected = draft.account('local-llm')?.selectedModels['llm'] ?? '';
     final ready = _modelReady.contains('local-llm');
     final routeActive = draft.routing['llm']?.primary == 'local-llm';
     final backendActive = (_active['llm'] ?? const <String>[]).contains('local-llm');
-    final active = ready && routeActive && backendActive;
-    final busy = _enablingLocal;
-    final status = ready
-        ? (active ? context.l10n.providerGuideReady : context.l10n.providerNotEnabled)
-        : context.l10n.providerModelNotDownloaded;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: OmiSpacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.providerCapabilityLlm,
-            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
-          ),
-          const SizedBox(height: OmiSpacing.xxs),
-          Material(
-            color: OmiColors.surface2,
-            borderRadius: OmiRadius.mdAll,
-            child: InkWell(
-              key: const ValueKey('provider_local_model_local-llm_llm'),
-              borderRadius: OmiRadius.mdAll,
-              onTap: busy ? null : () => _pickLocalLlmModel(selected),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: kOmiMinTapTarget),
-                padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.md, vertical: OmiSpacing.sm),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            localLlmLabel(context, model.id),
-                            style: OmiType.body,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '${providerDownloadSize(model.sizeBytes)} · $status',
-                            style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: OmiSpacing.sm),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(minWidth: kOmiMinTapTarget, maxWidth: 96),
-                      child: Text(
-                        context.l10n.providerGuideChange,
-                        textAlign: TextAlign.end,
-                        softWrap: true,
-                        style: OmiType.subhead.copyWith(color: OmiColors.textPrimary),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (busy) ...[
-            const SizedBox(height: OmiSpacing.xs),
-            LinearProgressIndicator(
-              key: const ValueKey('provider_local_llm_progress'),
-              value: _localProgress,
-              minHeight: 4,
-            ),
-          ] else if (!active || !ready) ...[
-            const SizedBox(height: OmiSpacing.xs),
-            OmiButton(
-              key: const ValueKey('provider_local_llm_enable'),
-              label: ready ? context.l10n.providerUseLocal : context.l10n.providerGuideDownload,
-              variant: OmiButtonVariant.secondary,
-              expand: true,
-              maxLines: null,
-              onPressed: () => _enableLocalLlm(model.id),
-            ),
-          ],
-        ],
-      ),
+    return LocalLlmSettingsRow(
+      selectedId: selected,
+      ready: ready,
+      active: ready && routeActive && backendActive,
+      busy: _enablingLocal,
+      progress: _localProgress,
+      onPick: _pickLocalLlmModel,
+      onEnable: _enableLocalLlm,
     );
   }
 
@@ -1565,12 +1473,7 @@ class _ProviderCardsViewState extends State<ProviderCardsView> {
                   ),
               ],
               onChanged: (v) {
-                if (v == null) return;
-                if (v.isEmpty) {
-                  unawaited(_clearRoute(cap));
-                } else {
-                  unawaited(_setRoute(cap, v));
-                }
+                if (v != null) unawaited(_setRoute(cap, v));
               },
             ),
         ],

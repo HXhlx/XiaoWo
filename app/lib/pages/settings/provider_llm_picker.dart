@@ -27,6 +27,125 @@ String providerDownloadSize(int bytes) {
   return '${(bytes / 1000000).round()} MB';
 }
 
+/// The local question-answering row on the provider cards: the picked model
+/// (friendly name, never the raw id), its size and download state, and one
+/// explicit action that downloads that exact model and switches the route.
+class LocalLlmSettingsRow extends StatelessWidget {
+  const LocalLlmSettingsRow({
+    super.key,
+    required this.selectedId,
+    required this.ready,
+    required this.active,
+    required this.busy,
+    required this.progress,
+    required this.onPick,
+    required this.onEnable,
+  });
+
+  /// The saved pick; empty means the registry default.
+  final String selectedId;
+
+  /// The picked model is on disk.
+  final bool ready;
+
+  /// Downloaded, routed and registered on the backend.
+  final bool active;
+
+  /// A download started from this row is running.
+  final bool busy;
+
+  /// Download progress for [busy]; null before the first tick.
+  final double? progress;
+
+  /// Opens the model picker for the current pick.
+  final ValueChanged<String> onPick;
+
+  /// Downloads and routes the exact [selectedId] model.
+  final ValueChanged<String> onEnable;
+
+  @override
+  Widget build(BuildContext context) {
+    final model = llm.localLlmModelOrFallback(selectedId);
+    final status = ready
+        ? (active ? context.l10n.providerGuideReady : context.l10n.providerNotEnabled)
+        : context.l10n.providerModelNotDownloaded;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: OmiSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.providerCapabilityLlm,
+            style: OmiType.footnote.copyWith(color: OmiColors.textSecondary),
+          ),
+          const SizedBox(height: OmiSpacing.xxs),
+          Material(
+            color: OmiColors.surface2,
+            borderRadius: OmiRadius.mdAll,
+            child: InkWell(
+              key: const ValueKey('provider_local_model_local-llm_llm'),
+              borderRadius: OmiRadius.mdAll,
+              onTap: busy ? null : () => onPick(selectedId),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: kOmiMinTapTarget),
+                padding: const EdgeInsets.symmetric(horizontal: OmiSpacing.md, vertical: OmiSpacing.sm),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            localLlmLabel(context, model.id),
+                            style: OmiType.body,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${providerDownloadSize(model.sizeBytes)} · $status',
+                            style: OmiType.footnote.copyWith(color: OmiColors.textTertiary),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: OmiSpacing.sm),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: kOmiMinTapTarget, maxWidth: 96),
+                      child: Text(
+                        context.l10n.providerGuideChange,
+                        textAlign: TextAlign.end,
+                        softWrap: true,
+                        style: OmiType.subhead.copyWith(color: OmiColors.textPrimary),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (busy) ...[
+            const SizedBox(height: OmiSpacing.xs),
+            LinearProgressIndicator(
+              key: const ValueKey('provider_local_llm_progress'),
+              value: progress,
+              minHeight: 4,
+            ),
+          ] else if (!active || !ready) ...[
+            const SizedBox(height: OmiSpacing.xs),
+            OmiButton(
+              key: const ValueKey('provider_local_llm_enable'),
+              label: ready ? context.l10n.providerUseLocal : context.l10n.providerGuideDownload,
+              variant: OmiButtonVariant.secondary,
+              expand: true,
+              maxLines: null,
+              onPressed: () => onEnable(model.id),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 /// Lets the reader change the local model. Returns `null` when nothing was
 /// chosen, `''` for the default model (only when [includeDefault] is true), or
 /// one of the four registered model ids.
