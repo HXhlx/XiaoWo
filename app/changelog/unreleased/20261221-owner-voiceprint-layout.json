@@ -1,0 +1,4 @@
+{
+  "change": "First-time setup keeps the voiceprint Record button and wake word switch in place without covering nearby text.",
+  "platforms": ["android"]
+}

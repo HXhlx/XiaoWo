@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "images": [
+    {
+      "file": "001-mobile-android-before.png",
+      "platform": "mobile-android",
+      "description": "Before the fix: the voiceprint step falls back to unstyled text with overlapping controls.",
+      "captured_by": "agent",
+      "source": "screencapture"
+    },
+    {
+      "file": "002-mobile-android-after.png",
+      "platform": "mobile-android",
+      "description": "After the fix: the voiceprint step keeps its text, Record button and wake switch in place.",
+      "captured_by": "agent",
+      "source": "screencapture"
+    },
+    {
+      "file": "003-mobile-android-large-text.png",
+      "platform": "mobile-android",
+      "description": "After the fix at 1.5x text size: the voiceprint step stays readable without overlap.",
+      "captured_by": "agent",
+      "source": "screencapture"
+    }
+  ]
+}

@@ -162,9 +162,9 @@ class _PocketOnboardingFlowState extends State<PocketOnboardingFlow> {
   Future<void> _leavePairingThenVoiceprint() async {
     await routeToPage(
       context,
-      OnboardingStepLayout(
-        reserveHeader: true,
-        child: OwnerVoiceprintStep(
+      Scaffold(
+        backgroundColor: OmiColors.surface0,
+        body: OwnerVoiceprintStep(
           onDone: () async {
             if (mounted) Navigator.of(context).pop();
           },
